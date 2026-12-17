@@ -142,9 +142,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {navLabels.skip}
         </a>
         {/*
-          <main> lives in the route-group layouts, so the full site can put the
-          nav and footer outside it: (holding) for the public holding page,
-          (site) for every other page.
+          <main> lives in the (site) route-group layout, so the nav and footer
+          sit outside it on every page.
         */}
         {children}
         <SmoothScroll />

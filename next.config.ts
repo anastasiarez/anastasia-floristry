@@ -1,6 +1,5 @@
 import type { NextConfig } from "next";
-import { posts } from "./content/blog";
-import { previewCookie, routes, site } from "./content/site";
+import { site } from "./content/site";
 
 const nextConfig: NextConfig = {
   /**
@@ -42,41 +41,6 @@ const nextConfig: NextConfig = {
    * Driven by `site.indexable` in content/site.ts — flip that one flag at
    * launch and this disappears with it.
    */
-  /**
-   * Pre-launch: the public sees only the holding page. Every other page
-   * redirects to it unless the preview cookie is set (see content/site.ts).
-   * In preview mode "/" shows the full homepage instead of the holding page.
-   */
-  async redirects() {
-    const notPreviewing = [{ type: "cookie" as const, key: previewCookie }];
-    return [
-      ...routes.filter(({ href }) => href !== "/").map(({ href }) => href),
-      "/home-preview",
-      // Post pages live under /blog but are not in `routes`: gate them too,
-      // or they would be readable while the rest of the site is held back.
-      ...posts.map((post) => `/blog/${post.slug}`),
-    ].map((source) => ({
-      source,
-      missing: notPreviewing,
-      destination: "/",
-      permanent: false,
-    }));
-  },
-
-  async rewrites() {
-    return {
-      beforeFiles: [
-        {
-          source: "/",
-          has: [{ type: "cookie", key: previewCookie }],
-          destination: "/home-preview",
-        },
-      ],
-      afterFiles: [],
-      fallback: [],
-    };
-  },
-
   async headers() {
     if (site.indexable) return [];
     return [

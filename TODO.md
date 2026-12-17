@@ -62,7 +62,7 @@ Done already: the real tagline ("Weddings & Events") replaced the invented one.
 
 - [x] Palette swapped to the seven brand colours, contrast audit passes.
 - [x] Fonts: Prata (display), Montserrat (body and eyebrows), Myroge on the
-      holding page.
+      original holding page.
 - [x] Real wordmark in the header, brand mark as favicon and app icon.
 - [x] Regenerate the OG card once palette and fonts are in. Done.
 - [ ] **AT LAUNCH: raise `images.minimumCacheTTL`** in `next.config.ts`. It is
@@ -113,9 +113,6 @@ If the new brand holds, set up an inbox on the new domain and point
 ## 1. Blocking a real launch
 
 Things a visitor would notice today.
-
-- [ ] **Remove the holding page and preview mode.** Steps in AGENTS.md,
-      "Holding page and preview mode".
 
 - [ ] **Her photos.** 15 fixed slots + 3 per gallery. Drop originals in
       `incoming/`, then `pnpm ingest:scan` → review `assignment.json` →
