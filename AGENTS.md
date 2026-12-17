@@ -155,7 +155,7 @@ Do not put layout decisions into content files.
 | `content/pages.ts` | All page copy (hero, intro, values, CTA, etc.) |
 | `content/services.ts` | The three services and the booking process |
 | `content/portfolio.ts` | Galleries. One entry per wedding or event |
-| `content/testimonials.ts` | Client quotes |
+| `content/testimonials.ts` | Short Google review excerpts, each with its own Google share link |
 
 ## Design tokens
 
@@ -170,15 +170,16 @@ Type sizes are fluid `clamp()` values, so they scale smoothly between mobile
 and desktop rather than snapping at a breakpoint. If something looks wrong at
 an in-between width, fix the clamp, do not add a breakpoint override.
 
-### The three fonts
+### The fonts
 
 `app/layout.tsx` wires them up. Two are free substitutes for commercial fonts
-used by the reference design:
+used by the reference design. Pinyon Script is screen-only and used just for
+the Google review quotes.
 
 | Role | Currently | Should become (brand) |
 |---|---|---|
 | Display | Jost 300 | **Playfair Display** or **Prata** (serif) |
-| Script | Parisienne | logo only; no web script needed |
+| Script | Prata (substitute) | logo only; Pinyon Script for review quotes |
 | Body | Poppins 300/400 | **Montserrat Light** |
 
 The "currently" column is pre-brand. See the Brand identity section below for
@@ -216,11 +217,34 @@ visitors on the holding page.
 delete `app/(holding)/` and `app/preview/`, remove the cookie rules from
 `next.config.ts` and `previewCookie` from `content/site.ts`.
 
-## Nav breakpoint
+## Header and menu
 
-The desktop split nav appears at `lg` (1024px), not `md`. The business name is
-long enough that at 768px it collided with the link groups. If the name
-changes, re-check this.
+The masthead is the full brand lockup at the left and one Menu control at the
+right, both in cream over the photo. There is no link bar; navigation lives in
+the panel that control opens: a quarter of the viewport wide on desktop, full
+width on phones, so three quarters of the photo stay visible (after
+lasoiree.showit.site). It opens on hover or click of Menu, and closes when the
+pointer leaves the panel (or after leaving Menu without entering it). It is a
+modal dialog: the page behind goes inert, focus moves to the panel, and the
+page is never scroll-locked, so scrolling closes the menu and moves the page.
+Escape, the close button or a click on the photo closes it, and focus returns
+to Menu. The links and the Menu label are set in Myroge, and the Menu control
+sits level with the wordmark rather than the crest.
+
+The masthead is 152-204px tall because the lockup is stacked (crest, name,
+tagline). `--header-h` in `globals.css` drives both the logo height and the top
+padding `Hero` reserves for it, so a page title cannot slide under the logo.
+`--menu-offset` tracks the wordmark centre in the lockup; keep it in step if
+the lockup or logo height changes.
+
+The header photo must keep a calm, uncluttered and mid-to-dark area behind the
+cream lockup. On the home page the photo is centred in a near-full-screen hero;
+inner-page banners anchor it to the top, and below the `md` breakpoint those
+short banners add a `.hero-shade` behind the masthead so pale blooms cannot wash
+out the cream logo or Menu. Mauve on the photo's dark band is about 1.7:1, so
+the mauve original is used on linen (the footer mark), not here. If the hero
+photo is replaced, re-check the contrast of both cream elements on the home
+hero and on inner-page banners, including phone widths.
 
 ## Contact form
 
@@ -438,28 +462,28 @@ job.
 **Do not silently rewrite the site for planners.** It is a strategy decision for
 her. But flag the mismatch whenever touching FAQ, services or form copy.
 
-### Palette (exact, from the guidelines)
+### Palette (brand hues, screen values)
 
 | Token | Hex | Role |
 |---|---|---|
-| Ink | `#1F2936` | darkest, text and dark sections |
-| Linen | `#F7F3EB` | **dominant** background |
-| Sandstone | `#E0C9BF` | second most used, warm blush |
-| Mauve | `#9E7E81` | accent |
-| Wisteria | `#CEC5CB` | soft accent |
-| Evergreen | `#646957` | deep green |
-| Sage | `#ACB29A` | light green |
+| Ink | `#1B2430` | darkest, text and dark sections |
+| Linen | `#F7F3EB` | **every** page and section background |
+| Cream | `#F8F4EC` | type and halos on photos and dark sections |
+| Mauve | `#8C6267` | accent, large display and script |
+| Wisteria | `#C3B7BF` | soft accent |
+| Evergreen | `#565B48` | deep green |
+| Sage | `#9CA48B` | light green |
 
-Hierarchy per the guidelines' own diagram, by prominence: Linen dominates, then
-Sandstone, then Ink and Mauve, then Wisteria, Evergreen and Sage.
+Every page and section now sits on the same Linen. Sandstone and Mauve are no
+longer used as surfaces: the alternating Sandstone bands, the Sandstone footer
+and the `tone` prop those bands needed have been removed. Mauve survives only
+as an accent (large display type, script, dots, hairlines), and Sandstone is no
+longer a token at all.
 
-**This entirely replaces the palette extracted from the reference template.**
-Note the trap: the old token names `linen` and `ink` both exist in the new
-palette with *different values*, so a swap must be checked value-by-value, not
-by name. Re-run the contrast audit after: these are the designer's print-first
-values and several will fail AA for small text exactly as the old ones did.
-Derive accessible text variants the same way, and keep the brand values for
-large display type and decoration.
+The hues are the designer's. Ink and the text accents are deeper than the
+print swatches so the site holds contrast on screen (Mauve in particular).
+`--color-mauve-tx` and `--color-evergreen-tx` are the small-text variants.
+Re-run `node scripts/contrast.mjs` after touching any of them.
 
 ### Typography
 
@@ -470,6 +494,10 @@ large display type and decoration.
 | Subhead | **Sweet Sans** (uppercase, wide spacing, medium) | as above |
 | Body / paragraph | **Montserrat Light** (regular case, small) | Montserrat is already free |
 | Script | **OPTIExcelsior Script** (logo only) | — |
+
+The display headings are set at 600. Myroge ships only a regular cut, so the
+browser synthesises the heavier weight; this is a deliberate screen-presence
+choice, not an extra font file.
 
 The guidelines explicitly name those Google alternatives, so using them is
 sanctioned rather than a compromise.

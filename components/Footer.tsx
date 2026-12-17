@@ -1,29 +1,9 @@
-import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { routes, site, footerCopy } from "@/content/site";
 
-/**
- * The copyright year is resolved when the page is prerendered, not per request.
- *
- * cacheComponents rejects a bare `new Date()` during prerender because the
- * value is non-deterministic. Marking it cached makes explicit what was already
- * true on a statically built site: the year is baked in at build time and
- * advances on the next deploy. That is the normal behaviour for a footer
- * copyright and needs no client JavaScript.
- */
-async function currentYear() {
-  "use cache";
-  // Without a profile, "use cache" revalidates every 15 minutes; nothing here
-  // changes between deploys.
-  cacheLife("max");
-  return new Date().getFullYear();
-}
-
-export async function Footer() {
-  const year = await currentYear();
-
+export function Footer() {
   return (
-    <footer className="bg-sandstone">
+    <footer className="bg-linen">
       {/* Instagram is where her new work goes first, so it gets a real button
           on every page, not only a footer text link. */}
       <div className="border-b border-ink/10 px-(--spacing-gutter) py-14 text-center">
@@ -42,15 +22,15 @@ export async function Footer() {
           {/* Brand + service area */}
           <div>
             {/*
-              The brand mark. The guidelines name the website footer as one of
-              its uses, and the full lockup shrank its tagline to an unreadable
-              5px here. Plain <img> as in Nav.tsx: an SVG gains nothing from
-              next/image.
+              The brand mark, in mauve. The guidelines name the website footer
+              as one of its uses, and the full lockup shrank its tagline to an
+              unreadable 5px here. Plain <img> as in Nav.tsx: an SVG gains
+              nothing from next/image.
             */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               loading="lazy"
-              src="/brand/mark-ink.svg"
+              src="/brand/mark-mauve.svg"
               alt={site.name}
               width={890}
               height={718}
@@ -119,10 +99,6 @@ export async function Footer() {
             </ul>
           </div>
         </div>
-
-        <p className="eyebrow mt-20 text-ink">
-          &copy; {site.founded === year ? year : `${site.founded}–${year}`} {site.name}
-        </p>
       </div>
     </footer>
   );

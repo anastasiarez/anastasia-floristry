@@ -33,7 +33,6 @@ type Site = {
     instagram: string;
     pinterest: string;
   };
-  founded: number;
   indexable: boolean;
 };
 
@@ -71,7 +70,7 @@ export const site: Site = {
     countryCode: "CA",
     /** Free-text service area shown in the footer. */
     areaName: "Southwestern Ontario",
-    serviceArea: `Hamilton, Brantford, Cambridge, Kitchener, Waterloo, Guelph and surrounding Southwestern Ontario`,
+    serviceArea: `Hamilton, Burlington, Brantford, Cambridge, Kitchener, Waterloo, Guelph, the GTA and Niagara Region`,
     /** Named towns, used for local SEO and the FAQ. Order roughly by volume. */
     towns: [
       "Hamilton",
@@ -102,9 +101,6 @@ export const site: Site = {
     pinterest: "", // leave empty to hide
   },
 
-  /** Founding year, used for the footer copyright range. */
-  founded: 2019, // 5+ years of experience as of her old site
-
   /**
    * PRE-LAUNCH INDEXING SWITCH.
    *
@@ -134,10 +130,33 @@ export const site: Site = {
 export const previewCookie = "af-preview";
 
 /**
+ * The single floral photo used as the header on every page.
+ *
+ * One path so the whole site can be re-skinned by replacing one file. The home
+ * page shows it at full height, centred under the masthead; every other page
+ * uses the same photo in a shorter banner anchored to the top, with a short
+ * dark shade behind the cream masthead on phone widths.
+ */
+export const headerPhoto = {
+  image: "/images/home/hero.jpg",
+  imageAlt:
+    "A close-up of a bouquet of white ranunculus, a cream pincushion flower, blush and peach blooms and pale green buds against a dark background",
+} as const;
+
+/**
+ * The sage dove from the brand assets, used as a quiet watermark. Shared so
+ * every section that borrows it describes the same drawing.
+ */
+export const sageBird = {
+  src: "/brand/sage-bird.png",
+  alt: "Sage line drawing of a dove carrying an olive branch",
+} as const;
+
+/**
  * Header navigation. Order here is the order rendered.
  *
- * Kept deliberately short: the studio name is long, and the desktop nav
- * splits around it. Secondary pages go in `routes` and the footer instead.
+ * Kept deliberately short: it is listed in a full-screen menu, so the limit is
+ * screen height rather than a row of links.
  */
 export const nav = [
   { label: "Home", href: "/" },
@@ -145,12 +164,13 @@ export const nav = [
   { label: "Services", href: "/services" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Questions", href: "/faq" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
 /**
- * The header's enquiry button: always visible, including on phones next to
- * the menu button. On desktop it replaces the plain link for the same page.
+ * The enquiry button at the foot of the menu: the one link that is a bordered
+ * button rather than a plain line of type.
  */
 export const navCta = { label: "Enquire", href: "/contact" } as const;
 
@@ -170,6 +190,14 @@ export const navLabels = {
   close: "Close menu",
   menu: "Menu",
   skip: "Skip to content",
+  toTop: "Back to top",
+} as const;
+
+/** Labels for the photo carousel buttons, read by screen readers. */
+export const carouselLabels = {
+  previous: "Previous photo",
+  next: "Next photo",
+  photo: (n: number, total: number) => `Show photo ${n} of ${total}`,
 } as const;
 
 /**
@@ -185,5 +213,6 @@ export const routes = [
   { href: "/services", label: "Services", priority: 0.9 },
   { href: "/portfolio", label: "Portfolio", priority: 0.8 },
   { href: "/faq", label: "Questions", priority: 0.7 },
+  { href: "/blog", label: "Blog", priority: 0.6 },
   { href: "/contact", label: "Contact", priority: 0.8 },
 ] as const;

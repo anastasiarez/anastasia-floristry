@@ -5,7 +5,8 @@
  *   scripts/placeholders.mjs   generates stand-in images
  *   scripts/ingest-scan.mjs    matches her photos to slots
  *   scripts/ingest-build.mjs   produces the final files
- *   scripts/photo-brief.mjs    regenerates docs/photo-brief.md
+ *   scripts/check-content.mjs  counts slots and checks files
+ *   docs/photo-brief.md        hand-maintained summary of this file
  *
  * Adding an image to the site means adding it here, then referencing the
  * path from a file in content/.
@@ -24,18 +25,20 @@
 
 export const slots = [
   { path: "/images/home/hero.jpg", w: 2400, h: 1600, role: "Home hero", quiet: true, rank: 1,
-    note: "The most important photo on the site. Full-screen behind the studio name." },
+    note: "Full-screen home hero and the shared photo header on every page. Keep the top area calm and mid-to-dark: the cream logo and Menu sit there. Inner banners anchor to the top; short phone banners add a header shade." },
   { path: "/images/home/approach.jpg", w: 1200, h: 1500, role: "Home — approach block", quiet: false, rank: 6,
     note: "Beside the seasonal-design text. A working or detail shot beats a wide venue shot." },
-  { path: "/images/home/band.jpg", w: 2400, h: 1400, role: "Home — full-width band", quiet: false, rank: 11,
-    note: "Full-width divider. No text over it. Parallax on desktop, so depth helps." },
   { path: "/images/home/cta.jpg", w: 2400, h: 1400, role: "Closing call-to-action", quiet: true, rank: 2,
     note: "Appears at the bottom of EVERY page behind white text and a button. Choose deliberately." },
 
   { path: "/images/about/hero.jpg", w: 2400, h: 1400, role: "About hero", quiet: true, rank: 8,
     note: "Banner. Text overlaid centred." },
   { path: "/images/about/portrait.jpg", w: 1200, h: 1500, role: "Portrait of Anastasia", quiet: false, rank: 3,
-    note: "A photo of her, ideally working with flowers rather than a posed headshot." },
+    note: "A photo of her, ideally working with flowers rather than a posed headshot. First frame of the about-page carousel." },
+  { path: "/images/about/portrait-2.jpg", w: 1200, h: 1500, role: "Portrait of Anastasia — 2", quiet: false, rank: 3,
+    note: "Second frame of the about-page carousel." },
+  { path: "/images/about/portrait-3.jpg", w: 1200, h: 1500, role: "Portrait of Anastasia — 3", quiet: false, rank: 3,
+    note: "Third frame of the about-page carousel." },
   { path: "/images/about/band.jpg", w: 2400, h: 1200, role: "About — band", quiet: false, rank: 12,
     note: "Full-width divider. No text." },
 
@@ -50,14 +53,131 @@ export const slots = [
 
   { path: "/images/portfolio/hero.jpg", w: 2400, h: 1400, role: "Portfolio hero", quiet: true, rank: 7,
     note: "Banner. Text overlaid centred." },
+
+  { path: "/images/blog/what-to-ask-a-florist-before-you-book.jpg", w: 1200, h: 900, role: "Blog — booking questions", quiet: false, rank: 14,
+    note: "Thumbnail beside the post. A bouquet or a table detail works; it reads small, so keep it simple." },
+  { path: "/images/blog/flowers-by-season-in-ontario.jpg", w: 1200, h: 900, role: "Blog — seasonal flowers", quiet: false, rank: 15,
+    note: "Thumbnail beside the post. Seasonal stems, ideally in the palette of that season." },
+  { path: "/images/blog/how-a-ceremony-arch-comes-together.jpg", w: 1200, h: 900, role: "Blog — ceremony arch", quiet: false, rank: 16,
+    note: "Thumbnail beside the post. A finished arch or the installation in progress." },
 ];
 
-/** Gallery cells repeat per gallery. 01 is the tall anchor cell. */
+/**
+ * Portfolio gallery images.
+ *
+ * Each gallery holds every photo in its folder. Portrait cells crop to 5:7 and
+ * landscape cells to 4:3; the gallery lays them out in masonry columns, so a
+ * photo is never forced into the wrong orientation. Adding a photo to a gallery
+ * means adding its slot here, then referencing the path from content/portfolio.ts.
+ */
+const portraitCell = (path) => ({
+  path, w: 1000, h: 1400, role: "Gallery — portrait cell", quiet: false,
+  note: "Portrait, 5:7.",
+});
+const landscapeCell = (path) => ({
+  path, w: 1200, h: 900, role: "Gallery — landscape cell", quiet: false,
+  note: "Landscape, 4:3.",
+});
+
 export const gallerySlots = [
-  { suffix: "01.jpg", w: 1000, h: 1400, role: "Gallery — tall cell", quiet: false,
-    note: "Portrait. Spans two grid rows, so it anchors the layout. Use the strongest image." },
-  { suffix: "02.jpg", w: 1200, h: 900, role: "Gallery — wide cell", quiet: false, note: "Landscape." },
-  { suffix: "03.jpg", w: 1200, h: 900, role: "Gallery — wide cell", quiet: false, note: "Landscape." },
+  // Emily & Brock
+  portraitCell("/images/portfolio/emily-and-brock/01.jpg"),
+  portraitCell("/images/portfolio/emily-and-brock/02.jpg"),
+  portraitCell("/images/portfolio/emily-and-brock/03.jpg"),
+  landscapeCell("/images/portfolio/emily-and-brock/04.jpg"),
+  portraitCell("/images/portfolio/emily-and-brock/05.jpg"),
+  portraitCell("/images/portfolio/emily-and-brock/06.jpg"),
+  portraitCell("/images/portfolio/emily-and-brock/07.jpg"),
+  portraitCell("/images/portfolio/emily-and-brock/08.jpg"),
+  portraitCell("/images/portfolio/emily-and-brock/09.jpg"),
+  portraitCell("/images/portfolio/emily-and-brock/10.jpg"),
+  portraitCell("/images/portfolio/emily-and-brock/11.jpg"),
+  portraitCell("/images/portfolio/emily-and-brock/12.jpg"),
+  portraitCell("/images/portfolio/emily-and-brock/13.jpg"),
+  portraitCell("/images/portfolio/emily-and-brock/14.jpg"),
+  portraitCell("/images/portfolio/emily-and-brock/15.jpg"),
+  portraitCell("/images/portfolio/emily-and-brock/16.jpg"),
+  portraitCell("/images/portfolio/emily-and-brock/17.jpg"),
+  landscapeCell("/images/portfolio/emily-and-brock/18.jpg"),
+  landscapeCell("/images/portfolio/emily-and-brock/19.jpg"),
+  portraitCell("/images/portfolio/emily-and-brock/20.jpg"),
+  portraitCell("/images/portfolio/emily-and-brock/21.jpg"),
+
+  // Guliana & Regan
+  portraitCell("/images/portfolio/guliana-and-regan/01.jpg"),
+  landscapeCell("/images/portfolio/guliana-and-regan/02.jpg"),
+  portraitCell("/images/portfolio/guliana-and-regan/03.jpg"),
+  portraitCell("/images/portfolio/guliana-and-regan/04.jpg"),
+  portraitCell("/images/portfolio/guliana-and-regan/05.jpg"),
+  portraitCell("/images/portfolio/guliana-and-regan/06.jpg"),
+  portraitCell("/images/portfolio/guliana-and-regan/07.jpg"),
+  portraitCell("/images/portfolio/guliana-and-regan/08.jpg"),
+  portraitCell("/images/portfolio/guliana-and-regan/09.jpg"),
+  portraitCell("/images/portfolio/guliana-and-regan/10.jpg"),
+  portraitCell("/images/portfolio/guliana-and-regan/11.jpg"),
+  portraitCell("/images/portfolio/guliana-and-regan/12.jpg"),
+  portraitCell("/images/portfolio/guliana-and-regan/13.jpg"),
+  portraitCell("/images/portfolio/guliana-and-regan/14.jpg"),
+
+  // Hayley & Trent
+  portraitCell("/images/portfolio/hayley-and-trent/01.jpg"),
+  portraitCell("/images/portfolio/hayley-and-trent/02.jpg"),
+  portraitCell("/images/portfolio/hayley-and-trent/03.jpg"),
+  portraitCell("/images/portfolio/hayley-and-trent/04.jpg"),
+  portraitCell("/images/portfolio/hayley-and-trent/05.jpg"),
+  portraitCell("/images/portfolio/hayley-and-trent/06.jpg"),
+  portraitCell("/images/portfolio/hayley-and-trent/07.jpg"),
+  portraitCell("/images/portfolio/hayley-and-trent/08.jpg"),
+  portraitCell("/images/portfolio/hayley-and-trent/09.jpg"),
+  portraitCell("/images/portfolio/hayley-and-trent/10.jpg"),
+  portraitCell("/images/portfolio/hayley-and-trent/11.jpg"),
+  portraitCell("/images/portfolio/hayley-and-trent/12.jpg"),
+  portraitCell("/images/portfolio/hayley-and-trent/13.jpg"),
+  portraitCell("/images/portfolio/hayley-and-trent/14.jpg"),
+  portraitCell("/images/portfolio/hayley-and-trent/15.jpg"),
+  portraitCell("/images/portfolio/hayley-and-trent/16.jpg"),
+  portraitCell("/images/portfolio/hayley-and-trent/17.jpg"),
+  portraitCell("/images/portfolio/hayley-and-trent/18.jpg"),
+
+  // Rachel & Santi
+  portraitCell("/images/portfolio/rachel-and-santi/01.jpg"),
+  portraitCell("/images/portfolio/rachel-and-santi/02.jpg"),
+  portraitCell("/images/portfolio/rachel-and-santi/03.jpg"),
+  portraitCell("/images/portfolio/rachel-and-santi/04.jpg"),
+  portraitCell("/images/portfolio/rachel-and-santi/05.jpg"),
+  portraitCell("/images/portfolio/rachel-and-santi/06.jpg"),
+  portraitCell("/images/portfolio/rachel-and-santi/07.jpg"),
+  portraitCell("/images/portfolio/rachel-and-santi/08.jpg"),
+  portraitCell("/images/portfolio/rachel-and-santi/09.jpg"),
+  portraitCell("/images/portfolio/rachel-and-santi/10.jpg"),
+  portraitCell("/images/portfolio/rachel-and-santi/11.jpg"),
+  portraitCell("/images/portfolio/rachel-and-santi/12.jpg"),
+  portraitCell("/images/portfolio/rachel-and-santi/13.jpg"),
+  portraitCell("/images/portfolio/rachel-and-santi/14.jpg"),
+  landscapeCell("/images/portfolio/rachel-and-santi/15.jpg"),
+  portraitCell("/images/portfolio/rachel-and-santi/16.jpg"),
+  portraitCell("/images/portfolio/rachel-and-santi/17.jpg"),
+  portraitCell("/images/portfolio/rachel-and-santi/18.jpg"),
+  portraitCell("/images/portfolio/rachel-and-santi/19.jpg"),
+  portraitCell("/images/portfolio/rachel-and-santi/20.jpg"),
+  portraitCell("/images/portfolio/rachel-and-santi/21.jpg"),
+
+  // Sarina & David
+  portraitCell("/images/portfolio/sarina-and-david/01.jpg"),
+  landscapeCell("/images/portfolio/sarina-and-david/02.jpg"),
+  landscapeCell("/images/portfolio/sarina-and-david/03.jpg"),
+  portraitCell("/images/portfolio/sarina-and-david/04.jpg"),
+  landscapeCell("/images/portfolio/sarina-and-david/05.jpg"),
+  landscapeCell("/images/portfolio/sarina-and-david/06.jpg"),
+  portraitCell("/images/portfolio/sarina-and-david/07.jpg"),
+  landscapeCell("/images/portfolio/sarina-and-david/08.jpg"),
+  landscapeCell("/images/portfolio/sarina-and-david/09.jpg"),
+  portraitCell("/images/portfolio/sarina-and-david/10.jpg"),
+  landscapeCell("/images/portfolio/sarina-and-david/11.jpg"),
+  landscapeCell("/images/portfolio/sarina-and-david/12.jpg"),
+  landscapeCell("/images/portfolio/sarina-and-david/13.jpg"),
+  portraitCell("/images/portfolio/sarina-and-david/14.jpg"),
+  landscapeCell("/images/portfolio/sarina-and-david/15.jpg"),
 ];
 
 const gcd = (a, b) => (b ? gcd(b, a % b) : a);

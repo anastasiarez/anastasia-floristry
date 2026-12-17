@@ -60,7 +60,6 @@ export default function ServicesPage() {
     <>
       <Hero
         titleTop={servicesPage.hero.title}
-        eyebrow={servicesPage.hero.eyebrow}
         subtitle={servicesPage.hero.subtitle}
         image={servicesPage.hero.image}
         imageAlt={servicesPage.hero.imageAlt}
@@ -82,11 +81,10 @@ export default function ServicesPage() {
           image={service.image}
           imageAlt={service.imageAlt}
           side={i % 2 === 0 ? "left" : "right"}
-          tone={i % 2 === 0 ? "sandstone" : "linen"}
         />
       ))}
 
-      <Section width="content" id="pricing" tone="sandstone">
+      <Section width="content" id="pricing">
         <SectionIntro
           eyebrow={servicesPage.pricing.eyebrow}
           title={servicesPage.pricing.title}

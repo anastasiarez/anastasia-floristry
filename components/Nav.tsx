@@ -1,51 +1,76 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { nav, navCta, navLabels, site } from "@/content/site";
+import { footerCopy, nav, navCta, navLabels, site } from "@/content/site";
 
 /**
- * Primary navigation.
+ * Masthead and slide-in menu.
  *
- * Desktop: brand centred, links split evenly either side. The enquiry page is
- *          a bordered button rather than a plain link.
- * Mobile:  brand left, enquiry button and hamburger right. The hamburger opens
- *          a full-screen drawer that behaves as a modal dialog.
+ * The masthead is the full brand lockup in the left corner and one Menu control
+ * in the right, both in cream over the photo. Navigation lives in the panel the
+ * control opens (on hover or click): a quarter of the viewport wide on desktop,
+ * full width on phones, so three quarters of the photo stay visible.
+ *
+ * The panel is a modal dialog: the page behind is inert, focus moves into the
+ * panel, Escape or a click on the photo closes it, and focus returns to Menu.
+ * The page is never scroll-locked: scrolling closes the menu and scrolls the
+ * page, so a visitor is never trapped in it.
  */
-// `nav` is a module-level constant, so the split never changes between renders.
-// Desktop leaves out Home: the centred logo is the home link, and dropping it
-// keeps both sides clear of the logo at 1024px. The mobile menu lists it.
-const desktopLinks = nav.filter((item) => item.href !== "/");
-const half = Math.ceil(desktopLinks.length / 2);
-const leftLinks = desktopLinks.slice(0, half);
-const rightLinks = desktopLinks.slice(half);
-
-/** The drawer only exists below this width (Tailwind `lg`). */
-const DESKTOP = "(min-width: 64rem)";
+const menuLinks = nav.filter((item) => item.href !== navCta.href);
 
 export function Nav() {
   const pathname = usePathname();
 
-  // The drawer is open for the page it was opened on. Navigating (a link, the
+  // The menu is open for the page it was opened on. Navigating (a link, the
   // back button) changes `pathname`, so it closes itself without an effect
   // calling setState.
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
-  const close = () => setOpenOn(null);
 
   const openButton = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
-  // Set by the close button and Escape: focus goes back to the hamburger.
-  // Following a menu link leaves it unset, so focus stays on the new page.
+  const panel = useRef<HTMLDivElement>(null);
+  const hoverTimer = useRef<number | null>(null);
+  const cancelHoverClose = () => {
+    if (hoverTimer.current !== null) {
+      window.clearTimeout(hoverTimer.current);
+      hoverTimer.current = null;
+    }
+  };
+  const close = () => {
+    cancelHoverClose();
+    setOpenOn(null);
+  };
+  const showMenu = () => {
+    cancelHoverClose();
+    setOpenOn(pathname);
+  };
+  // A short delay lets the pointer cross from Menu into the panel as it
+  // slides over the control; leaving the panel closes the menu.
+  const hideMenuSoon = () => {
+    cancelHoverClose();
+    hoverTimer.current = window.setTimeout(() => {
+      hoverTimer.current = null;
+      refocus.current = false;
+      setOpenOn(null);
+    }, 300);
+  };
+  // Set by the close button, the backdrop and Escape: focus goes back to the
+  // Menu control. Following a menu link leaves it unset, so focus stays on the
+  // new page.
   const refocus = useRef(false);
   const dismiss = () => {
     refocus.current = true;
     close();
   };
 
-  // While open: lock scroll, make the page behind inert so Tab cannot reach
-  // it, and move focus into the drawer.
+  useEffect(() => () => cancelHoverClose(), []);
+
+  // While open: make the page behind inert so Tab cannot reach it, focus the
+  // panel, and close on the first scroll so the page is never trapped.
   useEffect(() => {
     if (!open) {
       if (refocus.current) openButton.current?.focus();
@@ -59,123 +84,141 @@ export function Nav() {
       document.querySelector("body > footer"),
     ].filter((el): el is HTMLElement => el !== null);
 
-    document.body.style.overflow = "hidden";
     behind.forEach((el) => (el.inert = true));
-    closeButton.current?.focus();
+    // Focus the panel itself, not the close button: the button is the first
+    // Tab stop, and a programmatic focus ring around a bare X looks like an
+    // accidental box on open.
+    panel.current?.focus();
+
+    // The menu closes on scroll instead of locking the page: scrolling is the
+    // visitor's cue to leave it. Nothing is focused on the way out, because
+    // refocusing the Menu control would scroll the page back to the top.
+    const onScroll = () => {
+      refocus.current = false;
+      close();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
-      document.body.style.overflow = "";
+      window.removeEventListener("scroll", onScroll);
       behind.forEach((el) => (el.inert = false));
     };
   }, [open]);
 
-  // Escape closes. Widening past the breakpoint closes too, because the drawer
-  // is hidden there and would otherwise leave the page scroll-locked.
+  // Escape closes.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && dismiss();
-    const wide = window.matchMedia(DESKTOP);
-    const onWide = () => wide.matches && close();
     window.addEventListener("keydown", onKey);
-    wide.addEventListener("change", onWide);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      wide.removeEventListener("change", onWide);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  // Hover menu: once open, keep it open while the pointer is inside the
+  // panel's area and close it when the pointer moves out. The header becomes
+  // inert while open, so tracking pointermove against the panel's final
+  // footprint is more reliable than mouseleave on the inert Menu control.
+  useEffect(() => {
+    if (!open) return;
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      const el = panel.current;
+      if (!el) return;
+      const left = window.innerWidth - el.offsetWidth;
+      const inside =
+        e.clientX >= left &&
+        e.clientX <= window.innerWidth &&
+        e.clientY >= 0 &&
+        e.clientY <= window.innerHeight;
+      if (inside) cancelHoverClose();
+      else hideMenuSoon();
     };
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onPointerMove);
   }, [open]);
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-linen/95 backdrop-blur-sm">
+      {/*
+        Out of flow, over the first section, which is a photo on every page.
+        Both the lockup and the Menu label are cream so they read on it; the
+        photo brief reserves a calm, dark top band for them.
+      */}
+      <header className="absolute inset-x-0 top-0 z-30">
         <nav
           aria-label="Main"
-          className="mx-auto flex h-16 max-w-(--container-wide) items-center justify-between gap-4 px-(--spacing-gutter) lg:grid lg:h-24 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
+          className="on-dark mx-auto flex max-w-(--container-wide) items-start justify-between gap-6 px-(--spacing-gutter) pb-(--header-pad) pt-(--header-top)"
         >
-          {/* Desktop: left link group */}
-          <ul className="hidden flex-1 items-center gap-5 lg:flex xl:gap-8">
-            {leftLinks.map((item) => (
-              <NavLink key={item.href} {...item} pathname={pathname} />
-            ))}
-          </ul>
-
-          {/* Brand */}
-          <Link href="/" className="mr-auto transition-opacity hover:opacity-70 lg:mr-0" aria-label={site.name}>
+          <Link
+            href="/"
+            aria-label={site.name}
+            className="block shrink-0 transition-opacity hover:opacity-80"
+          >
             {/*
-              A plain <img>, not next/image, and deliberately so. The project rule
-              against bare <img> exists to guarantee photographs get responsive
-              sizing and format negotiation. An SVG is resolution independent, so
-              next/image would add nothing and would require enabling
-              `dangerouslyAllowSVG` project-wide to serve one trusted logo.
-              Explicit width/height keep it from shifting layout while loading.
+              The full lockup, recoloured from the mauve original to cream (a
+              palette colour) because mauve on this dark photo is about 1.7:1.
+              Raster, not next/image's SVG path: the supplied artwork is PNG and
+              at this size it is served once at 2x and cached.
             */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/wordmark-ink.svg"
+            <Image
+              src="/brand/lockup-cream.png"
               alt={site.name}
-              width={1860}
-              height={279}
-              className="h-6 w-auto md:h-8"
+              width={1024}
+              height={837}
+              preload
+              sizes="(min-width: 1024px) 200px, 160px"
+              className="h-(--logo-h) w-auto"
             />
           </Link>
 
-          {/* Desktop: right link group */}
-          <ul className="hidden flex-1 items-center justify-end gap-5 lg:flex xl:gap-8">
-            {rightLinks.map((item) => (
-              <NavLink key={item.href} {...item} pathname={pathname} />
-            ))}
-          </ul>
-
-          {/* Mobile: enquiry button, always visible */}
-          <Link href={navCta.href} className="eyebrow btn btn-sm lg:hidden">
-            {navCta.label}
-          </Link>
-
-          {/* Mobile: hamburger (44px target) */}
           <button
             ref={openButton}
             type="button"
-            onClick={() => setOpenOn(pathname)}
+            onClick={showMenu}
+            onMouseEnter={showMenu}
             aria-label={navLabels.open}
             aria-expanded={open}
-            aria-controls="mobile-menu"
-            className="-mr-2.5 flex size-11 flex-col items-center justify-center gap-1.5 lg:hidden"
+            aria-controls="site-menu"
+            className="-mr-2.5 mt-(--menu-offset) flex h-11 shrink-0 items-center gap-3 px-2.5 text-cream"
           >
-            <span className="icon-line block h-px w-6 bg-ink" />
-            <span className="icon-line block h-px w-6 bg-ink" />
-            <span className="icon-line block h-px w-6 bg-ink" />
+            <span className="font-myroge text-display-2xs leading-none tracking-heading uppercase">
+              {navLabels.menu}
+            </span>
+            <span aria-hidden className="flex flex-col gap-1.5">
+              <span className="icon-line block h-px w-7 bg-cream" />
+              <span className="icon-line block h-px w-7 bg-cream" />
+            </span>
           </button>
         </nav>
       </header>
 
-      {/*
-        Mobile drawer. A SIBLING of <header>, deliberately not a child.
+      {/* Click-away on the exposed photo. Transparent: the photo stays clean. */}
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-hidden="true"
+        onClick={dismiss}
+        className={`fixed inset-0 z-40 cursor-default ${
+          open ? "" : "pointer-events-none"
+        }`}
+      />
 
-        The header carries `backdrop-blur-sm`, and `backdrop-filter` creates a
-        containing block for fixed-position descendants. While this lived inside
-        the header, `fixed inset-0` resolved against the header's own 64px box
-        instead of the viewport, so the "full screen" drawer was a 375x64 strip
-        with the page showing through beneath it.
-      */}
       <div
-        id="mobile-menu"
+        ref={panel}
+        id="site-menu"
         role="dialog"
         aria-modal="true"
         aria-label={navLabels.menu}
-        // Kept mounted so the transition runs both ways; hidden from AT when closed.
+        // Focus target for opening, kept out of the tab order.
+        tabIndex={-1}
+        // Kept mounted so the slide runs both ways; hidden from AT when closed.
         inert={!open}
-        className={`fixed inset-0 z-50 flex flex-col bg-linen transition-opacity duration-500 lg:hidden ${
-          open ? "opacity-100" : "pointer-events-none opacity-0"
+        onMouseEnter={cancelHoverClose}
+        onMouseLeave={hideMenuSoon}
+        className={`fixed inset-y-0 right-0 z-50 flex w-full flex-col border-l border-ink/10 bg-linen outline-none transition-transform duration-500 ease-out lg:w-1/4 ${
+          open ? "translate-x-0" : "pointer-events-none translate-x-full"
         }`}
       >
-        <div className="flex h-16 items-center justify-between px-(--spacing-gutter)">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/brand/wordmark-ink.svg"
-            alt={site.name}
-            width={1860}
-            height={279}
-            className="h-6 w-auto"
-          />
+        <div className="flex shrink-0 justify-end px-(--spacing-gutter) pt-3 md:pt-4 lg:pt-5">
           <button
             ref={closeButton}
             type="button"
@@ -188,63 +231,45 @@ export function Nav() {
           </button>
         </div>
 
-        <ul className="flex flex-1 flex-col items-center justify-center gap-8">
-          {nav.map((item) => {
-            const active = isActive(pathname, item.href);
-            return (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={close}
-                  aria-current={active ? "page" : undefined}
-                  className={`link-hover font-myroge text-display-2xs tracking-heading uppercase ${
-                    active ? "text-evergreen" : ""
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="flex flex-1 flex-col items-center justify-center gap-9 overflow-y-auto px-6 py-8 text-center">
+          <ul className="flex flex-col items-center gap-4">
+            {menuLinks.map((item) => {
+              const active = isActive(pathname, item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={close}
+                    aria-current={active ? "page" : undefined}
+                    className={`link-hover inline-block px-5 py-1.5 font-myroge text-display-2xs font-semibold tracking-heading uppercase transition-colors duration-300 hover:bg-ink hover:text-cream focus-visible:bg-ink focus-visible:text-cream ${
+                      active ? "text-evergreen-tx" : "text-ink"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="flex flex-col items-center gap-6">
+            <Link href={navCta.href} onClick={close} className="eyebrow btn">
+              {navCta.label}
+            </Link>
+            {site.social.instagram && (
+              <a
+                href={site.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="eyebrow link-underline text-evergreen"
+              >
+                {footerCopy.instagramLink}
+              </a>
+            )}
+          </div>
+        </div>
       </div>
     </>
-  );
-}
-
-function NavLink({
-  label,
-  href,
-  pathname,
-}: {
-  label: string;
-  href: string;
-  pathname: string;
-}) {
-  const active = isActive(pathname, href);
-
-  if (href === navCta.href) {
-    return (
-      <li>
-        <Link href={href} aria-current={active ? "page" : undefined} className="eyebrow btn btn-sm">
-          {navCta.label}
-        </Link>
-      </li>
-    );
-  }
-
-  // Plain at rest, underline drawn in on hover. The current page keeps a
-  // permanent underline plus Evergreen, so colour is not the only signal.
-  return (
-    <li>
-      <Link
-        href={href}
-        aria-current={active ? "page" : undefined}
-        className={`eyebrow link-hover ${active ? "text-evergreen" : ""}`}
-      >
-        {label}
-      </Link>
-    </li>
   );
 }
 

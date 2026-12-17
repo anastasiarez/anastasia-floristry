@@ -21,7 +21,7 @@ export function CTABand({
       <Image src={image} alt={imageAlt} fill sizes="100vw" className="object-cover" />
       <div aria-hidden className="scrim absolute inset-0" />
 
-      <Reveal className="on-dark relative max-w-(--container-content) px-(--spacing-gutter) text-center text-linen">
+      <Reveal className="on-dark relative max-w-(--container-content) px-(--spacing-gutter) text-center text-cream">
         <h2 className="text-display-sm">{title}</h2>
         {body && <p className="mx-auto mt-8 max-w-xl">{body}</p>}
         <Link

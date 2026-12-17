@@ -34,7 +34,7 @@ const C = Object.fromEntries(
   ]),
 );
 
-const required = ["ink", "linen", "sandstone", "mauve", "wisteria", "evergreen", "sage", "mauveTx", "evergreenTx"];
+const required = ["ink", "linen", "cream", "mauve", "wisteria", "evergreen", "sage", "mauveTx", "evergreenTx"];
 const missing = required.filter((k) => !C[k]);
 if (missing.length) {
   console.error(`Could not parse these tokens from app/globals.css: ${missing.join(", ")}`);
@@ -49,31 +49,23 @@ const mix = (a, b, alpha) =>
 // [description, fg, bg, largeText]
 // large = rendered at >=24px, which AA allows at 3:1 instead of 4.5:1.
 //
-// Backgrounds in use: linen (page) and sandstone (alternate band).
+// Backgrounds in use: linen, on every page and every section.
 const CHECKS = [
   ['body copy on linen',            C.ink,         C.linen,     false],
-  ['body copy on sandstone',        C.ink,         C.sandstone, false],
   ['eyebrow label on linen',        C.evergreen,   C.linen,     false],
-  // On Sandstone, .text-evergreen and .text-mauve are swapped to their -tx
-  // variants by a rule in globals.css, so these test the -tx colours.
-  ['eyebrow label on sandstone',    C.evergreenTx, C.sandstone, false],
   ['small accent on linen',         C.mauveTx,     C.linen,     false],
-  ['small accent on sandstone',     C.mauveTx,     C.sandstone, false],
   ['form error on linen',           C.mauveTx,     C.linen,     false],
   ['link hover on linen',           C.mauveTx,     C.linen,     false],
   ['display heading on linen',      C.ink,         C.linen,     true],
-  ['display heading on sandstone',  C.ink,         C.sandstone, true],
   ['script accent on linen',        C.mauve,       C.linen,     true],
-  ['script accent on sandstone',    C.mauveTx,     C.sandstone, true],
-  // Worst case: the .scrim centre (55% ink) over a pure white photo.
-  ['hero title on scrim, white photo', C.linen,    mix(C.ink, C.white, 0.55), true],
-  ['linen on ink (dark sections)',  C.linen,       C.ink,       false],
+  // Worst case: the .scrim centre (66% ink) over a pure white photo.
+  // On-dark type uses Cream: Linen is now a tinted page surface.
+  ['hero title on scrim, white photo', C.cream,    mix(C.ink, C.white, 0.66), true],
+  ['hero eyebrow on scrim, white photo', C.cream,  mix(C.ink, C.white, 0.66), false],
+  ['cream on ink (dark sections)',  C.cream,       C.ink,       false],
+  ['linen on ink (button hover)',   C.linen,       C.ink,       false],
+  ['selection text on mauve',       C.cream,       C.mauve,     false],
 ];
-
-if (!/\.bg-sandstone \.text-evergreen\s*\{[^}]*evergreen-tx/.test(css) || !/\.bg-sandstone \.text-mauve\s*\{[^}]*mauve-tx/.test(css)) {
-  console.error('The Sandstone text-colour swap rules are missing from globals.css; the sandstone checks below would be testing colours the site does not use.');
-  process.exit(1);
-}
 
 console.log('WCAG 2.1 AA — normal text 4.5:1, large text (>=24px) 3:1\n');
 

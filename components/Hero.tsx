@@ -2,7 +2,7 @@ import Image from "next/image";
 
 type HeroProps = {
   /** Rendered as the page h1. Pass two parts to break across lines. */
-  titleTop: string;
+  titleTop?: string;
   titleBottom?: string;
   /** Small tracked label above the title. */
   eyebrow?: string;
@@ -12,6 +12,13 @@ type HeroProps = {
   imageAlt: string;
   /** Full viewport height, for the home page. Otherwise a shorter band. */
   full?: boolean;
+  /** Darken the photo for white type. Off when only the logo sits on it. */
+  scrim?: boolean;
+  /**
+   * Page heading kept in the markup for screen readers and search engines
+   * when the photo header carries no visible type. Rendered as an `h1`.
+   */
+  srTitle?: string;
 };
 
 /**
@@ -32,37 +39,49 @@ export function Hero({
   image,
   imageAlt,
   full = false,
+  scrim = true,
+  srTitle,
 }: HeroProps) {
   return (
     <section
-      className={`relative flex items-center justify-center overflow-hidden ${
-        full ? "min-h-[85svh]" : "min-h-[40svh] md:min-h-[55svh]"
+      className={`relative flex items-center justify-center overflow-hidden px-(--spacing-gutter) pt-(--header-h) ${
+        full ? "min-h-[96svh]" : "min-h-[60svh] md:min-h-[82.5svh]"
       }`}
     >
+      {srTitle && <h1 className="sr-only">{srTitle}</h1>}
       <Image
         src={image}
         alt={imageAlt}
         fill
         preload
+        quality={85}
         sizes="100vw"
-        className="object-cover"
+        className={`hero-photo object-cover ${
+          full ? "object-center" : "object-top"
+        }`}
       />
-      <div aria-hidden className="scrim absolute inset-0" />
-      <div className="on-dark relative px-(--spacing-gutter) text-center text-linen">
-        {eyebrow && <p className="eyebrow mb-6">{eyebrow}</p>}
+      {scrim && <div aria-hidden className="scrim absolute inset-0" />}
+      {!full && <div aria-hidden className="hero-shade absolute inset-0" />}
 
-        <h1 className={full ? "text-display-hero font-myroge" : "text-display-lg"}>
-          {titleTop}
-          {titleBottom && (
-            <>
-              <br />
-              {titleBottom}
-            </>
+      {(titleTop || eyebrow || subtitle) && (
+        <div className="hero-enter on-dark relative mx-auto max-w-(--container-content) text-center text-cream">
+          {eyebrow && <p className="eyebrow mb-6">{eyebrow}</p>}
+
+          {titleTop && (
+            <h1 className={full ? "text-hero-title font-myroge" : "text-display-lg"}>
+              {titleTop}
+              {titleBottom && (
+                <>
+                  <br />
+                  {titleBottom}
+                </>
+              )}
+            </h1>
           )}
-        </h1>
 
-        {subtitle && <p className="eyebrow mt-10">{subtitle}</p>}
-      </div>
+          {subtitle && <p className={`eyebrow mt-10 ${full ? "text-hero-sub" : ""}`}>{subtitle}</p>}
+        </div>
+      )}
     </section>
   );
 }

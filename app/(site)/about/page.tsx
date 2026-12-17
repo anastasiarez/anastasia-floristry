@@ -19,7 +19,6 @@ export default function AboutPage() {
     <>
       <Hero
         titleTop={about.hero.title}
-        eyebrow={about.hero.eyebrow}
         image={about.hero.image}
         imageAlt={about.hero.imageAlt}
       />
@@ -30,9 +29,10 @@ export default function AboutPage() {
         body={about.bio.body}
         image={about.bio.image}
         imageAlt={about.bio.imageAlt}
+        images={about.bio.photos}
+        carouselLabel={about.bio.carouselLabel}
         cta={about.bio.cta}
         side="left"
-        tone="sandstone"
       />
 
       <Section width="content">

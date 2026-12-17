@@ -39,6 +39,7 @@ next-env.d.ts
 
 # Photo originals: stay local, never committed
 incoming/
+/photos/
 
 
 # Brand source assets (144MB of EPS/PDF/AI working files from the designer).

@@ -2,12 +2,11 @@ import type { ReactNode } from "react";
 import { Reveal } from "./Reveal";
 
 /**
- * Standard vertical section. Handles the page rhythm and optional banding
+ * Standard vertical section. Handles the page rhythm
  * so individual pages never set their own padding.
  */
 export function Section({
   children,
-  tone = "linen",
   width = "wide",
   id,
   compact = false,
@@ -16,7 +15,6 @@ export function Section({
   children: ReactNode;
   /** Half-height padding, for an intro of a sentence or two. */
   compact?: boolean;
-  tone?: "linen" | "sandstone";
   width?: "wide" | "content";
   id?: string;
   className?: string;
@@ -24,7 +22,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={`${tone === "sandstone" ? "bg-sandstone" : "bg-linen"} ${compact ? "py-(--spacing-section-sm)" : "py-(--spacing-section)"} ${className}`}
+      className={`bg-linen ${compact ? "py-(--spacing-section-sm)" : "py-(--spacing-section)"} ${className}`}
     >
       <div
         className={`mx-auto px-(--spacing-gutter) ${
@@ -46,6 +44,7 @@ export function SectionIntro({
   title,
   body,
   as = "h2",
+  lead = false,
 }: {
   eyebrow?: string;
   title?: string;
@@ -56,6 +55,8 @@ export function SectionIntro({
    * not left without one.
    */
   as?: "h1" | "h2";
+  /** Set the body copy at the larger lead size. */
+  lead?: boolean;
 }) {
   const Heading = as;
 
@@ -63,9 +64,9 @@ export function SectionIntro({
     <Reveal className="mx-auto max-w-(--container-content) text-center">
       {eyebrow && <p className="eyebrow text-evergreen">{eyebrow}</p>}
       {title && (
-        <Heading className={`mt-6 ${as === "h1" ? "text-display-sm" : "text-display-xs"}`}>{title}</Heading>
+        <Heading className={`mt-7 ${as === "h1" ? "text-display-sm" : "text-display-xs"}`}>{title}</Heading>
       )}
-      {body && <p className="mt-8">{body}</p>}
+      {body && <p className={`mt-9 ${lead ? "text-lead" : ""}`}>{body}</p>}
     </Reveal>
   );
 }

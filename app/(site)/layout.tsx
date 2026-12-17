@@ -1,5 +1,6 @@
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { BackToTop } from "@/components/BackToTop";
 import { PageFade } from "@/components/PageFade";
 
 /**
@@ -12,6 +13,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Nav />
       <main id="main">
         <PageFade>{children}</PageFade>
+        <BackToTop />
       </main>
       <Footer />
     </>

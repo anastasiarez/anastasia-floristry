@@ -1,9 +1,9 @@
 # Photo brief
 
-What to supply, and at what size. Generated from `scripts/slots.mjs` — do not
-edit this file by hand, run `pnpm brief` instead.
+What to supply, and at what size. Hand-maintained to match
+`scripts/slots.mjs`, which is the source of truth.
 
-**13 fixed images, plus 3 per portfolio gallery.**
+**16 fixed images, plus 89 photos across the five portfolio galleries.**
 
 ## The easy way
 
@@ -29,29 +29,40 @@ Listed most visible first, so if time is short, start at the top.
 
 | Where it goes | Path | Min size (px) | Ratio | Orientation | Text over it? | Notes |
 |---|---|---|---|---|---|---|
-| Home hero | `/images/home/hero.jpg` | 2400 × 1600 | 3:2 | landscape | **yes** | The most important photo on the site. Full-screen behind the studio name. |
+| Home hero | `/images/home/hero.jpg` | 2400 × 1600 | 3:2 | landscape | **yes** | The most important photo on the site. Full-screen on the home page and the shared photo header on every page. Keep the top area calm and mid-to-dark: the cream logo sits top-left and the Menu control top-right. The home hero centres the photo; inner banners anchor to the top and short phone banners add a header shade. |
 | Closing call-to-action | `/images/home/cta.jpg` | 2400 × 1400 | 12:7 | landscape | **yes** | Appears at the bottom of EVERY page behind white text and a button. Choose deliberately. |
-| Portrait of Anastasia | `/images/about/portrait.jpg` | 1200 × 1500 | 4:5 | portrait | no | A photo of her, ideally working with flowers rather than a posed headshot. |
+| Portrait of Anastasia | `/images/about/portrait.jpg` | 1200 × 1500 | 4:5 | portrait | no | A photo of her, ideally working with flowers rather than a posed headshot. First frame of the about-page carousel. |
+| Portrait of Anastasia — 2 | `/images/about/portrait-2.jpg` | 1200 × 1500 | 4:5 | portrait | no | Second frame of the about-page carousel. |
+| Portrait of Anastasia — 3 | `/images/about/portrait-3.jpg` | 1200 × 1500 | 4:5 | portrait | no | Third frame of the about-page carousel. |
 | Service: Signature Weddings | `/images/services/signature-weddings.jpg` | 1200 × 1500 | 4:5 | portrait | no | A full wedding look. Ceremony installation or a hero bouquet. |
 | Service: Intimate Celebrations | `/images/services/intimate-celebrations.jpg` | 1200 × 1500 | 4:5 | portrait | no | Smaller scale: refined table arrangements, or a single statement ceremony piece. |
 | Home — approach block | `/images/home/approach.jpg` | 1200 × 1500 | 4:5 | portrait | no | Beside the seasonal-design text. A working or detail shot beats a wide venue shot. |
 | Portfolio hero | `/images/portfolio/hero.jpg` | 2400 × 1400 | 12:7 | landscape | **yes** | Banner. Text overlaid centred. |
 | About hero | `/images/about/hero.jpg` | 2400 × 1400 | 12:7 | landscape | **yes** | Banner. Text overlaid centred. |
 | Services hero | `/images/services/hero.jpg` | 2400 × 1400 | 12:7 | landscape | **yes** | Banner. Text overlaid centred. |
-| Home — full-width band | `/images/home/band.jpg` | 2400 × 1400 | 12:7 | landscape | no | Full-width divider. No text over it. Parallax on desktop, so depth helps. |
 | About — band | `/images/about/band.jpg` | 2400 × 1200 | 2:1 | landscape | no | Full-width divider. No text. |
 | Services — band | `/images/services/band.jpg` | 2400 × 1200 | 2:1 | landscape | no | Full-width divider. No text. |
+| Blog — booking questions | `/images/blog/what-to-ask-a-florist-before-you-book.jpg` | 1200 × 900 | 4:3 | landscape | no | Thumbnail beside the post. A bouquet or a table detail works; it reads small, so keep it simple. |
+| Blog — seasonal flowers | `/images/blog/flowers-by-season-in-ontario.jpg` | 1200 × 900 | 4:3 | landscape | no | Thumbnail beside the post. Seasonal stems, ideally in the palette of that season. |
+| Blog — ceremony arch | `/images/blog/how-a-ceremony-arch-comes-together.jpg` | 1200 × 900 | 4:3 | landscape | no | Thumbnail beside the post. A finished arch or the installation in progress. |
 
 ## Per portfolio gallery
 
-Each gallery needs at least 3 photos. Pick a short slug like
-`smith-wedding`, then add the gallery to `content/portfolio.ts`.
+Each gallery holds every photo in its folder, listed slot by slot in
+`scripts/slots.mjs`. At rest the first three photos are shown; "See more"
+reveals the rest. The ingest scripts cover the fixed slots above, so gallery
+photos are added to `scripts/slots.mjs` directly before adding them to
+`content/portfolio.ts`.
 
 | Where it goes | Path | Min size (px) | Ratio | Orientation | Text over it? | Notes |
 |---|---|---|---|---|---|---|
-| Gallery — tall cell | `/images/portfolio/<gallery>/01.jpg` | 1000 × 1400 | 5:7 | portrait | no | Portrait. Spans two grid rows, so it anchors the layout. Use the strongest image. |
-| Gallery — wide cell | `/images/portfolio/<gallery>/02.jpg` | 1200 × 900 | 4:3 | landscape | no | Landscape. |
-| Gallery — wide cell | `/images/portfolio/<gallery>/03.jpg` | 1200 × 900 | 4:3 | landscape | no | Landscape. |
+| Gallery — portrait cell | `/images/portfolio/<gallery>/NN.jpg` | 1000 × 1400 | 5:7 | portrait | no | Portrait photos. Add to `scripts/slots.mjs` as a portrait cell. |
+| Gallery — landscape cell | `/images/portfolio/<gallery>/NN.jpg` | 1200 × 900 | 4:3 | landscape | no | Landscape photos. Add to `scripts/slots.mjs` as a landscape cell. |
+
+Current galleries: Emily & Brock (21 photos, 18 portrait, 3 landscape),
+Guliana & Regan (14, 13 portrait, 1 landscape), Hayley & Trent (18, all
+portrait), Rachel & Santi (21, 20 portrait, 1 landscape), Sarina & David
+(15, 5 portrait, 10 landscape).
 
 ## Things that will bite
 

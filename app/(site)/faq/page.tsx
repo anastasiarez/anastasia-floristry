@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { Hero } from "@/components/Hero";
 import { Section, SectionIntro } from "@/components/Section";
 import { CTABand } from "@/components/CTABand";
 import { faqs } from "@/content/faq";
 import { seo } from "@/content/seo";
 import { faqPage, home } from "@/content/pages";
+import { headerPhoto } from "@/content/site";
 
 export const metadata: Metadata = {
   title: seo.faq.title,
@@ -39,13 +41,15 @@ function FaqSchema() {
 export default function FaqPage() {
   return (
     <>
+      <Hero
+        titleTop={faqPage.title}
+        eyebrow={faqPage.eyebrow}
+        image={headerPhoto.image}
+        imageAlt={headerPhoto.imageAlt}
+      />
+
       <Section width="content">
-        <SectionIntro
-          as="h1"
-          eyebrow={faqPage.eyebrow}
-          title={faqPage.title}
-          body={faqPage.body}
-        />
+        <SectionIntro body={faqPage.body} />
 
         {/* Plain dl rather than accordions: every answer is in the initial
             HTML with no interaction needed, which is what crawlers and AI

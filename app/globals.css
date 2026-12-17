@@ -13,42 +13,43 @@
 
 @theme {
   /* ---- Colour ------------------------------------------------------------
-     The brand palette, verbatim from the guidelines. Names and values are the
-     designer's; do not rename them, they are how she and the designer refer to
-     these colours.
+     The palette is the designer's, carried from the brand guidelines. Ink and
+     the text accents are deepened so the site reads with more contrast on
+     screen than the print swatches did. Keep the names.
 
-     Prominence hierarchy per the guidelines' own diagram:
-     linen dominates, then sandstone, then ink and mauve, then the rest.
+     Every page and section sits on Linen. Sandstone and Mauve are no longer
+     used as surfaces: the old Sandstone bands and footer are gone.
 
-       linen      page background, the dominant surface
-       sandstone  alternate banded sections
+       linen      page background on every page (#F7F3EB)
+       cream      near-white type and halos on photos and ink
        ink        text and dark sections
-       mauve      accent, large display and script only (3.30:1 on linen)
+       mauve      accent, large display and script
        wisteria   soft decoration, borders
-       evergreen  accent that is also safe for small text (5.13:1 on linen)
-       sage       decoration only (1.98:1 on linen)
+       evergreen  accent that is also safe for small text
+       sage       decoration only
   */
-  --color-ink: #1f2936;
+  --color-ink: #1b2430;
   --color-linen: #f7f3eb;
-  --color-sandstone: #e0c9bf;
-  --color-mauve: #9e7e81;
-  --color-wisteria: #cec5cb;
-  --color-evergreen: #646957;
-  --color-sage: #acb29a;
+  /* The old near-white Linen. Linen is now a tinted surface, so light text on
+     dark photos needs its own token rather than borrowing the page colour. */
+  --color-cream: #f8f4ec;
+  --color-mauve: #8c6267;
+  --color-wisteria: #c3b7bf;
+  --color-evergreen: #565b48;
+  --color-sage: #9ca48b;
 
   /* ---- Accessible text variants -----------------------------------------
      mauve and sage are print-first values that fail AA for small text. These
-     are the same hues scaled toward black until they clear 4.5:1 on BOTH
-     backgrounds, sandstone being the harder one.
+     are the same hues scaled toward black until they clear 4.5:1 on Linen.
 
-     ink is already 13.28:1 on linen and needs no variant.
+     ink is already well above AA on linen and needs no variant.
 
      Rule: mauve, wisteria and sage are for LARGE display type, borders and
      decoration. For anything under 24px use ink, evergreen or mauve-tx.
      Verified by scripts/contrast.mjs, which parses this block directly.
   */
-  --color-mauve-tx: #675354;
-  --color-evergreen-tx: #55594a;
+  --color-mauve-tx: #5e464a;
+  --color-evergreen-tx: #4a4e3d;
 
   /* ---- Font families ----------------------------------------------------
      Wired to next/font in app/layout.tsx. Both are the substitutes the brand
@@ -60,6 +61,7 @@
   */
   --font-display: var(--font-prata), Georgia, "Times New Roman", serif;
   --font-script: var(--font-prata), Georgia, serif;
+  --font-cursive: var(--font-pinyon-script), "Brush Script MT", cursive;
   --font-body: var(--font-montserrat), system-ui, sans-serif;
   --font-myroge: var(--font-myroge-face), var(--font-prata), Georgia, "Times New Roman", serif;
 
@@ -70,6 +72,10 @@
   --text-display-hero: clamp(3.25rem, 13vw, 11.25rem);
   --text-display-lg: clamp(2.25rem, 7vw, 6.25rem);
   --text-display-sm: clamp(1.75rem, 4.5vw, 4.6875rem);
+  /* Full home hero: 25% above the earlier hero scale, with its subtitle
+     stepped up to match. */
+  --text-hero-title: clamp(2.625rem, 6.75vw, 7.03125rem);
+  --text-hero-sub: 1.125rem;
   --text-display-xs: clamp(1.75rem, 3vw, 3.4375rem);
   /* Holding page heading only. */
   --text-holding: clamp(1.5rem, 3.3vw, 3.25rem);
@@ -77,34 +83,57 @@
 
   --text-script-sm: clamp(1.75rem, 3.5vw, 3.125rem);
   --text-script-xs: clamp(1.5rem, 2.5vw, 2.5rem);
+  --text-review: clamp(1.9rem, 3.1vw, 2.9rem);
 
   /* Letter-spacing for the small uppercase headings (cards, FAQ questions,
      gallery titles, mobile menu). One value, not one per call site. */
   --tracking-heading: 0.12em;
 
-  /* 16px floor for body copy: Montserrat Light is thin, and 15px read faint
-     on Linen, especially on phones. */
+  /* 16px floor for body copy: even at Montserrat 400, 15px read small on
+     Linen, especially on phones. */
   --text-body: 1rem;
   --text-body-sm: 0.9375rem;
+  --text-lead: clamp(1.125rem, 1.6vw, 1.375rem);
   --text-label: 0.75rem;
 
   /* ---- Rhythm ----------------------------------------------------------- */
   /* ---- Motion -----------------------------------------------------------
-     The reference template faded elements in over 0.75s with a 0.25s delay,
-     and faded between pages over 0.75s. Kept for the scroll reveal; the page
+     Slower and softer than the template's 0.75s fade: content settles into
+     place rather than popping, with a slight blur that resolves. The page
      fade is shorter because navigation here is already instant.
   */
-  --reveal-distance: 1.25rem;
-  --page-fade: 0.45s;
+  --reveal-distance: 1.75rem;
+  --reveal-duration: 1s;
+  --page-fade: 0.6s;
 
-  --spacing-section: clamp(4.5rem, 10vw, 11rem);
+  --spacing-section: clamp(5.5rem, 11vw, 12.5rem);
+  /* A taller section for the home page approach block. */
+  --spacing-section-lg: clamp(7rem, 14vw, 16rem);
   /* For a section holding only a sentence or two, so it does not leave a
      full section of empty Linen above the first photo. */
-  --spacing-section-sm: clamp(3rem, 5vw, 5.5rem);
-  --spacing-gutter: clamp(1.25rem, 5vw, 5rem);
+  --spacing-section-sm: clamp(3.5rem, 6vw, 6.5rem);
+  --spacing-gutter: clamp(1.5rem, 5.5vw, 6rem);
+
+  /* The masthead carries the full lockup (crest, name, tagline), so it is
+     taller than the old link bar. The logo sits a little lower than the top
+     edge for breathing room; the logo and header height are derived from the
+     same values, and the hero pads its type by --header-h so a page title
+     never sits under the logo on a short screen. The menu control is offset
+     to sit level with the centre of the wordmark in the lockup. */
+  --header-pad: clamp(0.75rem, 1.1vw, 1.25rem);
+  --header-drop: clamp(0.5rem, 0.85vw, 0.75rem);
+  --header-top: calc(var(--header-pad) + var(--header-drop));
+  --logo-h: calc(clamp(9.5rem, 13vw, 12.75rem) - 2 * var(--header-pad));
+  --header-h: calc(var(--logo-h) + var(--header-pad) + var(--header-top));
+  --menu-offset: calc(var(--logo-h) * 0.65 - 1.375rem);
 
   --container-content: 46rem;
   --container-wide: 82.5rem;
+  /* Half the page width so the mark reads as a quiet backdrop, not a stamp. */
+  --size-bird: clamp(13rem, 48vw, 48rem);
+  /* Three times the earlier echo, so the mark stretches across the heading
+     and the venue logos behind them. */
+  --size-bird-soft: clamp(36rem, 78vw, 90rem);
 }
 
 /* ==========================================================================
@@ -125,14 +154,16 @@
     color: var(--color-ink);
     font-family: var(--font-body);
     font-size: var(--text-body);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.85;
   }
 
-  /* Display headings: uppercase, wide, light. The signature of the design. */
+  /* Display headings: uppercase, wide, and heavier than the brand book's
+     regular cut. Myroge ships one weight, so the browser synthesises 600: at
+     display sizes it reads as a firmer stroke without changing the face. */
   h1, h2, h3 {
     font-family: var(--font-myroge);
-    font-weight: 400;
+    font-weight: 600;
     line-height: 1.1;
     text-transform: uppercase;
     text-wrap: balance;
@@ -144,7 +175,7 @@
 
   ::selection {
     background-color: var(--color-mauve);
-    color: var(--color-linen);
+    color: var(--color-cream);
   }
 
   :focus-visible {
@@ -179,6 +210,16 @@
     text-transform: none;
   }
 
+  /* Cursive quotation for the Google review slideshow. */
+  .review-quote {
+    font-family: var(--font-cursive);
+    font-size: var(--text-review);
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.5;
+    text-transform: none;
+  }
+
   /* Text link with the design's slow underline reveal. */
   .link-underline {
     background-image: linear-gradient(currentColor, currentColor);
@@ -207,7 +248,7 @@
     color: var(--color-linen);
   }
   .btn-light:hover {
-    background-color: var(--color-linen);
+    background-color: var(--color-cream);
     color: var(--color-ink);
   }
   .btn-sm {
@@ -241,19 +282,6 @@
   }
 }
 
-/* Text colour on Sandstone bands.
-   Brand Evergreen and Mauve drop below AA on Sandstone (3.59:1 and 2.31:1),
-   so inside a Sandstone band they swap to their darker text variants. One rule
-   here instead of every component having to know which band it sits in.
-   Deliberately unlayered: Tailwind utilities live in a cascade layer, and only
-   an unlayered rule can override them. Guarded by `pnpm contrast`. */
-.bg-sandstone .text-evergreen {
-  color: var(--color-evergreen-tx);
-}
-.bg-sandstone .text-mauve {
-  color: var(--color-mauve-tx);
-}
-
 /* Windows High Contrast / forced colours: lines drawn with a background
    colour (hamburger, close icon, testimonial dots) would vanish. */
 @media (forced-colors: active) {
@@ -267,13 +295,37 @@
   outline-color: var(--color-linen);
 }
 
+/* Phone-width page banners are short and show only the top of the hero photo,
+   which can expose pale blooms under the cream masthead. Hold a short ink shade
+   across the header band on those banners only; the full-height home hero
+   centres the photo below a darker upper background. */
+.hero-shade {
+  display: none;
+}
+@media (max-width: 47.999rem) {
+  .hero-shade {
+    display: block;
+    height: calc(var(--header-h) + 3rem);
+    inset: 0 0 auto 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-ink) 88%, transparent) 0,
+      color-mix(in srgb, var(--color-ink) 82%, transparent) var(--header-h),
+      transparent 100%
+    );
+  }
+}
+
 /* Darkening behind white text on photos (Hero, CTA band). Strongest in the
-   centre where the text sits, lighter at the edges so the photo still reads. */
+   centre where the text sits, lighter at the edges so the photo still reads.
+   66% ink at the centre is what keeps the small hero eyebrow above 4.5:1 even
+   on a near-white photo; see the audit in scripts/contrast.mjs. */
 .scrim {
   background: radial-gradient(
     ellipse at center,
-    color-mix(in srgb, var(--color-ink) 55%, transparent),
-    color-mix(in srgb, var(--color-ink) 20%, transparent)
+    color-mix(in srgb, var(--color-ink) 66%, transparent),
+    color-mix(in srgb, var(--color-ink) 24%, transparent)
   );
 }
 
@@ -293,24 +345,65 @@
    and the full-bleed bands scroll at a different rate to the page.
    ========================================================================== */
 
-/* Scroll reveal, CSS only (see components/Reveal.tsx).
-   Fades and lifts each .reveal block as it enters the viewport, tied to scroll
-   position. Gated twice: browsers without scroll-driven animations and anyone
-   asking for reduced motion get the content as-is, never hidden. */
-@keyframes reveal {
-  from {
-    opacity: 0;
-    translate: 0 var(--reveal-distance);
+/* Scroll reveal (see components/Reveal.tsx).
+   Elements start slightly low, soft and transparent, then settle into place
+   when an IntersectionObserver marks them visible. The long, decelerating
+   curve is what makes it feel like the content is arriving rather than
+   popping in. Content is never hidden from reduced-motion users or from
+   browsers without JavaScript (see the noscript rule in app/layout.tsx). */
+.reveal {
+  opacity: 0;
+  translate: 0 var(--reveal-distance);
+  filter: blur(4px);
+  transition:
+    opacity var(--reveal-duration) cubic-bezier(0.22, 1, 0.36, 1),
+    translate var(--reveal-duration) cubic-bezier(0.22, 1, 0.36, 1),
+    filter var(--reveal-duration) cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  translate: none;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    translate: none;
+    filter: none;
+    transition: none;
   }
 }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
+
+/* Printing should not depend on anything having been scrolled into view. */
+@media print {
+  .reveal {
+    opacity: 1;
+    translate: none;
+    filter: none;
   }
+}
+
+/* Hero entrance: the photo eases out of a slow zoom while the type rises
+   through a short blur. Runs once, on page load. */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+    filter: blur(8px);
+  }
+}
+.hero-enter {
+  animation: hero-in 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+@keyframes hero-photo-in {
+  from {
+    scale: 1.06;
+  }
+}
+.hero-photo {
+  animation: hero-photo-in 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Page crossfade on navigation. */
@@ -325,6 +418,30 @@
   to {
     opacity: 1;
   }
+}
+
+/* Lenis smooth scrolling (see components/SmoothScroll.tsx).
+   The library puts `lenis` and `lenis-smooth` on <html>; these rules stop
+   native smooth scrolling and embedded frames from fighting its rAF loop. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+/* Fallback hold while a modal is open when Lenis is off (reduced motion). */
+html.scroll-locked {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
 }
 
 /* Parallax band.

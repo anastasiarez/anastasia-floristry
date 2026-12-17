@@ -3,7 +3,7 @@ import { Hero } from "@/components/Hero";
 import { Section, SectionIntro } from "@/components/Section";
 import { ContactForm } from "@/components/ContactForm";
 import { contactPage } from "@/content/pages";
-import { site } from "@/content/site";
+import { headerPhoto, site } from "@/content/site";
 import { seo } from "@/content/seo";
 
 export const metadata: Metadata = {
@@ -15,13 +15,14 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
+      <Hero
+        titleTop={contactPage.heading.title}
+        image={headerPhoto.image}
+        imageAlt={headerPhoto.imageAlt}
+      />
+
       <Section width="content">
-        <SectionIntro
-          as="h1"
-          eyebrow={contactPage.heading.eyebrow}
-          title={contactPage.heading.title}
-          body={contactPage.intro.body}
-        />
+        <SectionIntro body={contactPage.intro.body} />
 
         <div className="mt-16">
           <ContactForm />

@@ -44,4 +44,9 @@ export const seo = {
     description:
       "Common questions about booking wedding florals in Ontario: lead times, budgets, delivery areas, seasonal availability and what is included.",
   },
+  blog: {
+    title: "Blog",
+    description:
+      "Notes from the Anastasia Floristry studio: seasonal flower ideas, planning advice and a look behind recent wedding and event designs in Ontario.",
+  },
 } as const;

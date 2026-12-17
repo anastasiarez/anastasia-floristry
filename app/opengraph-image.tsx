@@ -16,9 +16,8 @@ export const contentType = "image/png";
 
 // ImageResponse cannot read CSS variables; these match app/globals.css tokens.
 const linen = "#f7f3eb";
-const sandstone = "#e0c9bf";
-const ink = "#1f2936";
-const mauve = "#9e7e81";
+const ink = "#1b2430";
+const mauve = "#8c6267";
 
 /**
  * The lockup as a data URL. Cached because a file read is I/O: without it,
@@ -46,7 +45,6 @@ export default async function OpengraphImage() {
           alignItems: "center",
           justifyContent: "center",
           backgroundColor: linen,
-          backgroundImage: `linear-gradient(135deg, ${sandstone} 0%, ${linen} 45%, ${sandstone} 100%)`,
           color: ink,
           fontFamily: "sans-serif",
         }}

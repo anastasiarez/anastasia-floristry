@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { SectionLink } from "@/components/SectionLink";
 import { Hero } from "@/components/Hero";
-import { Section, SectionIntro } from "@/components/Section";
+import { Section } from "@/components/Section";
 import { Gallery } from "@/components/Gallery";
 import { Testimonials } from "@/components/Testimonials";
 import { CTABand } from "@/components/CTABand";
 import { portfolioPage, home } from "@/content/pages";
-import { galleries, galleryCells } from "@/content/portfolio";
+import { galleries, galleryCopy } from "@/content/portfolio";
 import { testimonials } from "@/content/testimonials";
 import { seo } from "@/content/seo";
 
@@ -21,23 +21,27 @@ export default function PortfolioPage() {
     <>
       <Hero
         titleTop={portfolioPage.hero.title}
-        eyebrow={portfolioPage.hero.eyebrow}
         image={portfolioPage.hero.image}
         imageAlt={portfolioPage.hero.imageAlt}
       />
 
-      <Section width="content" compact>
-        <SectionIntro body={portfolioPage.intro.body} />
-      </Section>
-
-      {/* One banded section per gallery, alternating tone. */}
-      {galleries.map((gallery, i) => (
-        <Section key={gallery.slug} tone={i % 2 === 0 ? "sandstone" : "linen"} id={gallery.slug}>
+      {galleries.map((gallery) => (
+        <Section key={gallery.slug} id={gallery.slug}>
           <div className="mb-16 text-center">
-            <h2 className="text-display-2xs tracking-heading">{gallery.title}</h2>
-            <p className="eyebrow mt-4 text-evergreen">{gallery.caption}</p>
+            <h2 className="text-display-xs">{gallery.title}</h2>
+            <p className="mt-5 text-body uppercase tracking-heading text-evergreen">
+              <a
+                href={gallery.venue.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-underline inline-block"
+              >
+                {gallery.venue.name}
+                <span className="sr-only"> {galleryCopy.newTab}</span>
+              </a>
+            </p>
           </div>
-          <Gallery images={galleryCells(gallery.images)} />
+          <Gallery images={gallery.images} />
           <SectionLink href="/contact">{portfolioPage.galleryEnquire}</SectionLink>
         </Section>
       ))}

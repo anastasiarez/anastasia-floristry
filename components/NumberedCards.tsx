@@ -27,7 +27,7 @@ export function NumberedCards({
     <ol className={`grid gap-14 md:gap-12 ${columns}`}>
       {items.map((item, i) => (
         <li key={item.title}>
-          <Reveal>
+          <Reveal delay={i * 90}>
           {numbered && (
             <p className="script mb-4 text-script-xs text-evergreen">
               {String(i + 1).padStart(2, "0")}

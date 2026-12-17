@@ -1,4 +1,5 @@
 import { pricing, services } from "./services";
+import { headerPhoto, sageBird } from "./site";
 
 /**
  * PAGE COPY
@@ -23,10 +24,9 @@ export const holding = {
 };
 
 export const home = {
-  /** Heading and link around the photo strip of featured work. */
   featured: {
     eyebrow: "Portfolio",
-    title: "Recent work",
+    title: "Our recent work",
     link: "See the portfolio",
   },
   services: {
@@ -35,30 +35,24 @@ export const home = {
     link: "Services and pricing",
   },
   hero: {
-    /** Split across two lines in the hero. Keep each part short. */
-    titleTop: "anastasia",
-    titleBottom: "floristry",
-    subtitle: "Weddings & Events in Southwestern Ontario",
-    image: "/images/home/hero.jpg",
-    imageAlt: "Floral arrangement by Anastasia Floristry",
-  },
-  intro: {
-    eyebrow: "Welcome",
-    title: "Flowers that belong to the day they were made for",
-    body: `Every wedding has a season, a room and a light of its own. We design to those things rather than to a trend, which means the flowers look like they were always meant to be there.`,
+    ...headerPhoto,
+    titleTop: "Wedding florals that look and feel",
+    titleBottom: "just like you",
+    subtitle: "Artful, romantic, and luxurious",
+    scrim: true,
   },
   approach: {
-    eyebrow: "Our approach",
-    title: "Designed around the season, the venue and you",
-    body: `We work with what is genuinely at its best on your date, sourced as locally as the season allows. The result is florals that feel abundant and unforced.`,
+    eyebrow: "Welcome",
+    title: "Flowers that belong to the day they were made for",
+    body: [
+      `Every wedding has a season, a room and a light of its own, and flowers that truly belong to the day they were made for.`,
+      `We design around all of it. The venue, the time of year, the feeling you want to walk into. Working with what is genuinely at its best on your date, sourced as locally as the season allows, the result is florals that feel abundant, unforced and completely at home in the space.`,
+      `Every arrangement we create reflects your beauty, your story and the day that belongs only to you.`,
+    ],
     cta: { label: "More about us", href: "/about" },
     image: "/images/home/approach.jpg",
-    imageAlt: "Floral arrangement by Anastasia Floristry",
-  },
-  /** Full-width image band between sections. */
-  band: {
-    image: "/images/home/band.jpg",
-    imageAlt: "Floral arrangement by Anastasia Floristry",
+    imageAlt: "A bride in a white gown seated on stone steps holding her bouquet beside a tall pedestal arrangement of blush and white flowers, with a groom in a white suit and bow tie standing beside her outside a brick venue",
+    decor: sageBird,
   },
   cta: {
     title: "Tell us what you are planning",
@@ -73,8 +67,7 @@ export const about = {
   hero: {
     eyebrow: "About",
     title: "The studio",
-    image: "/images/about/hero.jpg",
-    imageAlt: "Anastasia Floristry studio",
+    ...headerPhoto,
   },
   intro: {
     eyebrow: "Our way of working",
@@ -95,7 +88,22 @@ export const about = {
      */
     body: `I grew up in rural Ukraine, in a place where everyone had a garden and flowers were simply part of ordinary life. That stayed with me through years of corporate work, until I finally gave in to it. More than 150 weddings later, I still get the same feeling walking into a room before the guests arrive.`,
     image: "/images/about/portrait.jpg",
-    imageAlt: "Anastasia, founder of Anastasia Floristry",
+    imageAlt: "Anastasia arranging peach and blush roses at a reception table in a brick hall",
+    photos: [
+      {
+        src: "/images/about/portrait.jpg",
+        alt: "Anastasia arranging peach and blush roses at a reception table in a brick hall",
+      },
+      {
+        src: "/images/about/portrait-2.jpg",
+        alt: "Anastasia arranging a centerpiece of white dahlias, peach roses, grapes and figs",
+      },
+      {
+        src: "/images/about/portrait-3.jpg",
+        alt: "Anastasia seated among blush and white floral installations outside a brick venue",
+      },
+    ],
+    carouselLabel: "Photos of Anastasia",
     cta: { label: "See my work", href: "/portfolio" },
   },
   values: {
@@ -127,8 +135,7 @@ export const servicesPage = {
     eyebrow: "Services",
     title: "What we do",
     subtitle: "Signature weddings and intimate celebrations",
-    image: "/images/services/hero.jpg",
-    imageAlt: "Floral arrangement by Anastasia Floristry",
+    ...headerPhoto,
   },
   intro: {
     body: `Every enquiry is quoted individually, because the right answer depends on your venue, your season and the scale of the day. Below is the shape of what we offer.`,
@@ -152,15 +159,11 @@ export const servicesPage = {
 export const portfolioPage = {
   hero: {
     eyebrow: "Portfolio",
-    title: "Recent work",
-    image: "/images/portfolio/hero.jpg",
-    imageAlt: "Floral arrangement by Anastasia Floristry",
+    title: "Our recent work",
+    ...headerPhoto,
   },
   /** Under each gallery, linking to the enquiry form. */
   galleryEnquire: "Enquire about your date",
-  intro: {
-    body: `A selection of recent weddings and events. Each one was designed for its own room, season and couple.`,
-  },
 };
 
 export const contactPage = {

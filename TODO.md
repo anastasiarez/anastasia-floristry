@@ -34,8 +34,9 @@
 Live at https://anastasiafloristry.com — structurally complete, still wearing
 placeholders. Run `pnpm check` for the current machine-readable state.
 
-As of 2026-11-13: **19 placeholder images** (every photo on the full site),
-no real testimonials, and 9 facts awaiting her confirmation. Run `pnpm check`.
+As of 2026-12-14: **16 placeholder images**, the three about-page portraits
+now in place, no real testimonials, and open facts awaiting her confirmation.
+Run `pnpm check`.
 
 ---
 
@@ -116,7 +117,7 @@ Things a visitor would notice today.
 - [ ] **Remove the holding page and preview mode.** Steps in AGENTS.md,
       "Holding page and preview mode".
 
-- [ ] **Her photos.** 13 fixed slots + 3 per gallery. Drop originals in
+- [ ] **Her photos.** 15 fixed slots + 3 per gallery. Drop originals in
       `incoming/`, then `pnpm ingest:scan` → review `assignment.json` →
       `pnpm ingest:build`. Sizes and ratios: `docs/photo-brief.md`.
       Instagram exports (~1080px) are too small for heroes.

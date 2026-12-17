@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { posts } from "./content/blog";
 import { previewCookie, routes, site } from "./content/site";
 
 const nextConfig: NextConfig = {
@@ -23,6 +24,7 @@ const nextConfig: NextConfig = {
    */
   images: {
     minimumCacheTTL: 300,
+    qualities: [75, 85, 87],
   },
 
   cacheComponents: true,
@@ -50,6 +52,9 @@ const nextConfig: NextConfig = {
     return [
       ...routes.filter(({ href }) => href !== "/").map(({ href }) => href),
       "/home-preview",
+      // Post pages live under /blog but are not in `routes`: gate them too,
+      // or they would be readable while the rest of the site is held back.
+      ...posts.map((post) => `/blog/${post.slug}`),
     ].map((source) => ({
       source,
       missing: notPreviewing,

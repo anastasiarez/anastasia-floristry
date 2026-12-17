@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import type { MetadataRoute } from "next";
+import { posts } from "@/content/blog";
 import { routes, site } from "@/content/site";
 
 /**
@@ -22,10 +23,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const lastModified = new Date();
 
-  return routes.map((r) => ({
+  const pages = routes.map((r) => ({
     url: new URL(r.href, site.url).toString(),
     lastModified,
-    changeFrequency: r.href === "/" ? "monthly" : "yearly",
+    changeFrequency: r.href === "/" ? ("monthly" as const) : ("yearly" as const),
     priority: r.priority,
   }));
+
+  const articles = posts.map((post) => ({
+    url: new URL(`/blog/${post.slug}`, site.url).toString(),
+    lastModified: new Date(post.date),
+    changeFrequency: "yearly" as const,
+    priority: 0.5,
+  }));
+
+  return [...pages, ...articles];
 }

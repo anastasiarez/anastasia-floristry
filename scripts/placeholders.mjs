@@ -8,7 +8,7 @@
  * Safe to re-run after real photos land: existing files are skipped.
  */
 
-import { mkdir, writeFile, readFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import sharp from "sharp";
 import {
@@ -22,15 +22,6 @@ import {
 
 const FORCE = process.argv.includes("--force");
 const OUT = PUBLIC_DIR;
-/**
- * Gallery slugs are read out of content/portfolio.ts rather than hardcoded, so
- * adding a gallery there (a content-only edit, as that file's header promises)
- * produces stand-ins for it instead of a broken grid.
- */
-const galleryScope = await readFile("content/portfolio.ts", "utf8");
-const GALLERIES = [
-  ...new Set([...galleryScope.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1])),
-];
 
 /**
  * Gradient pairs drawn from the brand palette, so stand-ins read as part of the
@@ -42,19 +33,14 @@ const GALLERIES = [
  * and the site is live enough that visible labels are a liability.
  */
 const TONES = [
-  ["#f7f3eb", "#e0c9bf"], // linen -> sandstone
-  ["#e0c9bf", "#cec5cb"], // sandstone -> wisteria
-  ["#f7f3eb", "#cec5cb"], // linen -> wisteria
-  ["#e9e4dc", "#acb29a"], // warm neutral -> sage
+  ["#f7f3eb", "#e9e2d5"], // linen -> deeper warm neutral
+  ["#e9e2d5", "#c3b7bf"], // warm neutral -> wisteria
+  ["#f7f3eb", "#c3b7bf"], // linen -> wisteria
+  ["#efe9dc", "#9ca48b"], // warm neutral -> sage
 ];
 
-// Every slot, with gallery cells expanded per placeholder gallery.
-const targets = [
-  ...slots,
-  ...GALLERIES.flatMap((g) =>
-    gallerySlots.map((s) => ({ ...s, path: `/images/portfolio/${g}/${s.suffix}` })),
-  ),
-];
+// Every slot: the fixed site images plus every gallery image.
+const targets = [...slots, ...gallerySlots];
 
 let written = 0;
 let skipped = 0;

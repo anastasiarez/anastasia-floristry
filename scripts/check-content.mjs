@@ -113,7 +113,7 @@ const total = Object.values(findings).reduce((n, v) => n + v.length, 0);
 console.log(`\n${"-".repeat(60)}`);
 console.log(total === 0 ? "Content is complete." : `Outstanding: ${counts.join(", ")}`);
 console.log(
-  `Slots defined: ${slots.length} fixed + ${gallerySlots.length} per gallery.`,
+  `Slots defined: ${slots.length} fixed + ${gallerySlots.length} gallery.`,
 );
 
 process.exit(total === 0 ? 0 : 1);
