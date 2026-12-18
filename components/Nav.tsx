@@ -214,7 +214,7 @@ export function Nav() {
         inert={!open}
         onMouseEnter={cancelHoverClose}
         onMouseLeave={hideMenuSoon}
-        className={`fixed inset-y-0 right-0 z-50 flex w-full flex-col border-l border-ink/10 bg-linen outline-none transition-transform duration-500 ease-out lg:w-1/4 ${
+        className={`fixed inset-y-0 right-0 z-50 flex w-full flex-col border-l border-mauve/20 bg-linen outline-none transition-transform duration-500 ease-out lg:w-1/4 ${
           open ? "translate-x-0" : "pointer-events-none translate-x-full"
         }`}
       >
@@ -232,6 +232,7 @@ export function Nav() {
         </div>
 
         <div className="flex flex-1 flex-col items-center justify-center gap-9 overflow-y-auto px-6 py-8 text-center">
+          <span aria-hidden="true" className="brand-sprig w-9 text-mauve" />
           <ul className="flex flex-col items-center gap-4">
             {menuLinks.map((item) => {
               const active = isActive(pathname, item.href);
@@ -241,7 +242,7 @@ export function Nav() {
                     href={item.href}
                     onClick={close}
                     aria-current={active ? "page" : undefined}
-                    className={`link-hover inline-block px-5 py-1.5 font-myroge text-display-2xs font-semibold tracking-heading uppercase transition-colors duration-300 hover:bg-ink hover:text-cream focus-visible:bg-ink focus-visible:text-cream ${
+                    className={`link-hover inline-block px-5 py-1.5 font-myroge text-display-2xs font-semibold tracking-heading uppercase transition-colors duration-300 hover:bg-evergreen hover:text-linen focus-visible:bg-evergreen focus-visible:text-linen ${
                       active ? "text-evergreen-tx" : "text-ink"
                     }`}
                   >

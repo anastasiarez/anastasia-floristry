@@ -164,7 +164,7 @@ All colour, type and spacing values live in the `@theme` block at the top of
 value there and it propagates everywhere.
 
 Never write a raw hex colour or a `text-[42px]` in a component. Use the
-tokens: `text-taupe`, `bg-linen`, `text-display-sm`, `py-(--spacing-section)`.
+tokens: `text-ink`, `bg-linen`, `text-display-sm`, `py-(--spacing-section)`.
 
 Type sizes are fluid `clamp()` values, so they scale smoothly between mobile
 and desktop rather than snapping at a breakpoint. If something looks wrong at
@@ -172,22 +172,25 @@ an in-between width, fix the clamp, do not add a breakpoint override.
 
 ### The fonts
 
-`app/layout.tsx` wires them up. Two are free substitutes for commercial fonts
-used by the reference design. Pinyon Script is screen-only and used just for
-the Google review quotes.
+`app/layout.tsx` wires them up:
 
-| Role | Currently | Should become (brand) |
-|---|---|---|
-| Display | Jost 300 | **Playfair Display** or **Prata** (serif) |
-| Script | Prata (substitute) | logo only; Pinyon Script for review quotes |
-| Body | Poppins 300/400 | **Montserrat Light** |
+| Role | Current face |
+|---|---|
+| Display / headings | **Myroge** (licensed local woff; Prata fallback) |
+| Eyebrow / button / labels | **Montserrat 600** |
+| Body | **Montserrat 400** |
+| Script accents | Prata (display serif) |
+| Review quotes | Pinyon Script (screen-only, Google reviews) |
 
-The "currently" column is pre-brand. See the Brand identity section below for
-the real specification and the sanctioned free substitutes.
+Myroge ships only a 400 cut, so headings request 600 and the browser
+synthesises the heavier weight. Montserrat is 400 rather than the guidelines'
+Light cut because Light read faint at 16px on Linen; 600 carries eyebrows, form
+labels and emphasis. The brand's script face (OPTIExcelsior) is licensed for
+the logo only, so it is not loaded as a web font.
 
-To move to licensed fonts, swap the two `next/font/google` calls in
-`app/layout.tsx` for `next/font/local` pointing at the woff2 files. Nothing
-else changes, because `globals.css` consumes them via CSS variables.
+Swapping a face means changing its `next/font` call in `app/layout.tsx`;
+`globals.css` consumes the result through CSS variables, so nothing else
+changes.
 
 ## Images
 
@@ -467,23 +470,29 @@ her. But flag the mismatch whenever touching FAQ, services or form copy.
 | Token | Hex | Role |
 |---|---|---|
 | Ink | `#1B2430` | darkest, text and dark sections |
-| Linen | `#F7F3EB` | **every** page and section background |
+| Linen | `#F7F3EB` | dominant page and section background |
 | Cream | `#F8F4EC` | type and halos on photos and dark sections |
-| Mauve | `#8C6267` | accent, large display and script |
-| Wisteria | `#C3B7BF` | soft accent |
-| Evergreen | `#565B48` | deep green |
-| Sage | `#9CA48B` | light green |
+| Sandstone | `#E0C9BF` | warm blush surfaces and photo mats |
+| Mauve | `#8C6267` | accent, large display, script and the floral sprig |
+| Wisteria | `#CEC5CB` | soft lavender section washes and cards |
+| Evergreen | `#565B48` | deep green buttons, structure and the footer |
+| Sage | `#ACB29A` | soft green cards and decoration |
 
-Every page and section now sits on the same Linen. Sandstone and Mauve are no
-longer used as surfaces: the alternating Sandstone bands, the Sandstone footer
-and the `tone` prop those bands needed have been removed. Mauve survives only
-as an accent (large display type, script, dots, hairlines), and Sandstone is no
-longer a token at all.
+Linen remains the dominant surface. Sandstone is back as a token after a short
+period when every section sat on Linen; Sandstone, Wisteria, Sage and a light
+Evergreen tint now come through as soft fills: `Section` takes a `surface`
+prop (`linen`, `sandstone`, `wisteria`, `sage`), `SplitFeature` takes a `mat`
+prop for the offset block behind photos, and `NumberedCards` cycles through
+the tints. Mauve stays an accent (large display type, script, dots, hairlines,
+the floral sprig used above section headings and in the menu). The closing CTA
+stays on a photo, the footer is Evergreen, and outlined buttons use Evergreen
+borders with Evergreen hover fills.
 
 The hues are the designer's. Ink and the text accents are deeper than the
 print swatches so the site holds contrast on screen (Mauve in particular).
 `--color-mauve-tx` and `--color-evergreen-tx` are the small-text variants.
-Re-run `node scripts/contrast.mjs` after touching any of them.
+Re-run `node scripts/contrast.mjs` after touching any of them, and add a check
+whenever a new tinted background carries text.
 
 ### Typography
 
@@ -502,12 +511,10 @@ choice, not an extra font file.
 The guidelines explicitly name those Google alternatives, so using them is
 sanctioned rather than a compromise.
 
-**The display face changes character.** The site currently uses Jost, a
-geometric sans. The brand calls for a high-contrast serif, matching the serif
-wordmark. That is a real visual shift, not a swap of similar fonts.
-
-Body should be Montserrat Light, not Poppins. Poppins remains valid for
-eyebrow and button copy.
+The site now uses **Myroge** for headings, matching the serif wordmark, with
+Prata as fallback and for small script accents. Body copy is Montserrat 400
+rather than Light for legibility at 16px on Linen; 600 carries eyebrows, labels
+and emphasis.
 
 ### Logo assets
 

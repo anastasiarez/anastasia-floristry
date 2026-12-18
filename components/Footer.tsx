@@ -5,10 +5,10 @@ import { instagramPosts } from "@/content/instagram";
 
 export function Footer() {
   return (
-    <footer className="bg-linen">
+    <footer className="on-dark bg-evergreen text-cream">
       {/* Instagram is where her new work goes first, so it gets a real button
           on every page, not only a footer text link. */}
-      <div className="border-b border-ink/10 px-(--spacing-gutter) py-14 text-center">
+      <div className="border-b border-cream/15 px-(--spacing-gutter) py-14 text-center">
         <p>{footerCopy.instagramLead}</p>
         <ul
           aria-label={footerCopy.instagramGalleryTitle}
@@ -48,7 +48,7 @@ export function Footer() {
           href={site.social.instagram}
           target="_blank"
           rel="noopener noreferrer"
-          className="eyebrow btn mt-10"
+          className="eyebrow btn btn-light mt-10"
         >
           {footerCopy.instagramButton}
         </a>
@@ -58,15 +58,15 @@ export function Footer() {
           {/* Brand + service area */}
           <div>
             {/*
-              The brand mark, in mauve. The guidelines name the website footer
-              as one of its uses, and the full lockup shrank its tagline to an
-              unreadable 5px here. Plain <img> as in Nav.tsx: an SVG gains
-              nothing from next/image.
+              The brand mark, in Linen on the Evergreen footer. The guidelines
+              name the website footer as one of its uses, and the full lockup
+              shrank its tagline to an unreadable 5px here. Plain <img> as in
+              Nav.tsx: an SVG gains nothing from next/image.
             */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               loading="lazy"
-              src="/brand/mark-mauve.svg"
+              src="/brand/mark-linen.svg"
               alt={site.name}
               width={890}
               height={718}
@@ -77,7 +77,7 @@ export function Footer() {
 
           {/* Navigation */}
           <nav aria-label="Footer">
-            <p className="eyebrow text-evergreen">{footerCopy.explore}</p>
+            <p className="eyebrow text-cream">{footerCopy.explore}</p>
             <ul className="mt-5 space-y-2">
               {routes.map((item) => (
                 <li key={item.href}>
@@ -91,7 +91,7 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="eyebrow text-evergreen">{footerCopy.contact}</p>
+            <p className="eyebrow text-cream">{footerCopy.contact}</p>
             <ul className="mt-5 space-y-2 text-body-sm">
               <li>
                 <a href={`mailto:${site.contact.email}`} className="link-underline">

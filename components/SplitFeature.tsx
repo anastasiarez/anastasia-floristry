@@ -3,6 +3,13 @@ import Link from "next/link";
 import { ImageCarousel } from "./ImageCarousel";
 import { Reveal } from "./Reveal";
 
+const mats = {
+  sandstone: "bg-sandstone",
+  wisteria: "bg-wisteria",
+  sage: "bg-sage",
+  none: "",
+} as const;
+
 /**
  * Image on one side, text on the other. Used for the approach block, the
  * bio, and each service detail on /services.
@@ -20,6 +27,7 @@ export function SplitFeature({
   decor,
   side = "left",
   id,
+  mat = "sandstone",
   spacious = false,
 }: {
   eyebrow?: string;
@@ -38,6 +46,8 @@ export function SplitFeature({
   /** Which side the image sits on at md and up. */
   side?: "left" | "right";
   id?: string;
+  /** Colour of the offset block behind the photo. */
+  mat?: keyof typeof mats;
   /** Extra vertical breathing room around the section. */
   spacious?: boolean;
 }) {
@@ -48,20 +58,30 @@ export function SplitFeature({
     >
       <div className="relative z-20 mx-auto grid max-w-(--container-wide) items-center gap-14 px-(--spacing-gutter) md:grid-cols-2 md:gap-24">
         <Reveal className={side === "right" ? "md:order-2" : "md:order-1"}>
-          {images && images.length > 1 ? (
-            <ImageCarousel images={images} label={carouselLabel ?? imageAlt} />
-          ) : (
-            <div className="relative aspect-4/5 w-full">
-              <Image
-                src={image}
-                alt={imageAlt}
-                fill
-                quality={87}
-                sizes="(min-width: 82.5rem) 41rem, (min-width: 768px) 50vw, 100vw"
-                className="object-cover"
+          <div className="relative">
+            {mat !== "none" && (
+              <span
+                aria-hidden="true"
+                className={`absolute inset-0 translate-x-3 translate-y-3 sm:translate-x-4 sm:translate-y-4 ${mats[mat]}`}
               />
+            )}
+            <div className="relative">
+              {images && images.length > 1 ? (
+                <ImageCarousel images={images} label={carouselLabel ?? imageAlt} />
+              ) : (
+                <div className="relative aspect-4/5 w-full bg-wisteria/20">
+                  <Image
+                    src={image}
+                    alt={imageAlt}
+                    fill
+                    quality={87}
+                    sizes="(min-width: 82.5rem) 41rem, (min-width: 768px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              )}
             </div>
-          )}
+          </div>
         </Reveal>
 
         <Reveal className={side === "right" ? "md:order-1" : "md:order-2"}>

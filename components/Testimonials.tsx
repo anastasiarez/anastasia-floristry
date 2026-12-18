@@ -33,7 +33,7 @@ export function Testimonials({ items }: { items: readonly Testimonial[] }) {
   if (items.length === 0) return null;
 
   return (
-    <Section width="wide">
+    <Section width="wide" surface="sandstone">
       <div
         className="text-center"
         // Paused while hovered or while keyboard focus is inside, so nothing
@@ -43,6 +43,7 @@ export function Testimonials({ items }: { items: readonly Testimonial[] }) {
         onFocus={() => (paused.current = true)}
         onBlur={() => (paused.current = false)}
       >
+        <span aria-hidden="true" className="brand-sprig mx-auto mb-6 w-7 text-mauve" />
         <p className="script text-script-sm text-mauve">{testimonialsCopy.accent}</p>
 
         {/* Grid stacking keeps the band a constant height, so rotation
@@ -67,12 +68,12 @@ export function Testimonials({ items }: { items: readonly Testimonial[] }) {
                 <p className="review-quote text-ink transition-colors duration-300 group-hover:text-mauve-tx">
                   &ldquo;{t.quote}&rdquo;
                 </p>
-                <span className="eyebrow mt-8 block text-evergreen">
+                <span className="eyebrow mt-8 block text-evergreen-tx">
                   {t.author}
                   {t.context && <span className="text-ink">, {t.context}</span>}
                   <span className="sr-only"> {testimonialsCopy.newTab}</span>
                 </span>
-                <span className="eyebrow mt-6 inline-block text-evergreen underline decoration-1 underline-offset-4 transition-colors duration-300 group-hover:text-mauve-tx">
+                <span className="eyebrow mt-6 inline-block text-evergreen-tx underline decoration-1 underline-offset-4 transition-colors duration-300 group-hover:text-mauve-tx">
                   {testimonialsCopy.link}
                 </span>
               </a>

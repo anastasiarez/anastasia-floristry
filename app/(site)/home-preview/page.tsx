@@ -29,7 +29,7 @@ export default function HomePage() {
 
       <SplitFeature {...home.approach} side="left" spacious />
 
-      <Section className="relative overflow-hidden">
+      <Section className="relative overflow-hidden" surface="wisteria">
         <Image
           src={sageBird.src}
           alt={sageBird.alt}

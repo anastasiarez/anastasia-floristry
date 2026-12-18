@@ -6,7 +6,7 @@
 
 /* ==========================================================================
    DESIGN TOKENS
-   Palette and type scale extracted from the reference design.
+   Palette from the brand guidelines, type scale from the reference design.
    Change values here and they propagate everywhere. Nothing is hardcoded
    in components.
    ========================================================================== */
@@ -17,26 +17,30 @@
      the text accents are deepened so the site reads with more contrast on
      screen than the print swatches did. Keep the names.
 
-     Every page and section sits on Linen. Sandstone and Mauve are no longer
-     used as surfaces: the old Sandstone bands and footer are gone.
+     Linen is the dominant surface. Sandstone, Wisteria and Sage come through
+     as soft tinted bands, cards and still-life mats behind photography. Mauve
+     is the romantic accent (script, marks, large display) and Evergreen carries
+     structure and actions, including the footer.
 
        linen      page background on every page (#F7F3EB)
        cream      near-white type and halos on photos and ink
        ink        text and dark sections
+       sandstone  warm blush surface from the brand palette
        mauve      accent, large display and script
-       wisteria   soft decoration, borders
-       evergreen  accent that is also safe for small text
-       sage       decoration only
+       wisteria   soft lavender surface and decoration
+       evergreen  deep green accent, buttons and the footer
+       sage       soft green decoration and card tint
   */
   --color-ink: #1b2430;
   --color-linen: #f7f3eb;
   /* The old near-white Linen. Linen is now a tinted surface, so light text on
      dark photos needs its own token rather than borrowing the page colour. */
   --color-cream: #f8f4ec;
+  --color-sandstone: #e0c9bf;
   --color-mauve: #8c6267;
-  --color-wisteria: #c3b7bf;
+  --color-wisteria: #cec5cb;
   --color-evergreen: #565b48;
-  --color-sage: #9ca48b;
+  --color-sage: #acb29a;
 
   /* ---- Accessible text variants -----------------------------------------
      mauve and sage are print-first values that fail AA for small text. These
@@ -197,10 +201,21 @@
   .eyebrow {
     font-family: var(--font-body);
     font-size: var(--text-label);
-    font-weight: 400;
+    font-weight: 600;
     letter-spacing: 0.22em;
     line-height: 2;
     text-transform: uppercase;
+  }
+
+  /* The brand's floral sprig, used as a small ornament above headings. It
+     takes its colour from currentColor so it can be mauve, evergreen or cream
+     depending on the surface. */
+  .brand-sprig {
+    display: block;
+    aspect-ratio: 890 / 718;
+    background-color: currentColor;
+    -webkit-mask: url("/brand/mark-mauve.svg") center / contain no-repeat;
+    mask: url("/brand/mark-mauve.svg") center / contain no-repeat;
   }
 
 
@@ -235,6 +250,12 @@
     background-size: 0% 1px;
     color: var(--color-mauve-tx);
   }
+  /* On Evergreen and ink surfaces the hover stays cream: Mauve would sink
+     into the dark background. */
+  .on-dark .link-underline:hover,
+  .on-dark .link-underline:focus-visible {
+    color: var(--color-cream);
+  }
 
   /* The bordered button. One pattern for every call to action: the header
      Enquire, the CTA band, the Instagram strip and the form submit.
@@ -242,16 +263,23 @@
      header size. Pair with `.eyebrow` for the label type. */
   .btn {
     display: inline-block;
-    border: 1px solid currentColor;
+    border: 1px solid var(--color-evergreen);
+    color: var(--color-evergreen-tx);
     padding: 1rem 2.5rem;
-    transition: background-color 0.4s ease, color 0.4s ease;
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
   }
   .btn:hover {
-    background-color: var(--color-ink);
+    background-color: var(--color-evergreen);
+    border-color: var(--color-evergreen);
     color: var(--color-linen);
+  }
+  .btn-light {
+    border-color: currentColor;
+    color: var(--color-cream);
   }
   .btn-light:hover {
     background-color: var(--color-cream);
+    border-color: var(--color-cream);
     color: var(--color-ink);
   }
   .btn-sm {

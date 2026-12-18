@@ -54,12 +54,15 @@ export default function FaqPage() {
         {/* Plain dl rather than accordions: every answer is in the initial
             HTML with no interaction needed, which is what crawlers and AI
             assistants read. */}
-        <dl className="mt-16 space-y-14">
-          {faqs.map((f) => (
-            <div key={f.question}>
+        <dl className="mt-16 space-y-12">
+          {faqs.map((f, i) => (
+            <div key={f.question} className="border-t border-evergreen/20 pt-10 first:border-t-0 first:pt-0">
               {/* A heading inside the dt: screen readers can jump question to
                   question, and the dl keeps the question/answer pairing. */}
-              <dt>
+              <dt className="flex items-baseline gap-4">
+                <span aria-hidden="true" className="eyebrow shrink-0 text-mauve-tx">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <h2 className="text-display-2xs tracking-heading">{f.question}</h2>
               </dt>
               <dd className="mt-5">{f.answer}</dd>

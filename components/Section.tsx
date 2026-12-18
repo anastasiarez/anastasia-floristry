@@ -5,11 +5,19 @@ import { Reveal } from "./Reveal";
  * Standard vertical section. Handles the page rhythm
  * so individual pages never set their own padding.
  */
+const surfaces = {
+  linen: "bg-linen",
+  sandstone: "bg-sandstone/35",
+  wisteria: "bg-wisteria/25",
+  sage: "bg-sage/30",
+} as const;
+
 export function Section({
   children,
   width = "wide",
   id,
   compact = false,
+  surface = "linen",
   className = "",
 }: {
   children: ReactNode;
@@ -17,12 +25,14 @@ export function Section({
   compact?: boolean;
   width?: "wide" | "content";
   id?: string;
+  /** Soft brand tint behind the section. Most sections stay on Linen. */
+  surface?: keyof typeof surfaces;
   className?: string;
 }) {
   return (
     <section
       id={id}
-      className={`bg-linen ${compact ? "py-(--spacing-section-sm)" : "py-(--spacing-section)"} ${className}`}
+      className={`${surfaces[surface]} ${compact ? "py-(--spacing-section-sm)" : "py-(--spacing-section)"} ${className}`}
     >
       <div
         className={`mx-auto px-(--spacing-gutter) ${
@@ -62,6 +72,7 @@ export function SectionIntro({
 
   return (
     <Reveal className="mx-auto max-w-(--container-content) text-center">
+      <span aria-hidden="true" className="brand-sprig mx-auto mb-6 w-7 text-mauve" />
       {eyebrow && <p className="eyebrow text-evergreen">{eyebrow}</p>}
       {title && (
         <Heading className={`mt-7 ${as === "h1" ? "text-display-sm" : "text-display-xs"}`}>{title}</Heading>

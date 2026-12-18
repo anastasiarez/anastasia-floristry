@@ -61,8 +61,11 @@ templates. Specs are documented in AGENTS.md. Source files are gitignored
 Done already: the real tagline ("Weddings & Events") replaced the invented one.
 
 - [x] Palette swapped to the seven brand colours, contrast audit passes.
-- [x] Fonts: Prata (display), Montserrat (body and eyebrows), Myroge on the
-      holding page.
+- [x] Brand palette carried through the layout: soft Sandstone, Wisteria and
+      Sage section and card tints, offset photo mats, Evergreen footer and
+      buttons, Mauve floral sprig ornaments and FAQ numbers.
+- [x] Fonts: Myroge (display), Prata (script/fallback), Montserrat (body and
+      eyebrows), Pinyon Script for review quotes.
 - [x] Real wordmark in the header, brand mark as favicon and app icon.
 - [x] Regenerate the OG card once palette and fonts are in. Done.
 - [ ] **AT LAUNCH: raise `images.minimumCacheTTL`** in `next.config.ts`. It is

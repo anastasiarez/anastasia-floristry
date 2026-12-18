@@ -34,7 +34,7 @@ const C = Object.fromEntries(
   ]),
 );
 
-const required = ["ink", "linen", "cream", "mauve", "wisteria", "evergreen", "sage", "mauveTx", "evergreenTx"];
+const required = ["ink", "linen", "cream", "sandstone", "mauve", "wisteria", "evergreen", "sage", "mauveTx", "evergreenTx"];
 const missing = required.filter((k) => !C[k]);
 if (missing.length) {
   console.error(`Could not parse these tokens from app/globals.css: ${missing.join(", ")}`);
@@ -49,8 +49,10 @@ const mix = (a, b, alpha) =>
 // [description, fg, bg, largeText]
 // large = rendered at >=24px, which AA allows at 3:1 instead of 4.5:1.
 //
-// Backgrounds in use: linen on every page and section, plus the calculator's
-// cream card, sage minimum panel and blush result panel.
+// Backgrounds in use: linen on most pages and sections, soft Sandstone and
+// Wisteria section tints, tinted numbered cards, the calculator's cream card,
+// evergreen minimum panel and blush result panel, the Evergreen footer, and
+// the holding page's Wisteria wash.
 const CHECKS = [
   ['body copy on linen',            C.ink,         C.linen,     false],
   ['eyebrow label on linen',        C.evergreen,   C.linen,     false],
@@ -59,11 +61,31 @@ const CHECKS = [
   ['link hover on linen',           C.mauveTx,     C.linen,     false],
   ['display heading on linen',      C.ink,         C.linen,     true],
   ['script accent on linen',        C.mauve,       C.linen,     true],
+  ['button label on linen',         C.evergreenTx, C.linen,     false],
+  ['body copy on sandstone section', C.ink,       mix(C.sandstone, C.linen, 0.35), false],
+  ['eyebrow on sandstone section',  C.evergreen,   mix(C.sandstone, C.linen, 0.35), false],
+  ['quote script on sandstone section', C.mauve,   mix(C.sandstone, C.linen, 0.35), true],
+  ['body copy on wisteria section', C.ink,         mix(C.wisteria, C.linen, 0.25), false],
+  ['eyebrow on wisteria section',   C.evergreen,   mix(C.wisteria, C.linen, 0.25), false],
+  ['card copy on sandstone tint',   C.ink,         mix(C.sandstone, C.linen, 0.40), false],
+  ['card number on sandstone tint', C.mauveTx,     mix(C.sandstone, C.linen, 0.40), false],
+  ['card copy on wisteria tint',    C.ink,         mix(C.wisteria, C.linen, 0.35), false],
+  ['card number on wisteria tint',  C.mauveTx,     mix(C.wisteria, C.linen, 0.35), false],
+  ['card copy on sage tint',        C.ink,         mix(C.sage, C.linen, 0.30), false],
+  ['card number on sage tint',      C.mauveTx,     mix(C.sage, C.linen, 0.30), false],
+  ['card copy on evergreen tint',   C.ink,         mix(C.evergreen, C.linen, 0.10), false],
+  ['card number on evergreen tint', C.mauveTx,     mix(C.evergreen, C.linen, 0.10), false],
+  ['form copy on cream card',       C.ink,         mix(C.cream, C.linen, 0.60), false],
+  ['form label on cream card',      C.evergreenTx, mix(C.cream, C.linen, 0.60), false],
   ['calculator label on linen',     C.evergreenTx, C.linen,     false],
   ['calculator detail on cream card', C.evergreenTx, mix(C.cream, C.linen, 0.60), false],
-  ['calculator detail on sage panel', C.evergreenTx, mix(C.evergreen, C.linen, 0.05), false],
+  ['calculator detail on evergreen panel', C.evergreenTx, mix(C.evergreen, C.linen, 0.05), false],
   ['calculator total on blush panel', C.mauveTx,    mix(C.wisteria, C.linen, 0.15), false],
   ['calculator button text on evergreen', C.linen,  C.evergreen, false],
+  ['button hover text on evergreen', C.linen,      C.evergreen, false],
+  ['button hover text on evergreen-tx', C.linen,   C.evergreenTx, false],
+  ['footer copy on evergreen',      C.cream,       C.evergreen, false],
+  ['holding page copy on wisteria wash', C.ink,    mix(C.linen, C.wisteria, 0.35), false],
   // Worst case: the .scrim centre (66% ink) over a pure white photo.
   // On-dark type uses Cream: Linen is now a tinted page surface.
   ['hero title on scrim, white photo', C.cream,    mix(C.ink, C.white, 0.66), true],

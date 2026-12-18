@@ -131,7 +131,7 @@ export function Gallery({
 
       {hasMore && (
         <div className="mt-12 text-center">
-          <button type="button" onClick={() => setExpanded(true)} className="eyebrow btn text-ink">
+          <button type="button" onClick={() => setExpanded(true)} className="eyebrow btn">
             {galleryCopy.seeMore}
           </button>
         </div>

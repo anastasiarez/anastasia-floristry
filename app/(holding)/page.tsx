@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <section className="relative isolate flex min-h-svh flex-col items-center justify-start gap-8 bg-wisteria px-(--spacing-gutter) pt-8 pb-8 text-center text-black">
+    <section className="relative isolate flex min-h-svh flex-col items-center justify-start gap-8 bg-wisteria px-(--spacing-gutter) pt-8 pb-8 text-center text-ink">
       <Image
         src="/images/holding/hero.jpg"
         alt=""
@@ -38,12 +38,12 @@ export default function HomePage() {
           className="h-auto w-full brightness-0"
         />
       </a>
-      <h1 className="flex flex-col font-myroge text-holding font-bold normal-case leading-[1.12] text-black">
+      <h1 className="flex flex-col font-myroge text-holding font-bold normal-case leading-[1.12] text-ink">
         {holding.heading.map((line) => (
           <span key={line}>{line}</span>
         ))}
       </h1>
-      <p className="text-body-sm font-semibold tracking-[0.08em] text-black">
+      <p className="text-body-sm font-semibold tracking-[0.08em] text-ink">
         {holding.instagramLead}{" "}
         <a
           href={site.social.instagram}
