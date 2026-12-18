@@ -93,6 +93,9 @@
      Linen, especially on phones. */
   --text-body: 1rem;
   --text-body-sm: 0.9375rem;
+  /* Bracket notes and other secondary detail, for example calculator options. */
+  --text-detail: 0.8125rem;
+  --text-detail--line-height: 1.55;
   --text-lead: clamp(1.125rem, 1.6vw, 1.375rem);
   --text-label: 0.75rem;
 

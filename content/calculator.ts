@@ -16,6 +16,8 @@ import { pricing } from "./services";
 export type CalculatorItem = {
   id: string;
   name: string;
+  /** An option in brackets shown beside the name in smaller type. */
+  qualifier?: string;
   description?: string;
   lo: number;
   hi: number;
@@ -74,7 +76,8 @@ export const proposalCalculator = {
         },
         {
           id: "boutonnieres",
-          name: "Boutonnieres (groom, groomsmen, family members)",
+          name: "Boutonnieres",
+          qualifier: "(groom, groomsmen, family members)",
           lo: 20,
           hi: 20,
         },
@@ -89,14 +92,14 @@ export const proposalCalculator = {
           id: "ground-arrangement",
           name: "Ground arrangement",
           description:
-            "(Can be placed at the back of the aisle, in front of the pedestals, or tables.)",
+            "(Can be placed at the back of the aisle, in front of the pedestals, or tables)",
           lo: 175,
           hi: 295,
         },
         {
           id: "pedestal-arrangements",
           name: "Floral arrangements on pedestals",
-          description: "(Choose 2 to 6.)",
+          description: "(Choose 2 to 6)",
           lo: 250,
           hi: 350,
           min: 2,
@@ -111,14 +114,15 @@ export const proposalCalculator = {
         },
         {
           id: "ceremony-floral-pillars",
-          name: "Ceremony floral pillars (set of 2)",
+          name: "Ceremony floral pillars",
+          qualifier: "(set of 2)",
           lo: 1500,
           hi: 2500,
         },
         {
           id: "aisle-arrangements",
           name: "Aisle arrangements",
-          description: "(Can be repurposed as your table centrepieces.)",
+          description: "(Can be repurposed as your table centrepieces)",
           lo: 150,
           hi: 250,
           suffix: "each",
@@ -132,7 +136,7 @@ export const proposalCalculator = {
         {
           id: "cocktail-accent-arrangements",
           name: "Cocktail hour accent arrangements",
-          description: "(For the welcome table, favours table, bar, and more.)",
+          description: "(For the welcome table, favours table, bar, and more)",
           lo: 125,
           hi: 225,
         },
@@ -195,7 +199,7 @@ export const proposalCalculator = {
           id: "round-table-candles",
           name: "Round tables candles collection",
           description:
-            "(Includes 3 taper candles with a holder of your choosing and a hurricane vase, 3 pillar candles and 6 votives.)",
+            "(Includes 3 taper candles with a holder of your choosing and a hurricane vase, 3 pillar candles and 6 votives)",
           lo: 90,
           hi: 90,
           suffix: "per set",
@@ -205,7 +209,7 @@ export const proposalCalculator = {
           id: "rectangular-table-candles",
           name: "Rectangular tables candles collection",
           description:
-            "(Includes 4 taper candles with a holder of your choosing and a hurricane vase, 5 pillar candles and 8 votives.)",
+            "(Includes 4 taper candles with a holder of your choosing and a hurricane vase, 5 pillar candles and 8 votives)",
           lo: 125,
           hi: 125,
           suffix: "per set",
@@ -214,7 +218,7 @@ export const proposalCalculator = {
         {
           id: "custom-candle-combination",
           name: "Your choice of candle combination",
-          description: "(Taper, pillar, floating.)",
+          description: "(Taper, pillar, floating)",
           lo: 8,
           hi: 12,
           suffix: "per item",

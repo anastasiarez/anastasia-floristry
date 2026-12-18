@@ -86,7 +86,7 @@ export function EstimateForm({ estimate }: { estimate: string }) {
         <button
           type="submit"
           disabled={state === "sending"}
-          className="eyebrow btn w-full disabled:opacity-50 md:w-auto"
+          className="eyebrow btn w-full border-evergreen bg-evergreen text-linen hover:border-ink disabled:opacity-50 md:w-auto"
         >
           {state === "sending" ? c.lead.submitting : c.lead.submit}
         </button>

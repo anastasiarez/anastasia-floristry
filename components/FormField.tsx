@@ -28,11 +28,11 @@ export function Field({
 }) {
   const hintId = hint ? `${name}-hint` : undefined;
   const base =
-    "mt-3 w-full border-b border-ink/60 bg-transparent pb-3 text-body focus:border-ink focus:outline-hidden user-invalid:border-mauve-tx";
+    "mt-3 w-full border-b border-ink/60 bg-transparent pb-3 text-body focus:border-evergreen focus:outline-hidden user-invalid:border-mauve-tx";
 
   return (
     <div>
-      <label htmlFor={name} className="eyebrow text-ink">
+      <label htmlFor={name} className="eyebrow font-semibold text-evergreen-tx">
         {label}
         {required && (
           <span aria-hidden className="text-mauve-tx">

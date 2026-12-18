@@ -48,8 +48,9 @@ const myroge = localFont({
 const body = Montserrat({
   subsets: ["latin"],
   // 400 rather than the guidelines' Light cut: at 16px on Linen the Light
-  // weight read faint, and the brief asked for more contrast.
-  weight: ["400"],
+  // weight read faint, and the brief asked for more contrast. 600 is for
+  // form labels, item names and the calculator's emphasis.
+  weight: ["400", "600"],
   variable: "--font-montserrat",
   display: "swap",
 });

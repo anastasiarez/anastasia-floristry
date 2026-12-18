@@ -49,7 +49,8 @@ const mix = (a, b, alpha) =>
 // [description, fg, bg, largeText]
 // large = rendered at >=24px, which AA allows at 3:1 instead of 4.5:1.
 //
-// Backgrounds in use: linen, on every page and every section.
+// Backgrounds in use: linen on every page and section, plus the calculator's
+// cream card, sage minimum panel and blush result panel.
 const CHECKS = [
   ['body copy on linen',            C.ink,         C.linen,     false],
   ['eyebrow label on linen',        C.evergreen,   C.linen,     false],
@@ -58,6 +59,11 @@ const CHECKS = [
   ['link hover on linen',           C.mauveTx,     C.linen,     false],
   ['display heading on linen',      C.ink,         C.linen,     true],
   ['script accent on linen',        C.mauve,       C.linen,     true],
+  ['calculator label on linen',     C.evergreenTx, C.linen,     false],
+  ['calculator detail on cream card', C.evergreenTx, mix(C.cream, C.linen, 0.60), false],
+  ['calculator detail on sage panel', C.evergreenTx, mix(C.evergreen, C.linen, 0.05), false],
+  ['calculator total on blush panel', C.mauveTx,    mix(C.wisteria, C.linen, 0.15), false],
+  ['calculator button text on evergreen', C.linen,  C.evergreen, false],
   // Worst case: the .scrim centre (66% ink) over a pure white photo.
   // On-dark type uses Cream: Linen is now a tinted page surface.
   ['hero title on scrim, white photo', C.cream,    mix(C.ink, C.white, 0.66), true],
