@@ -17,7 +17,7 @@ const LANDSCAPE = { width: 1200, height: 900 };
  * landscape 4:3). The first three are shown at rest; "See more" reveals the
  * rest of the folder. Any photo opens in a native modal dialog for a closer
  * look; Escape, the Close button or a click on the backdrop dismisses it, and
- * the arrow keys or buttons step through the gallery.
+ * the arrow keys, buttons or a horizontal swipe step through the gallery.
  *
  * `preview` is the home page collage: four hand-picked photos in the old
  * mixed-size grid, with no "See more". The photos open in the same viewer.
@@ -33,6 +33,7 @@ export function Gallery({
   const [expanded, setExpanded] = useState(false);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const viewerOpen = openIndex !== null;
 
   const shown = preview || expanded ? images : images.slice(0, PREVIEW_COUNT);
@@ -143,6 +144,26 @@ export function Gallery({
         onClick={(event) => {
           if (event.target === event.currentTarget) closeViewer();
         }}
+        onTouchStart={(event) => {
+          const touch = event.touches[0];
+          touchStart.current = { x: touch.clientX, y: touch.clientY };
+        }}
+        onTouchEnd={(event) => {
+          const start = touchStart.current;
+          touchStart.current = null;
+          if (!start || shown.length < 2) return;
+
+          const touch = event.changedTouches[0];
+          const dx = touch.clientX - start.x;
+          const dy = touch.clientY - start.y;
+          if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
+
+          step(dx < 0 ? 1 : -1);
+        }}
+        onTouchCancel={() => {
+          touchStart.current = null;
+        }}
+        style={{ touchAction: "pan-y pinch-zoom" }}
         className="on-dark m-auto w-[calc(100vw-2rem)] max-w-[86rem] bg-transparent p-0 text-cream backdrop:bg-ink/95"
       >
         {current && openIndex !== null && (
