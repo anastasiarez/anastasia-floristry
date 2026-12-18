@@ -59,16 +59,23 @@ Sizes: `docs/photo-brief.md`. She drops originals into `incoming/`.
 - [ ] Enquiries currently go to `floweryoursoul@gmail.com`. Move to an inbox
       on the new domain?
 
-### Price calculator (she wants one on the site soon)
+### Price calculator
 
-- [ ] What should a visitor enter? For example guest count, package, date or
-      season, venue area, ceremony installation yes or no, number of tables.
-- [ ] How does each input change the price? A simple rule per input is enough
-      (for example "+$X per table above Y").
-- [ ] Is Intimate Celebrations priced separately? The published pricing currently
-      covers full-service weddings only.
-- [ ] Should the result be a range ("$6,500 to $7,500") or a "from" price?
-- [ ] Should the calculator send the result with the enquiry form?
+The calculator is built at `/price-your-wedding` using the published
+guest-count ranges and a proposal brief. It does not show per-piece prices yet.
+To add itemized totals later:
+
+- [ ] What are her price ranges for each piece? Personal flowers (bridal
+      bouquet, bridesmaid bouquets, boutonnieres, corsages); ceremony
+      (ceremony florals, ceremony installation); reception and cocktail hour
+      (cocktail arrangements, reception table arrangements, statement pieces).
+- [ ] Are there separate fees for design, delivery, setup and labour, or
+      rentals such as vases, candles and arches? Are any ranges "each" versus
+      "per table" or "per event"?
+- [ ] Is Intimate Celebrations priced separately? The published pricing covers
+      full-service weddings only.
+- [ ] Should itemized results still show a range, and should they respect the
+      published minimum spend?
 
 ## Answered
 
@@ -101,12 +108,11 @@ Sizes: `docs/photo-brief.md`. She drops originals into `incoming/`.
 - 2–3 справжні відгуки клієнтів, з дозволом і іменем.
 - Затвердити історію «Про мене» (село в Україні, сади, корпоративна робота, потім флористика).
 
-**Калькулятор ціни** (ти хотіла його на сайт):
-- Що відвідувач має вводити? Наприклад: кількість гостей, пакет, дата/сезон, район локації, церемоніальна інсталяція так/ні, кількість столів.
-- Як кожен пункт змінює ціну? Достатньо простого правила (напр. «+$X за кожен стіл понад Y»).
+**Калькулятор ціни** (вже є на сайті, рахує за опублікованими діапазонами гостей):
+- Скільки коштує кожна позиція? Особисті квіти (букет нареченої, букети дружок, бутоньєрки, квіти на зап'ястя); церемонія (квіти на церемонію, інсталяція); банкет і коктейльна година (коктейльні композиції, композиції на столи, акцентні композиції).
+- Чи є окремі збори за дизайн, доставку, монтаж і працю, або за оренду ваз, свічок, арок? Ціни вказуються за штуку, за стіл чи за подію?
 - Чи має Intimate Celebrations окрему ціну? Зараз прайс показує лише повний весільний сервіс.
-- Результат показувати діапазоном («$6,500–7,500») чи «від $X»?
-- Надсилати результат разом із заявкою?
+- Чи має результат завжди враховувати мінімальну суму $5,000?
 
 **Рішення:**
 - У брендбуку головні клієнти це весільні планувальники, а сайт говорить до пар. Залишаємо для пар чи додаємо розділ для планувальників?

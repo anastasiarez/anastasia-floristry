@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { contactPage } from "@/content/pages";
 
 /**
@@ -16,6 +16,35 @@ const f = contactPage.form;
 export function ContactForm() {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // The proposal calculator hands over the guest count and piece list through
+  // the query string. Fill the message and budget once the page has mounted so
+  // the static HTML stays untouched and there is no hydration mismatch.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const brief = params.get("brief");
+    const budget = params.get("budget");
+    const form = formRef.current;
+    if (!form) return;
+
+    if (brief) {
+      const message = form.elements.namedItem("message");
+      if (message instanceof HTMLTextAreaElement && !message.value) {
+        message.value = brief.slice(0, 2000);
+      }
+    }
+
+    if (budget) {
+      const select = form.elements.namedItem("budget");
+      if (
+        select instanceof HTMLSelectElement &&
+        Array.from(select.options).some((option) => option.value === budget)
+      ) {
+        select.value = budget;
+      }
+    }
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -51,7 +80,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-8 md:grid-cols-2">
+    <form ref={formRef} onSubmit={onSubmit} className="grid gap-8 md:grid-cols-2">
       <Field name="name" label={f.name.label} autoComplete="name" required />
       <Field name="email" label={f.email.label} type="email" autoComplete="email" required />
       <Field name="eventDate" label={f.eventDate.label} type="date" hint={f.eventDate.hint} />

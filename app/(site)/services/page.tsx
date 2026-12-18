@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { Section, SectionIntro } from "@/components/Section";
 import { SplitFeature } from "@/components/SplitFeature";
@@ -6,6 +7,7 @@ import { ImageBand } from "@/components/ImageBand";
 import { NumberedCards } from "@/components/NumberedCards";
 import { Testimonials } from "@/components/Testimonials";
 import { CTABand } from "@/components/CTABand";
+import { Reveal } from "@/components/Reveal";
 import { servicesPage, home } from "@/content/pages";
 import { services, process } from "@/content/services";
 import { testimonials } from "@/content/testimonials";
@@ -81,6 +83,17 @@ export default function ServicesPage() {
           side={i % 2 === 0 ? "left" : "right"}
         />
       ))}
+
+      <Section width="content" compact>
+        <Reveal className="border border-ink/10 px-6 py-12 text-center md:px-14 md:py-16">
+          <p className="eyebrow text-evergreen">{servicesPage.calculator.eyebrow}</p>
+          <h2 className="mt-7 text-display-xs">{servicesPage.calculator.title}</h2>
+          <p className="mt-7">{servicesPage.calculator.body}</p>
+          <Link href={servicesPage.calculator.href} className="eyebrow btn mt-10">
+            {servicesPage.calculator.link}
+          </Link>
+        </Reveal>
+      </Section>
 
       <ImageBand {...servicesPage.band} height="sm" />
 

@@ -212,6 +212,7 @@ export const routes = [
   { href: "/", label: "Home", priority: 1.0 },
   { href: "/about", label: "About", priority: 0.8 },
   { href: "/services", label: "Services", priority: 0.9 },
+  { href: "/price-your-wedding", label: "Price your wedding", priority: 0.8 },
   { href: "/portfolio", label: "Portfolio", priority: 0.8 },
   { href: "/faq", label: "Questions", priority: 0.7 },
   { href: "/blog", label: "Blog", priority: 0.6 },

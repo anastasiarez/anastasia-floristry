@@ -139,9 +139,28 @@ export const servicesPage = {
     eyebrow: "The process",
     title: "How it works",
   },
+  calculator: {
+    eyebrow: "Proposal calculator",
+    title: "A starting range for your day",
+    body: `Choose your guest count to see the published range for full-service wedding florals, then add the pieces you are envisioning. It is a place to begin the conversation, not a quote.`,
+    link: "Open the calculator",
+    href: "/price-your-wedding",
+  },
   band: {
     image: "/images/services/band.jpg",
     imageAlt: "Floral arrangement by Anastasia Floristry",
+  },
+};
+
+export const calculatorPage = {
+  hero: {
+    eyebrow: "Proposal calculator",
+    title: "Price your wedding",
+    subtitle: "A published starting range for full-service wedding florals",
+    ...headerPhoto,
+  },
+  intro: {
+    body: `Every wedding is quoted individually, but the starting range does not have to be a mystery. Choose your guest count to see the published range, then add the pieces you are envisioning so Anastasia knows the shape of the day before you speak.`,
   },
 };
 

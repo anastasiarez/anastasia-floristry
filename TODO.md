@@ -70,13 +70,14 @@ Done already: the real tagline ("Weddings & Events") replaced the invented one.
       the same path, and next/image caches by URL, so a long TTL would leave
       returning visitors seeing a stand-in after the real photo shipped.
 
-### Planned: price calculator (her request, Nov 2026)
+### Price calculator (built Dec 2026)
 
-She wants a price calculator on the site in the near future. Not built yet:
-it needs her real pricing rules, and a calculator showing a wrong number is
-worse than none. The pricing figures live in `pricing` in
-`content/services.ts`, so a calculator should use that same data, not a second
-copy. Inputs to agree with her are listed in `docs/questions-for-anastasia.md`.
+Built at `/price-your-wedding`, linked from a callout on `/services`. It uses
+the published guest-count bands from `pricing` in `content/services.ts` and
+collects a proposal brief that prefills the contact form. It does not show
+per-piece prices yet because her real pricing rules have not been supplied;
+add them only after she confirms the questions in
+`docs/questions-for-anastasia.md`.
 
 ### Strategy question the guidelines raised
 

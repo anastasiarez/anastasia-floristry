@@ -29,6 +29,11 @@ export const seo = {
     description:
       "Wedding and celebration florals in Southwestern Ontario. Ceremony installations, bouquets, centrepieces, delivery, setup and teardown.",
   },
+  priceYourWedding: {
+    title: "Price your wedding",
+    description:
+      "Build a wedding floral estimate from published guest-count ranges for Southwestern Ontario weddings. Full-service wedding florals start at $5,000.",
+  },
   portfolio: {
     title: "Portfolio",
     description:
