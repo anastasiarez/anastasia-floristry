@@ -6,8 +6,10 @@
  * service to fill space.
  *
  * Descriptive copy below is placeholder written around real facts. The facts
- * (what is included, guest-count bands) are hers and are accurate. The prose
- * should be rewritten in her own voice.
+ * (what is included, the pricing) are hers. The guest-count bands still await
+ * confirmation against the new $5,500 minimum; see
+ * docs/questions-for-anastasia.md. The prose should be rewritten in her own
+ * voice.
  */
 
 export type Service = {
@@ -69,18 +71,23 @@ export const process = [
 ];
 
 /**
- * Real investment bands from her existing site. These are genuine numbers and
- * are the single most useful thing on the site for filtering enquiries, so do
- * not soften or remove them.
+ * Investment bands from her existing site. They are still shown in the FAQ and
+ * the contact form budget options, and the first band now starts at the new
+ * $5,500 minimum. The itemized calculator in content/calculator.ts does not use
+ * these bands. Confirm whether the bands are still current before launch.
  */
 export const pricing = {
   /** The lowest price for a full-service wedding. Shown on home, services and FAQ. */
-  minimum: "$5,000",
+  minimum: "$5,500",
+  /** Numeric form of `minimum`, for the calculator's fee threshold. */
+  minimumValue: 5500,
+  /** The lowest price for à la carte florals. Shown in the calculator and FAQ. */
+  aLaCarteMinimum: "$1,500",
   /** Shown before `minimum` on home and services. */
   fromLabel: "Full-service weddings from",
   note: "Full-service wedding florals, scaled to guest count.",
   tiers: [
-    { guests: "70–80 guests", range: "$5,000–$6,500" },
+    { guests: "70–80 guests", range: "$5,500–$6,500" },
     { guests: "80–100 guests", range: "$6,500–$7,500" },
     { guests: "100–125 guests", range: "$7,500–$9,500+" },
   ],

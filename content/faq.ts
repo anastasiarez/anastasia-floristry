@@ -39,7 +39,7 @@ export const faqs: FAQ[] = [
   },
   {
     question: "Do you have a minimum spend?",
-    answer: `Full-service wedding florals start at ${pricing.minimum}.`,
+    answer: `Full-service wedding florals start at ${pricing.minimum}. À la carte services start at ${pricing.aLaCarteMinimum}.`,
   },
   {
     question: "What is the difference between your two packages?",

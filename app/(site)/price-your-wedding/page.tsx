@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
 import { Section, SectionIntro } from "@/components/Section";
 import { ProposalCalculator } from "@/components/ProposalCalculator";
-import { CTABand } from "@/components/CTABand";
-import { calculatorPage, home } from "@/content/pages";
+import { calculatorPage } from "@/content/pages";
 import { seo } from "@/content/seo";
 
 export const metadata: Metadata = {
@@ -29,8 +28,6 @@ export default function PriceYourWeddingPage() {
           <ProposalCalculator />
         </div>
       </Section>
-
-      <CTABand {...home.cta} />
     </>
   );
 }

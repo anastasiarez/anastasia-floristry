@@ -142,7 +142,7 @@ export const servicesPage = {
   calculator: {
     eyebrow: "Proposal calculator",
     title: "A starting range for your day",
-    body: `Choose your guest count to see the published range for full-service wedding florals, then add the pieces you are envisioning. It is a place to begin the conversation, not a quote.`,
+    body: `Select the pieces you are envisioning and see an initial investment range. It is a place to begin the conversation, not a quote.`,
     link: "Open the calculator",
     href: "/price-your-wedding",
   },
@@ -156,11 +156,11 @@ export const calculatorPage = {
   hero: {
     eyebrow: "Proposal calculator",
     title: "Price your wedding",
-    subtitle: "A published starting range for full-service wedding florals",
+    subtitle: "An initial investment guide for your wedding florals",
     ...headerPhoto,
   },
   intro: {
-    body: `Every wedding is quoted individually, but the starting range does not have to be a mystery. Choose your guest count to see the published range, then add the pieces you are envisioning so Anastasia knows the shape of the day before you speak.`,
+    body: `Every wedding is quoted individually, but you can build an initial estimate from the pieces you are envisioning. Select what speaks to you, then send it to Anastasia to start the conversation.`,
   },
 };
 
@@ -191,7 +191,7 @@ export const contactPage = {
    * The budget bands and event types are DERIVED from her real packages and
    * price tiers in content/services.ts, never restated. An earlier version
    * hardcoded bands in the component that started at "Under $2,000" while her
-   * actual floor is $5,000, which invited enquiries she cannot serve and
+   * actual floor is $5,500, which invited enquiries she cannot serve and
    * contradicted the figures published on /services and /faq.
    */
   form: {

@@ -70,13 +70,13 @@ Done already: the real tagline ("Weddings & Events") replaced the invented one.
       the same path, and next/image caches by URL, so a long TTL would leave
       returning visitors seeing a stand-in after the real photo shipped.
 
-### Price calculator (built Dec 2026)
+### Price calculator (built Dec 2026, itemized)
 
 Built at `/price-your-wedding`, linked from a callout on `/services`. It uses
-the published guest-count bands from `pricing` in `content/services.ts` and
-collects a proposal brief that prefills the contact form. It does not show
-per-piece prices yet because her real pricing rules have not been supplied;
-add them only after she confirms the questions in
+the item prices Anastasia supplied in December 2026, adds the 25% design,
+delivery, setup and labour fee when the floral subtotal is $5,500 or more, and
+includes an estimate email form. Rental subtotal and rental fee lines are not
+shown because no rental rule was supplied; those questions are in
 `docs/questions-for-anastasia.md`.
 
 ### Strategy question the guidelines raised

@@ -32,7 +32,7 @@ export const seo = {
   priceYourWedding: {
     title: "Price your wedding",
     description:
-      "Build a wedding floral estimate from published guest-count ranges for Southwestern Ontario weddings. Full-service wedding florals start at $5,000.",
+      "Build a wedding floral estimate from published item prices for Southwestern Ontario weddings. Full-service wedding florals start at $5,500.",
   },
   portfolio: {
     title: "Portfolio",

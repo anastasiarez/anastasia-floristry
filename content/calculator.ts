@@ -3,97 +3,275 @@ import { pricing } from "./services";
 /**
  * PROPOSAL CALCULATOR
  *
- * Every price shown here comes from `pricing` in content/services.ts. Those
- * published bands are set by guest count only, so the calculator does not
- * invent per-piece prices. The piece list collects the shape of the day for
- * the enquiry, and those details are quoted individually in the written
- * proposal.
+ * Item prices supplied by Anastasia in December 2026. The calculator totals the
+ * selected pieces and adds the 25% design, delivery, setup and labour fee only
+ * when the floral subtotal reaches the full-service minimum.
  *
- * Adding per-piece ranges later means adding them only after Anastasia
- * supplies her real rules (tracked in docs/questions-for-anastasia.md).
+ * The guest-count bands in content/services.ts are still shown on /services and
+ * /faq; the calculator no longer uses them. Do not add rental lines until she
+ * supplies the rental rule (see docs/questions-for-anastasia.md).
  */
 
 export type CalculatorItem = {
   id: string;
   name: string;
+  description?: string;
+  lo: number;
+  hi: number;
+  /** Text after the price range, exactly as supplied, for example "each". */
+  suffix?: string;
+  /** Accessible label for the quantity, for example "table count". */
+  quantityLabel?: string;
+  /** Lowest quantity when the item is first added. */
+  min?: number;
+  /** Highest quantity the stepper allows. */
+  max?: number;
 };
 
 export type CalculatorGroup = {
+  id: string;
   label: string;
   items: readonly CalculatorItem[];
 };
 
 export const proposalCalculator = {
-  eyebrow: "Your estimate",
-  title: "Start with your guest count",
-  body: `Published ranges for full-service wedding florals are set by guest count. Choose your band, then add the pieces you are envisioning. Those details shape your written proposal and are quoted individually.`,
-
-  guestCount: {
-    legend: "Guest count",
-    hint: `Choose the count closest to your day. These ranges cover full-service wedding florals; for a different guest count, every wedding is quoted individually.`,
-  },
-
   brief: {
     eyebrow: "Your brief",
     title: "What are you envisioning?",
-    body: `Add quantities for the pieces you have in mind. They do not change the published range above; Anastasia prices each detail in your written proposal.`,
+    body: `Bring your floral vision to life by selecting the elements that speak to you and watching your estimate take shape. Every celebration is unique, so this is an initial investment guide rather than a formal quote.`,
+    minimums: [
+      {
+        label: "Full-Service Wedding Florals:",
+        value: `Minimum investment of ${pricing.minimum}.`,
+      },
+      {
+        label: "À La Carte Services:",
+        value: `Minimum investment of ${pricing.aLaCarteMinimum}.`,
+      },
+    ],
   },
 
   groups: [
     {
+      id: "personal-flowers",
       label: "Personal flowers",
       items: [
-        { id: "bridal-bouquet", name: "Bridal bouquet" },
-        { id: "bridesmaid-bouquets", name: "Bridesmaid bouquets" },
-        { id: "boutonnieres", name: "Boutonnieres" },
-        { id: "corsages", name: "Corsages" },
+        {
+          id: "bridal-bouquet",
+          name: "Bridal bouquet",
+          lo: 250,
+          hi: 325,
+          suffix: "each",
+        },
+        {
+          id: "bridesmaid-bouquets",
+          name: "Bridesmaid bouquets",
+          lo: 85,
+          hi: 125,
+          suffix: "each",
+        },
+        { id: "boutonnieres", name: "Boutonnieres", lo: 20, hi: 20 },
+        { id: "corsages", name: "Corsages", lo: 40, hi: 40 },
       ],
     },
     {
+      id: "ceremony",
       label: "Ceremony",
       items: [
-        { id: "ceremony-florals", name: "Ceremony florals" },
-        { id: "ceremony-installation", name: "Ceremony installation" },
+        {
+          id: "ground-arrangement",
+          name: "Ground arrangement",
+          description:
+            "Can be placed at the back of the aisle, in front of the pedestals, or on tables.",
+          lo: 175,
+          hi: 275,
+        },
+        {
+          id: "pedestal-arrangements",
+          name: "Floral arrangements on pedestals",
+          description: "Choose 2 to 6.",
+          lo: 250,
+          hi: 350,
+          min: 2,
+          max: 6,
+        },
+        {
+          id: "custom-ceremony-install",
+          name: "Custom ceremony install",
+          description: "Not sure yet? This is an average cost.",
+          lo: 1200,
+          hi: 1700,
+        },
+        {
+          id: "ceremony-floral-pillars",
+          name: "Ceremony floral pillars (set of 2)",
+          lo: 1500,
+          hi: 2500,
+        },
+        {
+          id: "aisle-arrangements",
+          name: "Aisle arrangements",
+          description: "Can be repurposed as your table centrepieces.",
+          lo: 125,
+          hi: 250,
+          suffix: "each",
+        },
       ],
     },
     {
-      label: "Reception & cocktail hour",
+      id: "cocktail-hour",
+      label: "Cocktail hour",
       items: [
-        { id: "cocktail-arrangements", name: "Cocktail hour arrangements" },
-        { id: "reception-tables", name: "Reception table arrangements" },
-        { id: "statement-pieces", name: "Statement pieces" },
+        {
+          id: "cocktail-accent-arrangements",
+          name: "Cocktail hour accent arrangements",
+          description: "For the welcome table, favours table, bar, and more.",
+          lo: 125,
+          hi: 175,
+        },
+      ],
+    },
+    {
+      id: "reception",
+      label: "Reception",
+      items: [
+        {
+          id: "round-table-centrepieces",
+          name: "Round table centrepieces",
+          lo: 150,
+          hi: 225,
+        },
+        {
+          id: "rectangle-table-centrepieces",
+          name: "Rectangle table centrepieces",
+          lo: 150,
+          hi: 225,
+        },
+        {
+          id: "bud-vases",
+          name: "Bud vases per table",
+          description:
+            "Enter your estimated number of tables. Includes 6 to 8 bud vases per table and our vases.",
+          lo: 120,
+          hi: 160,
+          quantityLabel: "table count",
+        },
+        {
+          id: "petite-centrepieces",
+          name: "Petite centrepieces or ikebanas",
+          lo: 75,
+          hi: 125,
+          suffix: "each",
+        },
+        {
+          id: "tall-arrangements",
+          name: "Tall or elevated arrangements",
+          lo: 275,
+          hi: 375,
+          suffix: "each",
+        },
+        {
+          id: "head-table-florals",
+          name: "Head table or sweetheart table florals",
+          description:
+            "A collection of bud vases, petite arrangements, or one central arrangement.",
+          lo: 150,
+          hi: 250,
+        },
+      ],
+    },
+    {
+      id: "candles",
+      label: "Candles",
+      items: [
+        {
+          id: "taper-candles",
+          name: "Taper candles with hurricane vase",
+          description:
+            "Comes with a hurricane vase and your choice of wax colour. Enter your table count. Accounts for 4 to 6 candles per table.",
+          lo: 50,
+          hi: 75,
+          quantityLabel: "table count",
+        },
+        {
+          id: "pillar-candles",
+          name: "White pillar candles in glass",
+          description:
+            "Enter your table count. Accounts for 6 to 8 candles per table.",
+          lo: 50,
+          hi: 70,
+          quantityLabel: "table count",
+        },
+        {
+          id: "floating-candles",
+          name: "Floating candles in glass",
+          description:
+            "With your choice of wax colour. Enter your table count. For 6 to 8 candles per table.",
+          lo: 45,
+          hi: 60,
+          suffix: "each",
+          quantityLabel: "table count",
+        },
       ],
     },
   ] satisfies readonly CalculatorGroup[],
 
-  result: {
-    eyebrow: "Published starting range",
-    amountDefault: pricing.minimum,
-    captionDefault: "Minimum for full-service wedding florals",
-    captionForGuests: (guests: string) => `For ${guests}`,
-    note: `This is a published starting range, not a quote. The final figure depends on your flower varieties, arrangement sizes, palette, venue, ceremony installation and table count.`,
-    briefHeading: "Your brief",
-    briefEmpty: `No pieces added yet.`,
-    briefLine: (qty: number, name: string) => `${qty} × ${name}`,
+  fee: {
+    percent: 0.25,
+    threshold: pricing.minimumValue,
+    label: "Design, delivery, setup & labour",
+    hint: `Added at 25% when the floral subtotal is ${pricing.minimum} or more.`,
   },
 
-  cta: {
-    label: "Start an enquiry",
-    note: `Your guest count and brief will be filled in on the contact form. Add your date and venue there, and Anastasia will reply within two business days.`,
+  result: {
+    eyebrow: "Your estimated range",
+    subtotalLabel: "Floral subtotal",
+    note: `Final proposals are customised to your flower varieties, arrangement sizes, palette and venue. This is an initial investment guide, not a formal quote.`,
+    belowMinimumNote: `Orders below our minimum spend can be picked up from our studio or delivered only. Delivery cost is determined by the location of the venue.`,
+  },
+
+  lead: {
+    eyebrow: "Save your estimate",
+    title: "Want this saved?",
+    body: `I'll email your estimate so you have it, and take a look at what you're dreaming of.`,
+    fields: {
+      name: "First name",
+      email: "Email",
+      eventDate: "Wedding date",
+      venue: "Venue",
+      pinterest: "Pinterest link (optional)",
+      message: "Tell me anything: vision, colours, wants (optional)",
+    },
+    submit: "Email my estimate",
+    submitting: "Sending…",
+    note: `No spam, just your estimate.`,
+    defaultMessage: `I built this estimate on the website and would like to talk it through.`,
+    success: {
+      title: "Thank you",
+      body: `Anastasia has your estimate and will be in touch within two business days.`,
+    },
+    genericError: "Something went wrong.",
+    secondaryLead: "Prefer to talk it through?",
+    secondaryLink: "Arrange a call with Anastasia",
   },
 
   labels: {
     minus: `−`,
     plus: `+`,
     decrease: (name: string) => `Remove one ${name}`,
+    remove: (name: string) => `Remove ${name}`,
     increase: (name: string) => `Add one ${name}`,
-    quantity: (name: string) => `${name} quantity`,
+    quantity: (name: string, unit?: string) =>
+      unit ? `${name} ${unit}` : `${name} quantity`,
   },
 
-  briefUrl: {
-    heading: `Proposal brief from the website calculator`,
-    guestLine: (guests: string) => `Guest count: ${guests}`,
-    rangeLine: (range: string) => `Published starting range: ${range}`,
+  estimate: {
+    heading: `Floral estimate from the website calculator`,
+    itemsHeading: `Items`,
+    empty: `No items selected.`,
     itemLine: (qty: number, name: string) => `${qty} x ${name}`,
+    floralLine: (range: string) => `Floral subtotal: ${range}`,
+    feeLine: (range: string) => `Design, delivery, setup & labour: ${range}`,
+    totalLine: (range: string) => `Estimated range: ${range}`,
   },
 } as const;

@@ -1,12 +1,12 @@
 import { site } from "@/content/site";
 
 /**
- * Contact form handler.
+ * Contact and estimate form handler.
  *
  * This is the only server-side code in the project. Every page is static;
- * this single function exists so the form does not need a third-party
- * form service. It calls Resend's REST API directly rather than pulling in
- * an SDK, which keeps the dependency list short.
+ * this single function exists so the forms do not need a third-party form
+ * service. It calls Resend's REST API directly rather than pulling in an SDK,
+ * which keeps the dependency list short.
  *
  * Environment variables.
  *
@@ -34,6 +34,8 @@ const FIELDS = [
   ["eventType", "Event type"],
   ["venue", "Venue or location"],
   ["budget", "Budget"],
+  ["pinterest", "Pinterest link"],
+  ["estimate", "Estimate from calculator"],
   ["message", "Message"],
 ] as const;
 
@@ -72,6 +74,8 @@ export async function POST(request: Request) {
     return Response.json({ error: "That email address does not look right." }, { status: 400 });
   }
 
+  const fields = Object.fromEntries(FIELDS.map(([key]) => [key, clean(payload[key])]));
+
   const apiKey = process.env.RESEND_API_KEY;
   const domain = process.env.RESEND_EMAIL_DOMAIN;
 
@@ -81,18 +85,12 @@ export async function POST(request: Request) {
 
   if (!apiKey || !from) {
     // Fail loudly in the server log rather than silently dropping an enquiry.
-    console.error("Inquiry received but email is not configured. Payload:", {
-      name,
-      email,
-      message,
-    });
+    console.error("Inquiry received but email is not configured. Payload:", fields);
     return Response.json(
       { error: "The form is not configured yet. Please email us directly." },
       { status: 500 },
     );
   }
-
-  const fields = Object.fromEntries(FIELDS.map(([key]) => [key, clean(payload[key])]));
 
   // pre-wrap keeps the line breaks of a multi-paragraph message.
   const rows = FIELDS.map(([key, label]) => {
@@ -131,6 +129,40 @@ export async function POST(request: Request) {
 
   if (!res.ok) {
     return failed(`Resend rejected it, status ${res.status}`, await res.text());
+  }
+
+  // The calculator form asks for a copy of the estimate. The enquiry to
+  // Anastasia has already been delivered, so a failed copy must not fail the
+  // request; log it and keep the success response.
+  if (clean(payload.copy) === "1") {
+    const estimateText = fields.estimate || fields.message;
+    const copyHtml = `<p>Hi ${escapeHtml(name)},</p><p>Thank you for building a floral estimate. Here it is:</p><p style="white-space:pre-wrap">${escapeHtml(estimateText)}</p><p>Anastasia will be in touch within two business days.</p><p>${escapeHtml(site.name)}</p>`;
+
+    try {
+      const copyRes = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from,
+          to: email,
+          reply_to: site.contact.inquiryInbox,
+          subject: `Your floral estimate from ${site.name}`,
+          html: copyHtml,
+        }),
+      });
+      if (!copyRes.ok) {
+        console.error(
+          "Estimate copy NOT delivered. Enquiry:",
+          fields,
+          await copyRes.text(),
+        );
+      }
+    } catch (error) {
+      console.error("Estimate copy NOT delivered. Enquiry:", fields, error);
+    }
   }
 
   return Response.json({ ok: true });
