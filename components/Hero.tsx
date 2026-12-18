@@ -4,6 +4,8 @@ type HeroProps = {
   /** Rendered as the page h1. Pass two parts to break across lines. */
   titleTop?: string;
   titleBottom?: string;
+  /** One string per line, for headings that need an exact line break. */
+  titleLines?: readonly string[];
   /** Small tracked label above the title. */
   eyebrow?: string;
   /** One line below the title. */
@@ -34,6 +36,7 @@ type HeroProps = {
 export function Hero({
   titleTop,
   titleBottom,
+  titleLines,
   eyebrow,
   subtitle,
   image,
@@ -63,14 +66,20 @@ export function Hero({
       {scrim && <div aria-hidden className="scrim absolute inset-0" />}
       {!full && <div aria-hidden className="hero-shade absolute inset-0" />}
 
-      {(titleTop || eyebrow || subtitle) && (
+      {(titleTop || titleLines || eyebrow || subtitle) && (
         <div className="hero-enter on-dark relative mx-auto max-w-(--container-content) text-center text-cream">
           {eyebrow && <p className="eyebrow mb-6">{eyebrow}</p>}
 
-          {titleTop && (
+          {(titleTop || titleLines) && (
             <h1 className={full ? "text-hero-title font-myroge" : "text-display-lg"}>
-              {titleTop}
-              {titleBottom && (
+              {titleLines
+                ? titleLines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))
+                : titleTop}
+              {!titleLines && titleBottom && (
                 <>
                   <br />
                   {titleBottom}
@@ -79,7 +88,7 @@ export function Hero({
             </h1>
           )}
 
-          {subtitle && <p className={`eyebrow mt-10 ${full ? "text-hero-sub" : ""}`}>{subtitle}</p>}
+          {subtitle && <p className={`eyebrow mt-8 ${full ? "text-hero-sub" : ""}`}>{subtitle}</p>}
         </div>
       )}
     </section>

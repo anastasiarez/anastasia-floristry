@@ -36,8 +36,7 @@ export const home = {
   },
   hero: {
     ...headerPhoto,
-    titleTop: "Wedding florals that look and feel",
-    titleBottom: "just like you",
+    titleLines: ["Wedding florals", "that look and feel", "just like you"],
     subtitle: "Artful, romantic, and luxurious",
     scrim: true,
   },
