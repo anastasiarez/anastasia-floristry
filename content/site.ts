@@ -181,6 +181,7 @@ export const footerCopy = {
   instagramLead: "New work appears on Instagram first.",
   instagramButton: "Follow on Instagram",
   instagramLink: "Instagram",
+  instagramGalleryTitle: "Recent Instagram posts from Anastasia Floristry",
   pinterestLink: "Pinterest",
 } as const;
 

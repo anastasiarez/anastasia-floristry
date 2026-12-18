@@ -29,16 +29,6 @@ export default function HomePage() {
 
       <SplitFeature {...home.approach} side="left" spacious />
 
-      <Section>
-        <SectionIntro eyebrow={home.featured.eyebrow} title={home.featured.title} />
-        <div className="mt-16">
-          <Gallery images={recentWork} preview />
-        </div>
-        <SectionLink href="/portfolio">{home.featured.link}</SectionLink>
-      </Section>
-
-      <Testimonials items={testimonials} />
-
       <Section className="relative overflow-hidden">
         <Image
           src={sageBird.src}
@@ -75,9 +65,19 @@ export default function HomePage() {
               ))}
             </ul>
           </div>
-          <FromPrice href="/services#pricing" linkLabel={home.services.link} />
+          <FromPrice href="/services" linkLabel={home.services.link} />
         </div>
       </Section>
+
+      <Section>
+        <SectionIntro eyebrow={home.featured.eyebrow} title={home.featured.title} />
+        <div className="mt-16">
+          <Gallery images={recentWork} preview />
+        </div>
+        <SectionLink href="/portfolio">{home.featured.link}</SectionLink>
+      </Section>
+
+      <Testimonials items={testimonials} />
 
       <VendorBand />
 

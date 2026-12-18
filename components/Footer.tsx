@@ -8,6 +8,17 @@ export function Footer() {
           on every page, not only a footer text link. */}
       <div className="border-b border-ink/10 px-(--spacing-gutter) py-14 text-center">
         <p>{footerCopy.instagramLead}</p>
+        {site.social.instagram && (
+          <div className="mx-auto mt-10 max-w-3xl overflow-hidden">
+            <iframe
+              src={`${site.social.instagram.replace(/\/$/, "")}/embed/`}
+              title={footerCopy.instagramGalleryTitle}
+              loading="lazy"
+              scrolling="no"
+              className="h-[clamp(25rem,61vw_+_9rem,44rem)] w-full border-0"
+            />
+          </div>
+        )}
         <a
           href={site.social.instagram}
           target="_blank"

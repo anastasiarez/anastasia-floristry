@@ -39,8 +39,6 @@ export const slots = [
     note: "Second frame of the about-page carousel." },
   { path: "/images/about/portrait-3.jpg", w: 1200, h: 1500, role: "Portrait of Anastasia — 3", quiet: false, rank: 3,
     note: "Third frame of the about-page carousel." },
-  { path: "/images/about/band.jpg", w: 2400, h: 1200, role: "About — band", quiet: false, rank: 12,
-    note: "Full-width divider. No text." },
 
   { path: "/images/services/hero.jpg", w: 2400, h: 1400, role: "Services hero", quiet: true, rank: 9,
     note: "Banner. Text overlaid centred." },

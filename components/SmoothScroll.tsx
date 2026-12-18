@@ -47,7 +47,7 @@ export function SmoothScroll() {
 
     const lenis = new Lenis({
       autoRaf: true,
-      // Anchor links (e.g. /services#pricing) glide instead of jumping.
+      // Anchor links (e.g. /services#signature-weddings) glide instead of jumping.
       anchors: true,
     });
     instance = lenis;

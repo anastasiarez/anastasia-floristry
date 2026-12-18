@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
 import { Section, SectionIntro } from "@/components/Section";
 import { SplitFeature } from "@/components/SplitFeature";
-import { ImageBand } from "@/components/ImageBand";
 import { NumberedCards } from "@/components/NumberedCards";
 import { CTABand } from "@/components/CTABand";
 import { about, home } from "@/content/pages";
@@ -38,8 +37,6 @@ export default function AboutPage() {
       <Section width="content">
         <SectionIntro eyebrow={about.intro.eyebrow} title={about.intro.title} body={about.intro.body} />
       </Section>
-
-      <ImageBand {...about.band} height="sm" />
 
       <Section>
         <SectionIntro eyebrow={about.values.eyebrow} title={about.values.title} />

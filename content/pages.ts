@@ -32,7 +32,7 @@ export const home = {
   services: {
     eyebrow: "Services",
     title: "How we can help",
-    link: "Services and pricing",
+    link: "See the services",
   },
   hero: {
     ...headerPhoto,
@@ -111,7 +111,7 @@ export const about = {
     items: [
       {
         title: "Seasonal first",
-        body: `What is in season is what looks best and lasts longest. We build the palette around it.`,
+        body: `What is in season is what looks best and lasts longest.`,
       },
       {
         title: "Sourced close to home",
@@ -119,13 +119,9 @@ export const about = {
       },
       {
         title: "Nothing wasted",
-        body: `Arrangements are composted or rehomed after the event, and we avoid single-use floral foam.`,
+        body: `Arrangements are composted or rehomed after the event, and we practice sustainable ways of designing.`,
       },
     ],
-  },
-  band: {
-    image: "/images/about/band.jpg",
-    imageAlt: "Floral arrangement by Anastasia Floristry",
   },
 };
 
@@ -138,12 +134,6 @@ export const servicesPage = {
   },
   intro: {
     body: `Every enquiry is quoted individually, because the right answer depends on your venue, your season and the scale of the day. Below is the shape of what we offer.`,
-    priceLink: "See the price guide",
-  },
-  /** Price guide. The figures come from `pricing` in content/services.ts. */
-  pricing: {
-    eyebrow: "Investment",
-    title: "Price guide",
   },
   process: {
     eyebrow: "The process",

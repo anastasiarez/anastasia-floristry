@@ -65,7 +65,7 @@ Sizes: `docs/photo-brief.md`. She drops originals into `incoming/`.
       season, venue area, ceremony installation yes or no, number of tables.
 - [ ] How does each input change the price? A simple rule per input is enough
       (for example "+$X per table above Y").
-- [ ] Is Intimate Celebrations priced separately? The price guide currently
+- [ ] Is Intimate Celebrations priced separately? The published pricing currently
       covers full-service weddings only.
 - [ ] Should the result be a range ("$6,500 to $7,500") or a "from" price?
 - [ ] Should the calculator send the result with the enquiry form?

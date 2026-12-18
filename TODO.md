@@ -74,7 +74,7 @@ Done already: the real tagline ("Weddings & Events") replaced the invented one.
 
 She wants a price calculator on the site in the near future. Not built yet:
 it needs her real pricing rules, and a calculator showing a wrong number is
-worse than none. The price guide on /services already reads from `pricing` in
+worse than none. The pricing figures live in `pricing` in
 `content/services.ts`, so a calculator should use that same data, not a second
 copy. Inputs to agree with her are listed in `docs/questions-for-anastasia.md`.
 

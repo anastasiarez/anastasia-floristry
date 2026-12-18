@@ -3,7 +3,7 @@
 What to supply, and at what size. Hand-maintained to match
 `scripts/slots.mjs`, which is the source of truth.
 
-**16 fixed images, plus 89 photos across the five portfolio galleries.**
+**15 fixed images, plus 89 photos across the five portfolio galleries.**
 
 ## The easy way
 
@@ -40,7 +40,6 @@ Listed most visible first, so if time is short, start at the top.
 | Portfolio hero | `/images/portfolio/hero.jpg` | 2400 × 1400 | 12:7 | landscape | **yes** | Banner. Text overlaid centred. |
 | About hero | `/images/about/hero.jpg` | 2400 × 1400 | 12:7 | landscape | **yes** | Banner. Text overlaid centred. |
 | Services hero | `/images/services/hero.jpg` | 2400 × 1400 | 12:7 | landscape | **yes** | Banner. Text overlaid centred. |
-| About — band | `/images/about/band.jpg` | 2400 × 1200 | 2:1 | landscape | no | Full-width divider. No text. |
 | Services — band | `/images/services/band.jpg` | 2400 × 1200 | 2:1 | landscape | no | Full-width divider. No text. |
 | Blog — booking questions | `/images/blog/what-to-ask-a-florist-before-you-book.jpg` | 1200 × 900 | 4:3 | landscape | no | Thumbnail beside the post. A bouquet or a table detail works; it reads small, so keep it simple. |
 | Blog — seasonal flowers | `/images/blog/flowers-by-season-in-ontario.jpg` | 1200 × 900 | 4:3 | landscape | no | Thumbnail beside the post. Seasonal stems, ideally in the palette of that season. |
