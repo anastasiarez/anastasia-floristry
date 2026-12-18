@@ -31,9 +31,8 @@ function itemLabel(item: CalculatorItem) {
  * Proposal calculator.
  *
  * Item prices live in content/calculator.ts. The calculator totals the selected
- * pieces, adds the 25% design, delivery, setup and labour fee only once the
- * floral subtotal reaches the full-service minimum, and builds the estimate
- * that the email form sends.
+ * pieces, adds the 25% design, delivery, setup and labour fee to any floral
+ * subtotal, and builds the estimate that the email form sends.
  */
 export function ProposalCalculator() {
   const [quantities, setQuantities] = useState<Record<string, number>>({});
@@ -63,9 +62,8 @@ export function ProposalCalculator() {
 
   const floralLo = selected.reduce((total, item) => total + item.lo * item.qty, 0);
   const floralHi = selected.reduce((total, item) => total + item.hi * item.qty, 0);
-  const feeApplies = floralLo >= c.fee.threshold;
-  const feeLo = feeApplies ? Math.round(floralLo * c.fee.percent) : 0;
-  const feeHi = feeApplies ? Math.round(floralHi * c.fee.percent) : 0;
+  const feeLo = Math.round(floralLo * c.fee.percent);
+  const feeHi = Math.round(floralHi * c.fee.percent);
   const totalLo = floralLo + feeLo;
   const totalHi = floralHi + feeHi;
 
@@ -111,13 +109,13 @@ export function ProposalCalculator() {
             role="group"
             aria-labelledby={`calculator-group-${group.id}`}
           >
-            <p
+            <h3
               id={`calculator-group-${group.id}`}
-              className="eyebrow flex items-center gap-3 border-b border-evergreen/20 pb-3 font-semibold text-evergreen-tx"
+              className="flex items-center gap-3 border-b border-evergreen/20 pb-4 text-display-2xs text-evergreen-tx"
             >
-              <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-mauve" />
+              <span aria-hidden className="size-2 shrink-0 rounded-full bg-mauve" />
               {group.label}
-            </p>
+            </h3>
             <ul>
               {group.items.map((item) => {
                 const qty = quantities[item.id] ?? 0;
@@ -201,10 +199,6 @@ export function ProposalCalculator() {
             <dd className="font-semibold tabular-nums">{formatRange(feeLo, feeHi)}</dd>
           </div>
         </dl>
-
-        {floralLo > 0 && !feeApplies && (
-          <p className="mt-3 text-detail text-evergreen-tx">{c.fee.hint}</p>
-        )}
 
         <div className="mt-8 border-t border-mauve/20 pt-6 text-center">
           <p className="eyebrow font-semibold text-evergreen-tx">{c.result.eyebrow}</p>

@@ -74,9 +74,9 @@ Done already: the real tagline ("Weddings & Events") replaced the invented one.
 
 Built at `/price-your-wedding`, linked from a callout on `/services`. It uses
 the item prices Anastasia supplied in December 2026, shown before tax, adds the
-25% design, delivery, setup and labour fee when the floral subtotal is $5,500
-or more, and includes an estimate email form delivered to
-hello@anastasiafloristry.com (the contact form still uses floweryoursoul@gmail.com).
+25% design, delivery, setup and labour fee to any floral subtotal, and includes
+an estimate email form delivered to hello@anastasiafloristry.com (the contact
+form still uses floweryoursoul@gmail.com).
 Rental subtotal and rental fee lines are not shown because no rental rule was
 supplied; those questions are in `docs/questions-for-anastasia.md`.
 

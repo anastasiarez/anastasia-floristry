@@ -5,8 +5,8 @@ import { pricing } from "./services";
  *
  * Item prices supplied by Anastasia in December 2026. Prices are shown before
  * tax; no tax rate has been supplied. The calculator totals the selected pieces
- * and adds the 25% design, delivery, setup and labour fee only when the floral
- * subtotal reaches the full-service minimum.
+ * and adds the 25% design, delivery, setup and labour fee to any floral
+ * subtotal.
  *
  * The guest-count bands in content/services.ts are still shown on /services and
  * /faq; the calculator no longer uses them. Do not add rental lines until she
@@ -230,9 +230,7 @@ export const proposalCalculator = {
 
   fee: {
     percent: 0.25,
-    threshold: pricing.minimumValue,
-    label: "Design, delivery, setup & labour",
-    hint: `Added at 25% when the floral subtotal is ${pricing.minimum} or more.`,
+    label: "Design, delivery, setup & labour (25%)",
   },
 
   result: {
@@ -282,7 +280,8 @@ export const proposalCalculator = {
     empty: `No items selected.`,
     itemLine: (qty: number, name: string) => `${qty} x ${name}`,
     floralLine: (range: string) => `Floral subtotal: ${range}`,
-    feeLine: (range: string) => `Design, delivery, setup & labour: ${range}`,
+    feeLine: (range: string) =>
+      `Design, delivery, setup & labour (25%): ${range}`,
     totalLine: (range: string) => `Estimated range before tax: ${range}`,
   },
 } as const;
