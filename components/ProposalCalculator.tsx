@@ -64,7 +64,6 @@ export function ProposalCalculator() {
   const feeHi = feeApplies ? Math.round(floralHi * c.fee.percent) : 0;
   const totalLo = floralLo + feeLo;
   const totalHi = floralHi + feeHi;
-  const belowMinimum = floralLo > 0 && floralLo < c.fee.threshold;
 
   const estimate = [
     c.estimate.heading,
@@ -89,6 +88,9 @@ export function ProposalCalculator() {
           {c.brief.minimums.map((minimum) => (
             <p key={minimum.label}>
               <strong>{minimum.label}</strong> {minimum.value}
+              {"note" in minimum && minimum.note && (
+                <span className="mt-1 block">{minimum.note}</span>
+              )}
             </p>
           ))}
         </div>
@@ -190,11 +192,6 @@ export function ProposalCalculator() {
             </p>
           </div>
           <p className="mx-auto mt-6 max-w-lg text-body-sm">{c.result.note}</p>
-          {belowMinimum && (
-            <p className="mx-auto mt-4 max-w-lg text-body-sm">
-              {c.result.belowMinimumNote}
-            </p>
-          )}
         </div>
       </div>
 

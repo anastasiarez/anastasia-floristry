@@ -75,6 +75,10 @@ export async function POST(request: Request) {
   }
 
   const fields = Object.fromEntries(FIELDS.map(([key]) => [key, clean(payload[key])]));
+  // The calculator estimate form is delivered to the public studio address.
+  // The contact form keeps going to her existing working inbox.
+  const isEstimate = clean(payload.copy) === "1";
+  const inbox = isEstimate ? site.contact.email : site.contact.inquiryInbox;
 
   const apiKey = process.env.RESEND_API_KEY;
   const domain = process.env.RESEND_EMAIL_DOMAIN;
@@ -116,7 +120,7 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify({
         from,
-        to: site.contact.inquiryInbox,
+        to: inbox,
         reply_to: email,
         // Plain text, no line breaks: an email subject is not HTML.
         subject: `New enquiry from ${name.replace(/[\r\n]+/g, " ")}`,
@@ -134,7 +138,7 @@ export async function POST(request: Request) {
   // The calculator form asks for a copy of the estimate. The enquiry to
   // Anastasia has already been delivered, so a failed copy must not fail the
   // request; log it and keep the success response.
-  if (clean(payload.copy) === "1") {
+  if (isEstimate) {
     const estimateText = fields.estimate || fields.message;
     const copyHtml = `<p>Hi ${escapeHtml(name)},</p><p>Thank you for building a floral estimate. Here it is:</p><p style="white-space:pre-wrap">${escapeHtml(estimateText)}</p><p>Anastasia will be in touch within two business days.</p><p>${escapeHtml(site.name)}</p>`;
 
@@ -148,7 +152,7 @@ export async function POST(request: Request) {
         body: JSON.stringify({
           from,
           to: email,
-          reply_to: site.contact.inquiryInbox,
+          reply_to: inbox,
           subject: `Your floral estimate from ${site.name}`,
           html: copyHtml,
         }),

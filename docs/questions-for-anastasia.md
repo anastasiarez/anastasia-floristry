@@ -57,8 +57,9 @@ Sizes: `docs/photo-brief.md`. She drops originals into `incoming/`.
 
 - [ ] Brand book says her main clients are wedding planners; the site talks to
       couples. Keep it for couples, or add a section for planners?
-- [ ] Enquiries currently go to `floweryoursoul@gmail.com`. Move to an inbox
-      on the new domain?
+- [ ] Estimate emails from the calculator now go to
+      hello@anastasiafloristry.com. The contact form still goes to
+      floweryoursoul@gmail.com. Should the contact form move there too?
 
 ### Price calculator
 
@@ -72,10 +73,9 @@ subtotal is $5,500 or more, and an estimate email form. Still to confirm:
       those lines are not shown yet.
 - [ ] Does the 25% fee apply to the full floral subtotal, including candles and
       bud vases, or only to flowers and installations?
-- [ ] The floating candles are listed as $45–$60 each, but the label asks for a
-      table count. Are the three candle prices per table (the set of candles) or
-      per candle? The calculator currently multiplies the table count by the
-      price range.
+- [ ] Should the estimate add HST or stay labelled "before tax"? The item
+      prices, minimums and estimated range are shown before tax; no tax rate
+      was supplied and none is calculated.
 - [ ] When a range straddles $5,500 (for example $5,400 to $5,600), should the
       25% fee apply? The calculator currently applies it only when the low end
       of the range is at least $5,500.
@@ -125,7 +125,7 @@ subtotal is $5,500 or more, and an estimate email form. Still to confirm:
 **Калькулятор ціни** (оновлено грудень 2026: ціни на позиції, 25% за дизайн, доставку, монтаж і працю, якщо сума квітів від $5,500; форма для надсилання кошторису):
 - Чи входять у ціни вази, скло та свічки, вказані в описах, чи вони орендуються окремо? У референсному калькуляторі є рядки «Rental subtotal» і «Rental fee»; правила оренди немає, тому ці рядки поки не показуються.
 - Чи застосовується 25% до всієї суми квітів, включно зі свічками та бутоньєрками, чи лише до квітів та інсталяцій?
-- Плаваючі свічки вказані як $45–$60 за штуку, але в підписі просять кількість столів. Ціни на свічки вказані за стіл (набір свічок) чи за одну свічку? Зараз калькулятор множить кількість столів на діапазон ціни.
+- Чи має кошторис додавати HST, чи залишатися з позначкою «before tax»? Ціни позицій, мінімуми та діапазон показані без податку; ставку податку не надано, і він не нараховується.
 - Якщо діапазон перетинає $5,500 (наприклад, $5,400–$5,600), чи додавати 25%? Зараз калькулятор додає його, лише коли нижня межа діапазону не менша за $5,500.
 - Чи має калькулятор застосовувати мінімум $1,500 для à la carte або $5,500 для повного сервісу до підсумку, чи показувати розрахований діапазон із приміткою про самовивіз і доставку? Зараз показується розрахований діапазон.
 - Чи актуальні діапазони за кількістю гостей на `/services` і `/faq`? Перший діапазон тепер починається з $5,500 для 70–80 гостей. Можливо, їх варто замінити калькулятором.
@@ -134,4 +134,4 @@ subtotal is $5,500 or more, and an estimate email form. Still to confirm:
 
 **Рішення:**
 - У брендбуку головні клієнти це весільні планувальники, а сайт говорить до пар. Залишаємо для пар чи додаємо розділ для планувальників?
-- Заявки зараз приходять на floweryoursoul@gmail.com. Перенести на пошту нового домену?
+- Заявки з калькулятора тепер надсилаються на hello@anastasiafloristry.com. Контактна форма досі надсилає на floweryoursoul@gmail.com. Перенести контактну форму туди ж?
