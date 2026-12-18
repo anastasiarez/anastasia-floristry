@@ -1,5 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import { routes, site, footerCopy } from "@/content/site";
+import { instagramPosts } from "@/content/instagram";
 
 export function Footer() {
   return (
@@ -8,17 +10,40 @@ export function Footer() {
           on every page, not only a footer text link. */}
       <div className="border-b border-ink/10 px-(--spacing-gutter) py-14 text-center">
         <p>{footerCopy.instagramLead}</p>
-        {site.social.instagram && (
-          <div className="mx-auto mt-10 max-w-3xl overflow-hidden">
-            <iframe
-              src={`${site.social.instagram.replace(/\/$/, "")}/embed/`}
-              title={footerCopy.instagramGalleryTitle}
-              loading="lazy"
-              scrolling="no"
-              className="h-[clamp(25rem,61vw_+_9rem,44rem)] w-full border-0"
-            />
-          </div>
-        )}
+        <ul
+          aria-label={footerCopy.instagramGalleryTitle}
+          className="mx-auto mt-10 grid max-w-(--container-wide) grid-cols-3 gap-2 md:grid-cols-6"
+        >
+          {instagramPosts.map((post) => (
+            <li key={post.image}>
+              <a
+                href={post.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative block aspect-square overflow-hidden"
+              >
+                <Image
+                  src={post.image}
+                  alt={post.alt}
+                  fill
+                  sizes="(min-width: 82.5rem) 14rem, (min-width: 768px) 16vw, 33vw"
+                  className="object-cover"
+                />
+                {post.isVideo && (
+                  <span className="absolute inset-0 grid place-items-center">
+                    <svg
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      className="h-10 w-10 text-cream"
+                    >
+                      <path d="M8 5v14l11-7z" fill="currentColor" />
+                    </svg>
+                  </span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
         <a
           href={site.social.instagram}
           target="_blank"

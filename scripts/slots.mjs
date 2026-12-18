@@ -58,6 +58,19 @@ export const slots = [
     note: "Thumbnail beside the post. Seasonal stems, ideally in the palette of that season." },
   { path: "/images/blog/how-a-ceremony-arch-comes-together.jpg", w: 1200, h: 900, role: "Blog — ceremony arch", quiet: false, rank: 16,
     note: "Thumbnail beside the post. A finished arch or the installation in progress." },
+
+  { path: "/images/instagram/01.jpg", w: 640, h: 640, role: "Footer Instagram strip 1", quiet: false, rank: 17,
+    note: "Already filled from @anastasia_floristry. The six strip images are copies of recent Instagram posts, kept square." },
+  { path: "/images/instagram/02.jpg", w: 640, h: 640, role: "Footer Instagram strip 2", quiet: false, rank: 18,
+    note: "Already filled from @anastasia_floristry." },
+  { path: "/images/instagram/03.jpg", w: 640, h: 640, role: "Footer Instagram strip 3", quiet: false, rank: 19,
+    note: "Already filled from @anastasia_floristry." },
+  { path: "/images/instagram/04.jpg", w: 640, h: 640, role: "Footer Instagram strip 4", quiet: false, rank: 20,
+    note: "Already filled from @anastasia_floristry." },
+  { path: "/images/instagram/05.jpg", w: 640, h: 640, role: "Footer Instagram strip 5", quiet: false, rank: 21,
+    note: "Already filled from @anastasia_floristry." },
+  { path: "/images/instagram/06.jpg", w: 640, h: 640, role: "Footer Instagram strip 6", quiet: false, rank: 22,
+    note: "Already filled from @anastasia_floristry. Video post, square crop from the top." },
 ];
 
 /**

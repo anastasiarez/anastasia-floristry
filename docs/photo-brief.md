@@ -3,7 +3,7 @@
 What to supply, and at what size. Hand-maintained to match
 `scripts/slots.mjs`, which is the source of truth.
 
-**15 fixed images, plus 89 photos across the five portfolio galleries.**
+**21 fixed images, plus 89 photos across the five portfolio galleries.**
 
 ## The easy way
 
@@ -44,6 +44,7 @@ Listed most visible first, so if time is short, start at the top.
 | Blog — booking questions | `/images/blog/what-to-ask-a-florist-before-you-book.jpg` | 1200 × 900 | 4:3 | landscape | no | Thumbnail beside the post. A bouquet or a table detail works; it reads small, so keep it simple. |
 | Blog — seasonal flowers | `/images/blog/flowers-by-season-in-ontario.jpg` | 1200 × 900 | 4:3 | landscape | no | Thumbnail beside the post. Seasonal stems, ideally in the palette of that season. |
 | Blog — ceremony arch | `/images/blog/how-a-ceremony-arch-comes-together.jpg` | 1200 × 900 | 4:3 | landscape | no | Thumbnail beside the post. A finished arch or the installation in progress. |
+| Footer Instagram gallery | `/images/instagram/01.jpg` … `06.jpg` | 640 × 640 | 1:1 | square | no | Already filled from `@anastasia_floristry`. The six strip images copy recent posts, kept square. Update the files and `content/instagram.ts` when newer work should appear. |
 
 ## Per portfolio gallery
 

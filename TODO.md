@@ -117,7 +117,7 @@ Things a visitor would notice today.
 - [ ] **Remove the holding page and preview mode.** Steps in AGENTS.md,
       "Holding page and preview mode".
 
-- [ ] **Her photos.** 15 fixed slots + 3 per gallery. Drop originals in
+- [ ] **Her photos.** 21 fixed slots (6 filled from Instagram) + 3 per gallery. Drop originals in
       `incoming/`, then `pnpm ingest:scan` → review `assignment.json` →
       `pnpm ingest:build`. Sizes and ratios: `docs/photo-brief.md`.
       Instagram exports (~1080px) are too small for heroes.
