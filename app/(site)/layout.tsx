@@ -3,7 +3,10 @@ import { Footer } from "@/components/Footer";
 import { BackToTop } from "@/components/BackToTop";
 import { PageFade } from "@/components/PageFade";
 
-/** Site layout: header, main content, back-to-top control and footer. */
+/**
+ * The full site. Until launch it is only reachable in preview mode
+ * (see app/preview/route.ts); everyone else is redirected to the holding page.
+ */
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
