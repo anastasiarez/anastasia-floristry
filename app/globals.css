@@ -77,8 +77,10 @@
   --text-display-lg: clamp(2.25rem, 7vw, 6.25rem);
   --text-display-sm: clamp(1.75rem, 4.5vw, 4.6875rem);
   /* Full home hero: three lines of type, sized to stay inside the photo on a
-     laptop instead of filling the whole frame. */
-  --text-hero-title: clamp(2.375rem, 5.25vw, 5.75rem);
+     laptop instead of filling the whole frame. Each line is kept on one line
+     in Hero.tsx. The lower bound drops below 2.375rem on narrow phones so the
+     longest line still fits, instead of wrapping into a fourth line. */
+  --text-hero-title: clamp(min(2.375rem, 8.5vw), 5.25vw, 5.75rem);
   --text-hero-sub: 1.125rem;
   --text-display-xs: clamp(1.75rem, 3vw, 3.4375rem);
   /* Holding page heading only. */

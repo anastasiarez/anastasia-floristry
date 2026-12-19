@@ -87,7 +87,7 @@ export default function ServicesPage() {
 
       <Section width="content" compact>
         <Reveal className="border border-ink/10 border-t-2 border-t-evergreen bg-cream/60 px-6 py-12 text-center md:px-14 md:py-16">
-          <span aria-hidden="true" className="brand-sprig mx-auto mb-5 w-7 text-mauve" />
+          <span aria-hidden="true" className="brand-sprig mx-auto mb-5 w-28 text-mauve" />
           <p className="eyebrow text-evergreen">{servicesPage.calculator.eyebrow}</p>
           <h2 className="mt-7 text-display-xs">{servicesPage.calculator.title}</h2>
           <p className="mt-7">{servicesPage.calculator.body}</p>

@@ -74,7 +74,7 @@ export function Hero({
             <h1 className={full ? "text-hero-title font-myroge" : "text-display-lg"}>
               {titleLines
                 ? titleLines.map((line) => (
-                    <span key={line} className="block">
+                    <span key={line} className="block whitespace-nowrap">
                       {line}
                     </span>
                   ))

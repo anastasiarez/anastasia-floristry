@@ -72,7 +72,7 @@ export function SectionIntro({
 
   return (
     <Reveal className="mx-auto max-w-(--container-content) text-center">
-      <span aria-hidden="true" className="brand-sprig mx-auto mb-6 w-7 text-mauve" />
+      <span aria-hidden="true" className="brand-sprig mx-auto mb-6 w-28 text-mauve" />
       {eyebrow && <p className="eyebrow text-evergreen">{eyebrow}</p>}
       {title && (
         <Heading className={`mt-7 ${as === "h1" ? "text-display-sm" : "text-display-xs"}`}>{title}</Heading>

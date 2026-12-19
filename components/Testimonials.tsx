@@ -43,7 +43,7 @@ export function Testimonials({ items }: { items: readonly Testimonial[] }) {
         onFocus={() => (paused.current = true)}
         onBlur={() => (paused.current = false)}
       >
-        <span aria-hidden="true" className="brand-sprig mx-auto mb-6 w-7 text-mauve" />
+        <span aria-hidden="true" className="brand-sprig mx-auto mb-6 w-28 text-mauve" />
         <p className="script text-script-sm text-mauve">{testimonialsCopy.accent}</p>
 
         {/* Grid stacking keeps the band a constant height, so rotation

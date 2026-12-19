@@ -232,7 +232,7 @@ export function Nav() {
         </div>
 
         <div className="flex flex-1 flex-col items-center justify-center gap-9 overflow-y-auto px-6 py-8 text-center">
-          <span aria-hidden="true" className="brand-sprig w-9 text-mauve" />
+          <span aria-hidden="true" className="brand-sprig w-36 text-mauve" />
           <ul className="flex flex-col items-center gap-4">
             {menuLinks.map((item) => {
               const active = isActive(pathname, item.href);
