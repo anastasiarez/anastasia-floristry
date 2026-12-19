@@ -251,8 +251,12 @@ hero and on inner-page banners, including phone widths.
 
 ## Contact form
 
-`components/ContactForm.tsx` posts to `app/api/inquiry/route.ts`, which sends
-mail via Resend's REST API. Needs two environment variables in Vercel:
+`components/ContactForm.tsx` and `components/EstimateForm.tsx` post to
+`app/api/inquiry/route.ts`, which sends mail via Resend's REST API. Every
+enquiry goes to `site.contact.email` (hello@anastasiafloristry.com), and the
+submitter receives a copy at the address they entered. Needs two environment
+variables on the Vercel project that serves the live domain
+(`anastasia-floristry-7a`):
 
 ```
 RESEND_API_KEY=

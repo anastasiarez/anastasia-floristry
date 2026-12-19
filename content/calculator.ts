@@ -3,10 +3,11 @@ import { pricing } from "./services";
 /**
  * PROPOSAL CALCULATOR
  *
- * Item prices supplied by Anastasia in December 2026. Prices are shown before
- * tax; no tax rate has been supplied. The calculator totals the selected pieces
- * and adds the 25% design, delivery, setup and labour fee to any floral
- * subtotal.
+ * Item prices supplied by Anastasia in December 2026. The calculator totals
+ * the selected pieces, adds the 25% design, delivery, setup and labour fee to
+ * any floral subtotal, then adds Ontario HST at 13% on that combined amount
+ * (subtotal plus fee) and shows the all-in estimate. Item prices and the
+ * published minimums remain before tax.
  *
  * The guest-count bands in content/services.ts are still shown on /services and
  * /faq; the calculator no longer uses them. Do not add rental lines until she
@@ -233,8 +234,13 @@ export const proposalCalculator = {
     label: "Design, delivery, setup & labour (25%)",
   },
 
+  tax: {
+    percent: 0.13,
+    label: "HST (13%)",
+  },
+
   result: {
-    eyebrow: "Your estimated range before tax",
+    eyebrow: "Your estimated investment all in",
     subtotalLabel: "Floral subtotal",
     note: `Final proposals are customised to your flower varieties, arrangement sizes, palette and venue. This is an initial investment guide, not a formal quote.`,
   },
@@ -282,6 +288,7 @@ export const proposalCalculator = {
     floralLine: (range: string) => `Floral subtotal: ${range}`,
     feeLine: (range: string) =>
       `Design, delivery, setup & labour (25%): ${range}`,
-    totalLine: (range: string) => `Estimated range before tax: ${range}`,
+    taxLine: (range: string) => `HST (13%): ${range}`,
+    totalLine: (range: string) => `Estimated investment all in: ${range}`,
   },
 } as const;

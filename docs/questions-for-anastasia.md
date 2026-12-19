@@ -48,24 +48,29 @@ Sizes: `docs/photo-brief.md`. She drops originals into `incoming/`.
 
 ### Setup only she (or Oleh) can do
 
-- [ ] Contact form email: set `RESEND_API_KEY` and `RESEND_FROM` in the Vercel
-      project settings (probably not set yet), then send one real test
-      enquiry. Until then the form shows "not configured" and logs enquiries
-      on the server only. Launch blocker.
+- [ ] Contact form email: the live domain is served by Vercel project
+      `anastasia-floristry-7a`, which has no Resend environment variables. The
+      older project `anastasia-floristry` holds `RESEND_API_KEY` and
+      `RESEND_EMAIL_DOMAIN`. Add those two to `-7a` (or move the domain to the
+      project that has them), redeploy, then send one real test enquiry. Until
+      then the form shows "not configured" and logs enquiries on the server
+      only. Launch blocker. Add `RESEND_EMAIL_DOMAIN=anastasiafloristry.com`
+      and the Resend API key in Vercel.
 
 ### Decisions
 
 - [ ] Brand book says her main clients are wedding planners; the site talks to
       couples. Keep it for couples, or add a section for planners?
-- [ ] Estimate emails from the calculator now go to
-      hello@anastasiafloristry.com. The contact form still goes to
-      floweryoursoul@gmail.com. Should the contact form move there too?
+
+Both forms now deliver every enquiry to hello@anastasiafloristry.com and send
+the submitter a copy at the address they entered.
 
 ### Price calculator
 
 The calculator at `/price-your-wedding` uses the item prices supplied in
 December 2026, the 25% design, delivery, setup and labour fee on any floral
-subtotal, and an estimate email form. Still to confirm:
+subtotal, then adds Ontario HST at 13% on that combined amount and shows the
+all-in estimate. Still to confirm:
 
 - [ ] Do the item prices include the vases, glass and candles named in the
       descriptions, or are those rented separately? The reference calculator
@@ -73,9 +78,6 @@ subtotal, and an estimate email form. Still to confirm:
       those lines are not shown yet.
 - [ ] Does the 25% fee apply to the full floral subtotal, including candles and
       bud vases, or only to flowers and installations?
-- [ ] Should the estimate add HST or stay labelled "before tax"? The item
-      prices, minimums and estimated range are shown before tax; no tax rate
-      was supplied and none is calculated.
 - [ ] Should the calculator enforce the $1,500 à la carte minimum or the $5,500
       full-service minimum in the total, or show the calculated range with the
       pickup and delivery note? It currently shows the calculated range.
@@ -119,10 +121,9 @@ subtotal, and an estimate email form. Still to confirm:
 - 2–3 справжні відгуки клієнтів, з дозволом і іменем.
 - Затвердити історію «Про мене» (село в Україні, сади, корпоративна робота, потім флористика).
 
-**Калькулятор ціни** (оновлено грудень 2026: ціни на позиції, 25% за дизайн, доставку, монтаж і працю від будь-якої суми квітів; форма для надсилання кошторису):
+**Калькулятор ціни** (оновлено грудень 2026: ціни на позиції, 25% за дизайн, доставку, монтаж і працю від будь-якої суми квітів, HST 13% на суму позицій і комісії, разом із податком; форма для надсилання кошторису):
 - Чи входять у ціни вази, скло та свічки, вказані в описах, чи вони орендуються окремо? У референсному калькуляторі є рядки «Rental subtotal» і «Rental fee»; правила оренди немає, тому ці рядки поки не показуються.
 - Чи застосовується 25% до всієї суми квітів, включно зі свічками та бутоньєрками, чи лише до квітів та інсталяцій?
-- Чи має кошторис додавати HST, чи залишатися з позначкою «before tax»? Ціни позицій, мінімуми та діапазон показані без податку; ставку податку не надано, і він не нараховується.
 - Чи має калькулятор застосовувати мінімум $1,500 для à la carte або $5,500 для повного сервісу до підсумку, чи показувати розрахований діапазон із приміткою про самовивіз і доставку? Зараз показується розрахований діапазон.
 - Чи актуальні діапазони за кількістю гостей на `/services` і `/faq`? Перший діапазон тепер починається з $5,500 для 70–80 гостей. Можливо, їх варто замінити калькулятором.
 - Чи є посилання для запису на Zoom-дзвінок? Його не надали, тому калькулятор веде на `/contact` із написом «Arrange a call with Anastasia», а не обіцяє Zoom.
@@ -130,4 +131,4 @@ subtotal, and an estimate email form. Still to confirm:
 
 **Рішення:**
 - У брендбуку головні клієнти це весільні планувальники, а сайт говорить до пар. Залишаємо для пар чи додаємо розділ для планувальників?
-- Заявки з калькулятора тепер надсилаються на hello@anastasiafloristry.com. Контактна форма досі надсилає на floweryoursoul@gmail.com. Перенести контактну форму туди ж?
+- Обидві форми тепер надсилають заявки на hello@anastasiafloristry.com і додають копію на адресу, яку ввів відвідувач.

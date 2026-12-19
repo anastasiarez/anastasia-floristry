@@ -26,7 +26,6 @@ type Site = {
     email: string;
     /** Empty string hides the phone number everywhere. */
     phone: string;
-    inquiryInbox: string;
   };
   social: {
     /** Empty string hides the link. */
@@ -88,12 +87,12 @@ export const site: Site = {
   },
 
   contact: {
-    // Previous public address was floweryoursoul@gmail.com. A branded address
-    // on the new domain looks more established and is worth setting up.
-    email: "hello@anastasiafloristry.com", // TODO confirm, or revert to the gmail
+    /**
+     * Public studio address. Also the inbox every form enquiry is delivered to
+     * (contact form and calculator estimate alike).
+     */
+    email: "hello@anastasiafloristry.com",
     phone: "", // TODO optional, leave empty to hide
-    /** Where inquiry emails from the contact form are delivered. */
-    inquiryInbox: "floweryoursoul@gmail.com", // her existing working inbox
   },
 
   social: {

@@ -74,7 +74,6 @@ export function EstimateForm({ estimate }: { estimate: string }) {
       </div>
 
       <input type="hidden" name="estimate" value={estimate} />
-      <input type="hidden" name="copy" value="1" />
 
       {/* Honeypot. Bots fill hidden fields, people do not. */}
       <div aria-hidden className="hidden">

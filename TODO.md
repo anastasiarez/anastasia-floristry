@@ -76,10 +76,11 @@ Done already: the real tagline ("Weddings & Events") replaced the invented one.
 ### Price calculator (built Dec 2026, itemized)
 
 Built at `/price-your-wedding`, linked from a callout on `/services`. It uses
-the item prices Anastasia supplied in December 2026, shown before tax, adds the
-25% design, delivery, setup and labour fee to any floral subtotal, and includes
-an estimate email form delivered to hello@anastasiafloristry.com (the contact
-form still uses floweryoursoul@gmail.com).
+the item prices Anastasia supplied in December 2026, adds the 25% design,
+delivery, setup and labour fee to any floral subtotal, then adds Ontario HST
+at 13% on that combined amount and shows the all-in estimate. Both the
+calculator form and the contact form deliver to hello@anastasiafloristry.com
+and send the submitter a copy at their own address.
 Rental subtotal and rental fee lines are not shown because no rental rule was
 supplied; those questions are in `docs/questions-for-anastasia.md`.
 
@@ -107,11 +108,11 @@ pending, but they need to agree before launch:
 
 - site says **Anastasia Floristry**
 - Instagram link points at **@anastasia_floristry** (fixed Nov 2026)
-- enquiries deliver to **floweryoursoul@gmail.com**
+- every form enquiry delivers to **hello@anastasiafloristry.com**
+  (`site.contact.email` in `content/site.ts`) and the submitter gets a copy
 - Resend account is **anastasiia.rn@gmail.com**
 
-If the new brand holds, set up an inbox on the new domain and point
-`inquiryInbox` at it (`content/site.ts`).
+The hello@ mailbox on the new domain still needs to exist and be watched.
 
 ---
 
@@ -168,17 +169,20 @@ cannot serve has been moved down.
       banner at the top of this file. Nothing gets indexed until this happens.
 
 - [ ] **DMARC record.** DKIM and SPF are verified; `_dmarc` is still absent.
-      Resend calls it optional, but enquiries deliver to Gmail and a
-      `p=none` record measurably helps inbox placement while only monitoring.
-      One record: `_dmarc TXT "v=DMARC1; p=none;"` — use Resend's Auto configure.
+      Resend calls it optional, but a `p=none` record measurably helps inbox
+      placement while only monitoring.
+      One record: `_dmarc TXT "v=DMARC1; p=none;"`, use Resend's Auto configure.
 
-- [ ] **Test the contact form end to end.** Config is verified to resolve, but
-      no mail has actually been sent through it yet. Needs one real submission
-      to confirm delivery, not just configuration.
+- [ ] **Test the contact form end to end.** The live domain is served by the
+      Vercel project `anastasia-floristry-7a`, which has no Resend environment
+      variables; the older project `anastasia-floristry` holds
+      `RESEND_API_KEY` and `RESEND_EMAIL_DOMAIN`. Add both to `-7a` (or move
+      the domain), redeploy, then send one real submission. Until then the form
+      returns "not configured" and only logs the enquiry.
 
-- [ ] **Confirmation email to the enquirer.** She receives the enquiry; the
-      person who sent it gets nothing back. For a vendor being compared
-      against others, silence reads as "the form is broken".
+- [x] **Confirmation copy to the enquirer.** Both forms now send the submitter
+      a copy at the address they entered, so silence is no longer the only
+      outcome after submitting.
 
 - [ ] **Rate limit `/api/inquiry`.** It is a public endpoint protected only by
       a honeypot. Resend's free tier is 100 sends/day, so a trivial script

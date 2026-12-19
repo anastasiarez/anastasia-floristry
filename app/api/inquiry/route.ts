@@ -75,10 +75,9 @@ export async function POST(request: Request) {
   }
 
   const fields = Object.fromEntries(FIELDS.map(([key]) => [key, clean(payload[key])]));
-  // The calculator estimate form is delivered to the public studio address.
-  // The contact form keeps going to her existing working inbox.
-  const isEstimate = clean(payload.copy) === "1";
-  const inbox = isEstimate ? site.contact.email : site.contact.inquiryInbox;
+  // Every enquiry goes to the studio inbox, whether it came from the contact
+  // form or the calculator estimate form.
+  const inbox = site.contact.email;
 
   const apiKey = process.env.RESEND_API_KEY;
   const domain = process.env.RESEND_EMAIL_DOMAIN;
@@ -135,38 +134,41 @@ export async function POST(request: Request) {
     return failed(`Resend rejected it, status ${res.status}`, await res.text());
   }
 
-  // The calculator form asks for a copy of the estimate. The enquiry to
-  // Anastasia has already been delivered, so a failed copy must not fail the
-  // request; log it and keep the success response.
-  if (isEstimate) {
-    const estimateText = fields.estimate || fields.message;
-    const copyHtml = `<p>Hi ${escapeHtml(name)},</p><p>Thank you for building a floral estimate. Here it is:</p><p style="white-space:pre-wrap">${escapeHtml(estimateText)}</p><p>Anastasia will be in touch within two business days.</p><p>${escapeHtml(site.name)}</p>`;
+  // Send the submitter a copy of what they sent. The enquiry to Anastasia has
+  // already been delivered, so a failed copy must not fail the request; log it
+  // and keep the success response.
+  const isEstimate = Boolean(fields.estimate);
+  const estimateText = fields.estimate || fields.message;
+  const copyHtml = isEstimate
+    ? `<p>Hi ${escapeHtml(name)},</p><p>Thank you for building a floral estimate. Here it is:</p><p style="white-space:pre-wrap">${escapeHtml(estimateText)}</p><p>Anastasia will be in touch within two business days.</p><p>${escapeHtml(site.name)}</p>`
+    : `<p>Hi ${escapeHtml(name)},</p><p>Thank you for your enquiry. Here is a copy of what you sent:</p><p style="white-space:pre-wrap">${escapeHtml(fields.message)}</p><p>Anastasia will be in touch within two business days.</p><p>${escapeHtml(site.name)}</p>`;
 
-    try {
-      const copyRes = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from,
-          to: email,
-          reply_to: inbox,
-          subject: `Your floral estimate from ${site.name}`,
-          html: copyHtml,
-        }),
-      });
-      if (!copyRes.ok) {
-        console.error(
-          "Estimate copy NOT delivered. Enquiry:",
-          fields,
-          await copyRes.text(),
-        );
-      }
-    } catch (error) {
-      console.error("Estimate copy NOT delivered. Enquiry:", fields, error);
+  try {
+    const copyRes = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from,
+        to: email,
+        reply_to: inbox,
+        subject: isEstimate
+          ? `Your floral estimate from ${site.name}`
+          : `Your enquiry to ${site.name}`,
+        html: copyHtml,
+      }),
+    });
+    if (!copyRes.ok) {
+      console.error(
+        "Enquiry copy NOT delivered. Enquiry:",
+        fields,
+        await copyRes.text(),
+      );
     }
+  } catch (error) {
+    console.error("Enquiry copy NOT delivered. Enquiry:", fields, error);
   }
 
   return Response.json({ ok: true });

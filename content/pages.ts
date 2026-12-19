@@ -218,7 +218,7 @@ export const contactPage = {
   success: {
     title: "Thank you",
     body:
-      "Your enquiry has arrived. We will be in touch within two business days.",
+      "Your enquiry has arrived, and a copy is on its way to your inbox. We will be in touch within two business days.",
   },
 };
 

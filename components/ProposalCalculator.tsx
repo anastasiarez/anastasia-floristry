@@ -64,8 +64,10 @@ export function ProposalCalculator() {
   const floralHi = selected.reduce((total, item) => total + item.hi * item.qty, 0);
   const feeLo = Math.round(floralLo * c.fee.percent);
   const feeHi = Math.round(floralHi * c.fee.percent);
-  const totalLo = floralLo + feeLo;
-  const totalHi = floralHi + feeHi;
+  const taxLo = Math.round((floralLo + feeLo) * c.tax.percent);
+  const taxHi = Math.round((floralHi + feeHi) * c.tax.percent);
+  const totalLo = floralLo + feeLo + taxLo;
+  const totalHi = floralHi + feeHi + taxHi;
 
   const estimate = [
     c.estimate.heading,
@@ -77,6 +79,7 @@ export function ProposalCalculator() {
     "",
     c.estimate.floralLine(formatRange(floralLo, floralHi)),
     c.estimate.feeLine(formatRange(feeLo, feeHi)),
+    c.estimate.taxLine(formatRange(taxLo, taxHi)),
     c.estimate.totalLine(formatRange(totalLo, totalHi)),
   ].join("\n");
 
@@ -190,13 +193,17 @@ export function ProposalCalculator() {
 
       <div className="mt-14 border border-mauve/25 bg-wisteria/15 p-6 md:p-10">
         <dl className="space-y-3 text-body-sm">
-          <div className="flex justify-between gap-6">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
             <dt className="font-semibold text-evergreen-tx">{c.result.subtotalLabel}</dt>
-            <dd className="font-semibold tabular-nums">{formatRange(floralLo, floralHi)}</dd>
+            <dd className="font-semibold tabular-nums sm:shrink-0">{formatRange(floralLo, floralHi)}</dd>
           </div>
-          <div className="flex justify-between gap-6">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
             <dt className="font-semibold text-evergreen-tx">{c.fee.label}</dt>
-            <dd className="font-semibold tabular-nums">{formatRange(feeLo, feeHi)}</dd>
+            <dd className="font-semibold tabular-nums sm:shrink-0">{formatRange(feeLo, feeHi)}</dd>
+          </div>
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+            <dt className="font-semibold text-evergreen-tx">{c.tax.label}</dt>
+            <dd className="font-semibold tabular-nums sm:shrink-0">{formatRange(taxLo, taxHi)}</dd>
           </div>
         </dl>
 

@@ -6,7 +6,7 @@ import { Reveal } from "./Reveal";
 import { setScrollLocked } from "./SmoothScroll";
 import { galleryCopy, type GalleryImage } from "@/content/portfolio";
 
-const PREVIEW_COUNT = 3;
+const PREVIEW_COUNT = 4;
 const PORTRAIT = { width: 1000, height: 1400 };
 const LANDSCAPE = { width: 1200, height: 900 };
 
@@ -14,10 +14,13 @@ const LANDSCAPE = { width: 1200, height: 900 };
  * Portfolio gallery.
  *
  * Masonry columns keep each photo at its own orientation (portrait 5:7 or
- * landscape 4:3). The first three are shown at rest; "See more" reveals the
- * rest of the folder. Any photo opens in a native modal dialog for a closer
- * look; Escape, the Close button or a click on the backdrop dismisses it, and
- * the arrow keys, buttons or a horizontal swipe step through the gallery.
+ * landscape 4:3). Four are shown at rest on phones so the two columns stay
+ * balanced (the fourth is hidden at md, which keeps the three-column grid on
+ * one row); "See more" reveals the rest of the folder. Any photo opens in a
+ * native modal dialog for a closer look; Escape, the Close button or a click
+ * on the backdrop dismisses it, and the arrow keys, buttons or a horizontal
+ * swipe step through the whole gallery, including photos the grid has not
+ * revealed yet.
  *
  * `preview` is the home page collage: four hand-picked photos in the old
  * mixed-size grid, with no "See more". The photos open in the same viewer.
@@ -37,7 +40,9 @@ export function Gallery({
   const viewerOpen = openIndex !== null;
 
   const shown = preview || expanded ? images : images.slice(0, PREVIEW_COUNT);
-  const hasMore = !preview && !expanded && images.length > PREVIEW_COUNT;
+  // Wider screens show three at rest (the fourth is hidden at md), so a
+  // four-photo gallery still needs the button to reveal its last photo there.
+  const hasMore = !preview && !expanded && images.length > PREVIEW_COUNT - 1;
 
   // Open and close the native modal dialog in step with state. showModal()
   // makes the rest of the page inert and moves focus into the dialog.
@@ -61,18 +66,18 @@ export function Gallery({
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       const delta = event.key === "ArrowLeft" ? -1 : 1;
-      setOpenIndex((i) => (i === null ? i : (i + delta + shown.length) % shown.length));
+      setOpenIndex((i) => (i === null ? i : (i + delta + images.length) % images.length));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [viewerOpen, shown.length]);
+  }, [viewerOpen, images.length]);
 
   if (images.length === 0) return null;
 
   const closeViewer = () => dialogRef.current?.close();
   const step = (delta: number) =>
-    setOpenIndex((i) => (i === null ? i : (i + delta + shown.length) % shown.length));
-  const current = openIndex === null ? null : shown[openIndex];
+    setOpenIndex((i) => (i === null ? i : (i + delta + images.length) % images.length));
+  const current = openIndex === null ? null : images[openIndex];
 
   return (
     <Reveal>
@@ -106,8 +111,14 @@ export function Gallery({
         <ul className="columns-2 gap-3 md:columns-3 md:gap-5">
           {shown.map((img, index) => {
             const size = img.portrait ? PORTRAIT : LANDSCAPE;
+            // On phones the fourth photo balances the two-column masonry; on
+            // wider screens three fill the row, so hide the extra until expanded.
+            const balanced = !expanded && index === PREVIEW_COUNT - 1;
             return (
-              <li key={img.src} className="mb-3 break-inside-avoid md:mb-5">
+              <li
+                key={img.src}
+                className={`mb-3 break-inside-avoid md:mb-5 ${balanced ? "md:hidden" : ""}`}
+              >
                 <button
                   type="button"
                   onClick={() => setOpenIndex(index)}
@@ -151,7 +162,7 @@ export function Gallery({
         onTouchEnd={(event) => {
           const start = touchStart.current;
           touchStart.current = null;
-          if (!start || shown.length < 2) return;
+          if (!start || images.length < 2) return;
 
           const touch = event.changedTouches[0];
           const dx = touch.clientX - start.x;
@@ -178,7 +189,7 @@ export function Gallery({
                 className="h-auto max-h-[84svh] w-auto max-w-full object-contain"
               />
 
-              {shown.length > 1 && (
+              {images.length > 1 && (
                 <>
                   <button
                     type="button"
