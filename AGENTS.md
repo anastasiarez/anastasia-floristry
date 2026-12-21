@@ -179,6 +179,7 @@ an in-between width, fix the clamp, do not add a breakpoint override.
 | Display / headings | **Myroge** (licensed local woff; Prata fallback) |
 | Eyebrow / button / labels | **Montserrat 600** |
 | Body | **Montserrat 400** |
+| Header navigation | **Cormorant Garamond 500 italic** (lowercase) |
 | Script accents | Prata (display serif) |
 | Review quotes | Pinyon Script (screen-only, Google reviews) |
 
@@ -220,34 +221,35 @@ visitors on the holding page.
 delete `app/(holding)/` and `app/preview/`, remove the cookie rules from
 `next.config.ts` and `previewCookie` from `content/site.ts`.
 
-## Header and menu
+## Header and hero
 
-The masthead is the full brand lockup at the left and one Menu control at the
-right, both in cream over the photo. There is no link bar; navigation lives in
-the panel that control opens: a quarter of the viewport wide on desktop, full
-width on phones, so three quarters of the photo stay visible (after
-lasoiree.showit.site). It opens on hover or click of Menu, and closes when the
-pointer leaves the panel (or after leaving Menu without entering it). It is a
-modal dialog: the page behind goes inert, focus moves to the panel, and the
-page is never scroll-locked, so scrolling closes the menu and moves the page.
-Escape, the close button or a click on the photo closes it, and focus returns
-to Menu. The links and the Menu label are set in Myroge, and the Menu control
-sits level with the wordmark rather than the crest.
+The masthead is the centred linen alt lockup (`/brand/alt-linen.png`, derived
+from her supplied PNG) with five lowercase links in Cormorant Garamond italic:
+about us, our services, portfolio, pricing, contact. They live in `content/site.ts`
+as `nav`. On phones the links sit in one centred row underneath the logo; from
+`md` up they flank it, two left and three right, with the logo dead centre.
+The header is out of flow over the photo, and the active page is underlined.
 
-The masthead is 152-204px tall because the lockup is stacked (crest, name,
-tagline). `--header-h` in `globals.css` drives both the logo height and the top
-padding `Hero` reserves for it, so a page title cannot slide under the logo.
-`--menu-offset` tracks the wordmark centre in the lockup; keep it in step if
-the lockup or logo height changes.
+`--header-h` in `globals.css` is the measured header height (the mobile calc
+includes the second link row), feeds `Hero`'s top padding and the short-banner
+`.hero-shade`, so a page title cannot slide under the logo. Re-check it if the
+logo height, link font or `md` breakpoint changes.
 
-The header photo must keep a calm, uncluttered and mid-to-dark area behind the
-cream lockup. On the home page the photo is centred in a near-full-screen hero;
-inner-page banners anchor it to the top, and below the `md` breakpoint those
-short banners add a `.hero-shade` behind the masthead so pale blooms cannot wash
-out the cream logo or Menu. Mauve on the photo's dark band is about 1.7:1, so
-the mauve original is used on linen (the footer mark), not here. If the hero
-photo is replaced, re-check the contrast of both cream elements on the home
-hero and on inner-page banners, including phone widths.
+The cream logo and links must stay legible on the photo. Inner-page banners
+anchor the photo to the top; below `md`, `.hero-shade` adds an ink gradient
+behind the header. Mauve on the photo is about 1.7:1, so the linen lockup and
+cream links are used here, never mauve.
+
+The home hero is a looping, muted, 10-second 1440x2560 film
+(`/video/hero.mp4`, poster `/video/hero-poster.jpg`), played full-bleed with
+`object-fit: cover` so it widens to the viewport without distorting the
+footage. `home.hero` in `content/pages.ts` holds the paths. The headline starts
+just below the first screen (`--hero-copy-top`) and `Reveal` fades it up after a
+short scroll; `.scrim-hero` keeps ink over the header band and the lower copy
+band so cream type holds contrast even when the film reaches its white bloom
+close-up. `HeroVideo` starts playback after mount and stops/hides under
+`prefers-reduced-motion`; the poster image underneath is the no-JS and
+reduced-motion hero. Keep the film silent: browsers only autoplay muted video.
 
 ## Contact form
 
@@ -339,7 +341,7 @@ update it when slots change.
 It measures orientation, whether resolution is sufficient without upscaling,
 how much of the frame a crop discards, and how visually calm the centre is
 (which is what makes a photo usable behind overlaid text). Slots pick in
-`rank` order, so the home hero chooses before a divider band.
+`rank` order, so the shared inner-page banner chooses before a divider band.
 
 It cannot judge which arrangement is her best work, which client agreed to be
 shown, or which photo represents the style she wants to be hired for. Treat
@@ -488,7 +490,7 @@ Evergreen tint now come through as soft fills: `Section` takes a `surface`
 prop (`linen`, `sandstone`, `wisteria`, `sage`), `SplitFeature` takes a `mat`
 prop for the offset block behind photos, and `NumberedCards` cycles through
 the tints. Mauve stays an accent (large display type, script, dots, hairlines,
-the floral sprig used above section headings and in the menu). The closing CTA
+the floral sprig used above section headings). The closing CTA
 stays on a photo, the footer is Evergreen, and outlined buttons use Evergreen
 borders with Evergreen hover fills.
 

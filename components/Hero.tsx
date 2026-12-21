@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { HeroVideo } from "./HeroVideo";
+import { Reveal } from "./Reveal";
 
 type HeroProps = {
   /** Rendered as the page h1. Pass two parts to break across lines. */
@@ -12,9 +14,11 @@ type HeroProps = {
   subtitle?: string;
   image: string;
   imageAlt: string;
-  /** Full viewport height, for the home page. Otherwise a shorter band. */
+  /** Optional muted looping film for the full home hero. `image` is its poster. */
+  video?: string;
+  /** Full home hero (tall film, copy revealed on scroll) or a short page banner. */
   full?: boolean;
-  /** Darken the photo for white type. Off when only the logo sits on it. */
+  /** Darken the media for cream type. Off when only the logo sits on it. */
   scrim?: boolean;
   /**
    * Page heading kept in the markup for screen readers and search engines
@@ -24,14 +28,20 @@ type HeroProps = {
 };
 
 /**
- * Full-bleed image hero with overlaid type.
+ * Full-bleed media hero with overlaid type.
  *
- * A `.scrim` darkens the photo behind the white text (see globals.css).
- * Pick hero photos with a mid-tone centre: on a near-white centre the small
- * eyebrow and subtitle can still fall short of AA.
+ * The full home variant is a tall, edge-to-edge looping film. Its headline
+ * sits just below the first screen and fades up via Reveal once the visitor
+ * scrolls a little; the looping video continues behind it. The inner-page
+ * variant is a shorter photo banner with the copy centred on load.
  *
- * `preload` is set because the hero is always the largest contentful paint
- * on its page.
+ * `.scrim` darkens an inner-page photo behind its type; `.scrim-hero` holds
+ * ink over the top nav and lower copy bands of the full film. Pick stills
+ * with a mid-tone centre: on a near-white centre even the small eyebrow can
+ * fall short of AA.
+ *
+ * `preload` is set on the still because it is the largest contentful paint on
+ * the page (and the poster until the hero film's first frame arrives).
  */
 export function Hero({
   titleTop,
@@ -41,15 +51,46 @@ export function Hero({
   subtitle,
   image,
   imageAlt,
+  video,
   full = false,
   scrim = true,
   srTitle,
 }: HeroProps) {
+  const hasCopy = Boolean(titleTop || titleLines || eyebrow || subtitle);
+
+  const copy = (
+    <>
+      {eyebrow && <p className="eyebrow mb-6">{eyebrow}</p>}
+
+      {(titleTop || titleLines) && (
+        <h1 className={full ? "text-hero-title font-myroge" : "text-display-lg"}>
+          {titleLines
+            ? titleLines.map((line) => (
+                <span key={line} className="block whitespace-nowrap">
+                  {line}
+                </span>
+              ))
+            : titleTop}
+          {!titleLines && titleBottom && (
+            <>
+              <br />
+              {titleBottom}
+            </>
+          )}
+        </h1>
+      )}
+
+      {subtitle && <p className={`eyebrow mt-8 ${full ? "text-hero-sub" : ""}`}>{subtitle}</p>}
+    </>
+  );
+
   return (
     <section
-      className={`relative flex items-center justify-center overflow-hidden px-(--spacing-gutter) pt-(--header-h) ${
-        full ? "min-h-[96svh]" : "min-h-[60svh] md:min-h-[82.5svh]"
-      }`}
+      className={
+        full
+          ? "relative min-h-svh overflow-hidden px-(--spacing-gutter)"
+          : "relative flex min-h-[60svh] items-center justify-center overflow-hidden px-(--spacing-gutter) pt-(--header-h) md:min-h-[82.5svh]"
+      }
     >
       {srTitle && <h1 className="sr-only">{srTitle}</h1>}
       <Image
@@ -59,38 +100,35 @@ export function Hero({
         preload
         quality={85}
         sizes="100vw"
-        className={`hero-photo object-cover ${
-          full ? "object-center" : "object-top"
-        }`}
+        className={
+          full
+            ? "hero-photo hero-media"
+            : "hero-photo object-cover object-top"
+        }
       />
-      {scrim && <div aria-hidden className="scrim absolute inset-0" />}
+      {video && (
+        <HeroVideo src={video} className="hero-media absolute inset-0 h-full w-full" />
+      )}
+      {scrim && (
+        <div
+          aria-hidden
+          className={`${full ? "scrim-hero" : "scrim"} absolute inset-0`}
+        />
+      )}
       {!full && <div aria-hidden className="hero-shade absolute inset-0" />}
 
-      {(titleTop || titleLines || eyebrow || subtitle) && (
-        <div className="hero-enter on-dark relative mx-auto max-w-(--container-content) text-center text-cream">
-          {eyebrow && <p className="eyebrow mb-6">{eyebrow}</p>}
-
-          {(titleTop || titleLines) && (
-            <h1 className={full ? "text-hero-title font-myroge" : "text-display-lg"}>
-              {titleLines
-                ? titleLines.map((line) => (
-                    <span key={line} className="block whitespace-nowrap">
-                      {line}
-                    </span>
-                  ))
-                : titleTop}
-              {!titleLines && titleBottom && (
-                <>
-                  <br />
-                  {titleBottom}
-                </>
-              )}
-            </h1>
-          )}
-
-          {subtitle && <p className={`eyebrow mt-8 ${full ? "text-hero-sub" : ""}`}>{subtitle}</p>}
-        </div>
-      )}
+      {hasCopy &&
+        (full ? (
+          <div className="relative mx-auto max-w-(--container-content) pb-(--hero-bottom) pt-(--hero-copy-top) text-center text-cream">
+            <Reveal>
+              <div className="on-dark">{copy}</div>
+            </Reveal>
+          </div>
+        ) : (
+          <div className="hero-enter on-dark relative mx-auto max-w-(--container-content) text-center text-cream">
+            {copy}
+          </div>
+        ))}
     </section>
   );
 }

@@ -35,7 +35,13 @@ export const home = {
     link: "See the services",
   },
   hero: {
-    ...headerPhoto,
+    // The looping video's poster is also the still fallback (and what reduced
+    // motion, or no JavaScript, shows). The film moves from the reception
+    // tables in front of the library shelves to a close-up of the blooms.
+    image: "/video/hero-poster.jpg",
+    imageAlt:
+      "A candlelit wedding reception table with blush and ivory floral centerpieces and glass candleholders in front of dark wood library shelves",
+    video: "/video/hero.mp4",
     titleLines: ["Wedding florals", "that look and feel", "just like you"],
     subtitle: "Artful, romantic, and luxurious",
     scrim: true,

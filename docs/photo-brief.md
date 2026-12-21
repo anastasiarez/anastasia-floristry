@@ -29,7 +29,7 @@ Listed most visible first, so if time is short, start at the top.
 
 | Where it goes | Path | Min size (px) | Ratio | Orientation | Text over it? | Notes |
 |---|---|---|---|---|---|---|
-| Home hero | `/images/home/hero.jpg` | 2400 × 1600 | 3:2 | landscape | **yes** | The most important photo on the site. Full-screen on the home page and the shared photo header on every page. Keep the top area calm and mid-to-dark: the cream logo sits top-left and the Menu control top-right. The home hero centres the photo; inner banners anchor to the top and short phone banners add a header shade. |
+| Inner-page banner (shared) | `/images/home/hero.jpg` | 2400 × 1600 | 3:2 | landscape | **yes** | The shared photo header on every inner page; the home page plays its own film instead. Keep the top area calm and mid-to-dark: the cream logo sits centred at the top. Inner banners anchor the photo to the top and short phone banners add a header shade. |
 | Closing call-to-action | `/images/home/cta.jpg` | 2400 × 1400 | 12:7 | landscape | **yes** | Appears at the bottom of EVERY page behind white text and a button. Choose deliberately. |
 | Portrait of Anastasia | `/images/about/portrait.jpg` | 1200 × 1500 | 4:5 | portrait | no | A photo of her, ideally working with flowers rather than a posed headshot. First frame of the about-page carousel. |
 | Portrait of Anastasia — 2 | `/images/about/portrait-2.jpg` | 1200 × 1500 | 4:5 | portrait | no | Second frame of the about-page carousel. |

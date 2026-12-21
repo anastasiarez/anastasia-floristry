@@ -152,26 +152,20 @@ export const sageBird = {
 } as const;
 
 /**
- * Header navigation. Order here is the order rendered.
+ * Header navigation. Order here is the order rendered: the first two sit to
+ * the left of the centred logo at desktop widths and the remaining three to
+ * its right; on phones all five sit in one centred row under the logo.
  *
- * Kept deliberately short: it is listed in a full-screen menu, so the limit is
- * screen height rather than a row of links.
+ * Labels are lowercase because the header sets them in Cormorant Garamond
+ * italic, as requested. The footer and 404 page reuse this list.
  */
 export const nav = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "Questions", href: "/faq" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+  { label: "about us", href: "/about" },
+  { label: "our services", href: "/services" },
+  { label: "portfolio", href: "/portfolio" },
+  { label: "pricing", href: "/price-your-wedding" },
+  { label: "contact", href: "/contact" },
 ] as const;
-
-/**
- * The enquiry button at the foot of the menu: the one link that is a bordered
- * button rather than a plain line of type.
- */
-export const navCta = { label: "Enquire", href: "/contact" } as const;
 
 /** Footer labels and the Instagram strip above it. */
 export const footerCopy = {
@@ -184,11 +178,8 @@ export const footerCopy = {
   pinterestLink: "Pinterest",
 } as const;
 
-/** Labels for the mobile menu buttons, read by screen readers. */
+/** Labels for the skip link and back-to-top button, read by screen readers. */
 export const navLabels = {
-  open: "Open menu",
-  close: "Close menu",
-  menu: "Menu",
   skip: "Skip to content",
   toTop: "Back to top",
 } as const;

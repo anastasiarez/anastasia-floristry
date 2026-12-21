@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Montserrat, Pinyon_Script, Prata } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Montserrat,
+  Pinyon_Script,
+  Prata,
+} from "next/font/google";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { navLabels, site } from "@/content/site";
@@ -52,6 +57,15 @@ const body = Montserrat({
   // form labels, item names and the calculator's emphasis.
   weight: ["400", "600"],
   variable: "--font-montserrat",
+  display: "swap",
+});
+
+/** Italic serif for the header navigation links only. */
+const navFace = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: "500",
+  style: "italic",
+  variable: "--font-cormorant",
   display: "swap",
 });
 
@@ -125,7 +139,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en-CA"
-      className={`${display.variable} ${body.variable} ${myroge.variable} ${reviewScript.variable}`}
+      className={`${display.variable} ${body.variable} ${myroge.variable} ${navFace.variable} ${reviewScript.variable}`}
       // Next 16 turns smooth scrolling off while changing pages when this is
       // set; without it, leaving a page from the footer scrolled slowly back up.
       data-scroll-behavior="smooth"

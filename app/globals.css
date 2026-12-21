@@ -68,6 +68,7 @@
   --font-cursive: var(--font-pinyon-script), "Brush Script MT", cursive;
   --font-body: var(--font-montserrat), system-ui, sans-serif;
   --font-myroge: var(--font-myroge-face), var(--font-prata), Georgia, "Times New Roman", serif;
+  --font-nav: var(--font-cormorant), Georgia, "Times New Roman", serif;
 
   /* ---- Type scale -------------------------------------------------------
      Fluid. The reference design jumped 180px -> 50px with nothing between,
@@ -82,6 +83,8 @@
      longest line still fits, instead of wrapping into a fourth line. */
   --text-hero-title: clamp(min(2.375rem, 8.5vw), 5.25vw, 5.75rem);
   --text-hero-sub: 1.125rem;
+  /* Header navigation only: Cormorant Garamond italic, set lowercase. */
+  --text-nav: clamp(0.9375rem, 4.3vw, 1.375rem);
   --text-display-xs: clamp(1.75rem, 3vw, 3.4375rem);
   /* Holding page heading only. */
   --text-holding: clamp(1.5rem, 3.3vw, 3.25rem);
@@ -123,18 +126,25 @@
   --spacing-section-sm: clamp(3.5rem, 6vw, 6.5rem);
   --spacing-gutter: clamp(1.5rem, 5.5vw, 6rem);
 
-  /* The masthead carries the full lockup (crest, name, tagline), so it is
-     taller than the old link bar. The logo sits a little lower than the top
-     edge for breathing room; the logo and header height are derived from the
-     same values, and the hero pads its type by --header-h so a page title
-     never sits under the logo on a short screen. The menu control is offset
-     to sit level with the centre of the wordmark in the lockup. */
+  /* The home hero is a tall video backdrop: the headline starts just below
+     the first screen and fades up once the visitor has scrolled a little,
+     matching the reference the site follows. The video keeps playing below
+     the copy so the frame is never cropped to a thin band. */
+  --hero-copy-top: calc(100svh + clamp(0.5rem, 4svh, 3rem));
+  --hero-bottom: clamp(5rem, 12svh, 9rem);
+
+  /* Masthead: a centred linen lockup over the photo. On phones the five
+     lowercase links sit in one row underneath the logo; from md up they
+     flank it (two left, three right), so the header height changes with the
+     layout. --header-h feeds Hero's top padding and the short-banner shade,
+     keeping page titles clear of the logo at every width. */
   --header-pad: clamp(0.75rem, 1.1vw, 1.25rem);
-  --header-drop: clamp(0.5rem, 0.85vw, 0.75rem);
-  --header-top: calc(var(--header-pad) + var(--header-drop));
-  --logo-h: calc(clamp(9.5rem, 13vw, 12.75rem) - 2 * var(--header-pad));
-  --header-h: calc(var(--logo-h) + var(--header-pad) + var(--header-top));
-  --menu-offset: calc(var(--logo-h) * 0.65 - 1.375rem);
+  --header-row-gap: 0.25rem;
+  --logo-h: clamp(4.25rem, 7.4vw, 6.5rem);
+  --nav-gap: clamp(0.375rem, 1.8vw, 2.25rem);
+  --header-h: calc(
+    var(--header-pad) * 2 + var(--logo-h) + var(--header-row-gap) + 2.75rem
+  );
 
   --container-content: 46rem;
   --container-wide: 82.5rem;
@@ -143,6 +153,14 @@
   /* Three times the earlier echo, so the mark stretches across the heading
      and the venue logos behind them. */
   --size-bird-soft: clamp(36rem, 78vw, 90rem);
+}
+
+/* From md up the nav links flank the centred logo instead of sitting below
+   it, so the header is one logo-height row (plus padding). */
+@media (min-width: 48rem) {
+  :root {
+    --header-h: calc(var(--header-pad) * 2 + var(--logo-h));
+  }
 }
 
 /* ==========================================================================
@@ -362,6 +380,25 @@
   );
 }
 
+/* Home hero film: the frame moves from dark shelves to a close-up of white
+   blooms, so a radial centre would stop protecting type (and the cream
+   masthead) by the end of the loop. Hold ink over the top nav band and the
+   lower copy band, leaving the middle of the film clearer. Both bands are at
+   least 68% ink where the logo and headline sit, above the 66% worst-case
+   checked in scripts/contrast.mjs; the lower ramp finishes at 64% of the
+   hero, before the copy begins on any viewport. */
+.scrim-hero {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-ink) 68%, transparent) 0,
+    color-mix(in srgb, var(--color-ink) 68%, transparent) 14%,
+    color-mix(in srgb, var(--color-ink) 38%, transparent) 28%,
+    color-mix(in srgb, var(--color-ink) 38%, transparent) 52%,
+    color-mix(in srgb, var(--color-ink) 68%, transparent) 64%,
+    color-mix(in srgb, var(--color-ink) 72%, transparent) 100%
+  );
+}
+
 /* Light counterpart of .scrim, for dark text on photos (holding page): a soft
    Linen glow behind the text block, fading out so the photo stays visible. */
 .veil {
@@ -437,6 +474,13 @@
 }
 .hero-photo {
   animation: hero-photo-in 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Home hero still and loop share one crop, slightly below centre so the
+   desktop frame keeps the centrepieces and the candles below them. */
+.hero-media {
+  object-fit: cover;
+  object-position: 50% 55%;
 }
 
 /* Page crossfade on navigation. */

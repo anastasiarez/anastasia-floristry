@@ -19,13 +19,14 @@
  *             The scanner scores candidates on centre calmness for these.
  *   note      guidance for whoever is choosing the photo
  *   rank      how visible the slot is, 1 = most. Drives who gets first pick of
- *             the photos during ingest. The home hero and the site-wide CTA
- *             matter far more than a divider band, so they choose first.
+ *             the photos during ingest. The shared inner-page banner and the
+ *             site-wide CTA matter far more than a divider band, so they
+ *             choose first.
  */
 
 export const slots = [
-  { path: "/images/home/hero.jpg", w: 2400, h: 1600, role: "Home hero", quiet: true, rank: 1,
-    note: "Full-screen home hero and the shared photo header on every page. Keep the top area calm and mid-to-dark: the cream logo and Menu sit there. Inner banners anchor to the top; short phone banners add a header shade." },
+  { path: "/images/home/hero.jpg", w: 2400, h: 1600, role: "Inner-page banner", quiet: true, rank: 1,
+    note: "Shared photo header on every inner page (the home page plays its own film). Keep the top area calm and mid-to-dark: the cream logo sits centred at the top. Inner banners anchor the photo to the top; short phone banners add a header shade." },
   { path: "/images/home/approach.jpg", w: 1200, h: 1500, role: "Home — approach block", quiet: false, rank: 6,
     note: "Beside the seasonal-design text. A working or detail shot beats a wide venue shot." },
   { path: "/images/home/cta.jpg", w: 2400, h: 1400, role: "Closing call-to-action", quiet: true, rank: 2,
