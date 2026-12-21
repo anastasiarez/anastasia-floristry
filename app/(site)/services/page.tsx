@@ -81,7 +81,6 @@ export default function ServicesPage() {
           image={service.image}
           imageAlt={service.imageAlt}
           side={i % 2 === 0 ? "left" : "right"}
-          mat={i % 2 === 0 ? "sandstone" : "wisteria"}
         />
       ))}
 

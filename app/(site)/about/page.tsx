@@ -32,7 +32,6 @@ export default function AboutPage() {
         carouselLabel={about.bio.carouselLabel}
         cta={about.bio.cta}
         side="left"
-        mat="wisteria"
       />
 
       <Section width="content">

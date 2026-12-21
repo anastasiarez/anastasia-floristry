@@ -3,12 +3,19 @@ import Link from "next/link";
 import { HeroVideo } from "./HeroVideo";
 import { Reveal } from "./Reveal";
 
+type HeroTitleLine = {
+  before: string;
+  /** Word set in Cormorant Garamond italic caps for contrast. */
+  accent?: string;
+  after?: string;
+};
+
 type HeroProps = {
   /** Rendered as the page h1. Pass two parts to break across lines. */
   titleTop?: string;
   titleBottom?: string;
-  /** One string per line, for headings that need an exact line break. */
-  titleLines?: readonly string[];
+  /** One entry per line, for headings that need an exact line break. */
+  titleLines?: readonly HeroTitleLine[];
   /** Small tracked label above the title. */
   eyebrow?: string;
   /** One line below the title. */
@@ -70,8 +77,12 @@ export function Hero({
         <h1 className={full ? "text-hero-title font-myroge" : "text-display-lg"}>
           {titleLines
             ? titleLines.map((line) => (
-                <span key={line} className="block whitespace-nowrap">
-                  {line}
+                <span key={line.before} className="block whitespace-nowrap">
+                  {line.before}
+                  {line.accent && (
+                    <span className="hero-title-accent">{line.accent}</span>
+                  )}
+                  {line.after}
                 </span>
               ))
             : titleTop}
@@ -92,7 +103,7 @@ export function Hero({
         ))}
 
       {cta && (
-        <Link href={cta.href} className={`hero-cta ${full ? "mt-12" : "mt-10"}`}>
+        <Link href={cta.href} className={`hero-cta ${full ? "mt-16" : "mt-10"}`}>
           {cta.label}
         </Link>
       )}

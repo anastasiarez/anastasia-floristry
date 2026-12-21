@@ -224,42 +224,52 @@ delete `app/(holding)/` and `app/preview/`, remove the cookie rules from
 
 ## Header and hero
 
-The masthead is the centred linen alt lockup (`/brand/alt-linen.png`, derived
-from her supplied PNG) with five lowercase links in Cormorant Garamond italic:
-about us, our services, portfolio, pricing, contact. They live in `content/site.ts`
-as `nav`. On phones the links sit in one centred row underneath the logo; from
+The masthead is the centred alt lockup with five lowercase links in Cormorant
+Garamond italic: about us, our services, portfolio, pricing, contact. They live
+in `content/site.ts` as `nav`. Over the top of the hero it uses the linen lockup
+(`/brand/alt-linen.png`, derived from her supplied PNG) and cream links; once
+the visitor scrolls down past 24px, `Nav` adds `.is-scrolled` and the header
+turns into a fixed Sandstone bar (94% opaque with a soft blur and hairline) with
+the ink lockup (`/brand/alt-ink.png`, the same artwork tinted to ink) and ink
+links. On phones the links sit in one centred row underneath the logo; from
 `md` up the nav spans the full page width, the links spread evenly across the
 columns either side of the logo, and `.nav-pages` translates them down by
 `--logo-wordmark-shift` so their centres line up with the "Anastasia Floristry"
-wordmark inside the lockup, not the crest-and-tagline box. The header is out of
-flow over the photo, and the active page is underlined. Enlarging `--logo-h`
-scales the lockup (and `.brand-logo` adds a soft ink drop shadow to lift it off
-the film).
+wordmark inside the lockup, not the crest-and-tagline box. The header is fixed
+and out of flow over the page, and the active page is underlined. Enlarging
+`--logo-h` scales the lockup (and `.brand-logo` adds a soft ink drop shadow to
+lift the linen lockup off the film).
 
 `--header-h` in `globals.css` is the measured header height (the mobile calc
-includes the second link row), feeds `Hero`'s top padding and the short-banner
-`.hero-shade`, so a page title cannot slide under the logo. Re-check it if the
-logo height, link font or `md` breakpoint changes.
+includes the second link row), feeds `Hero`'s top padding, the short-banner
+`.hero-shade` and `scroll-padding-top` (header height plus 1rem, so anchor
+targets clear the fixed bar), so a page title cannot slide under the logo.
+Re-check it if the logo height, link font or `md` breakpoint changes.
 
 The cream logo and links must stay legible on the photo. Inner-page banners
 anchor the photo to the top; below `md`, `.hero-shade` adds an ink gradient
 behind the header. Mauve on the photo is about 1.7:1, so the linen lockup and
-cream links are used here, never mauve.
+cream links are used here, never mauve. On the scrolled Sandstone bar the logo
+and links are ink, not cream.
 
 The home hero is a looping, muted, 10-second 1440x2560 film
 (`/video/hero.mp4`, poster `/video/hero-poster.jpg`), played full-bleed with
 `object-fit: cover` so it widens to the viewport without distorting the
 footage. `home.hero` in `content/pages.ts` holds the paths, the subtitle
-("Artful · romantic · refined", set in `.hero-sub`) and the opening button
-(`.hero-cta`, a cream-outlined italic pill linking to `/contact#inquiry`). The
-headline starts just below the first screen (`--hero-copy-top`) and `Reveal`
-uses a `0px` root margin so it starts fading up on the first small scroll; the
-copy area reserves `--hero-bottom` space below the button. `.scrim-hero` keeps
-ink over the header band and the lower copy band (from 57% of the hero down) so
-cream type holds contrast even when the film reaches its white bloom close-up.
-`HeroVideo` starts playback after mount and stops/hides under
-`prefers-reduced-motion`; the poster image underneath is the no-JS and
-reduced-motion hero. Keep the film silent: browsers only autoplay muted video.
+("Artful · Romantic · Refined", capitalised words in `.hero-sub`) and the
+opening button (`.hero-cta`, a cream-outlined italic pill linking to
+`/contact#inquiry`). The headline is two lines via `titleLines` entries with
+`before` / `accent` / `after` parts; "florals" and "you" are set in Cormorant
+Garamond italic caps through `.hero-title-accent`. The headline starts just
+below the first screen (`--hero-copy-top`) and `Reveal` uses a `0px` root
+margin so it starts fading up on the first small scroll; the copy area
+reserves `--hero-bottom` space below the button (and the button sits `mt-16`
+below the subtitle). `.scrim-hero` keeps ink over the header band and the lower
+copy band (from 57% of the hero down) so cream type holds contrast even when the
+film reaches its white bloom close-up. `HeroVideo` starts playback after mount
+and stops/hides under `prefers-reduced-motion`; the poster image underneath is
+the no-JS and reduced-motion hero. Keep the film silent: browsers only autoplay
+muted video.
 
 ## Contact form
 
@@ -488,7 +498,7 @@ her. But flag the mismatch whenever touching FAQ, services or form copy.
 | Ink | `#1B2430` | darkest, text and dark sections |
 | Linen | `#F7F3EB` | dominant page and section background |
 | Cream | `#F8F4EC` | type and halos on photos and dark sections |
-| Sandstone | `#E0C9BF` | warm blush surfaces and photo mats |
+| Sandstone | `#E0C9BF` | warm blush surfaces and the scrolled header bar |
 | Mauve | `#8C6267` | accent, large display, script and the floral sprig |
 | Wisteria | `#CEC5CB` | soft lavender section washes and cards |
 | Evergreen | `#565B48` | deep green buttons, structure and the footer |
@@ -497,10 +507,11 @@ her. But flag the mismatch whenever touching FAQ, services or form copy.
 Linen remains the dominant surface. Sandstone is back as a token after a short
 period when every section sat on Linen; Sandstone, Wisteria, Sage and a light
 Evergreen tint now come through as soft fills: `Section` takes a `surface`
-prop (`linen`, `sandstone`, `wisteria`, `sage`), `SplitFeature` takes a `mat`
-prop for the offset block behind photos, and `NumberedCards` cycles through
-the tints. Mauve stays an accent (large display type, script, dots, hairlines,
-the floral sprig used above section headings). The closing CTA
+prop (`linen`, `sandstone`, `wisteria`, `sage`), and `NumberedCards` cycles
+through the tints. `SplitFeature` has no background or offset photo mat; its
+section and inner grid sit transparent on the page surface. Mauve stays an
+accent (large display type, script, dots, hairlines, the floral sprig used
+above section headings). The closing CTA
 stays on a photo, the footer is Evergreen, and outlined buttons use Evergreen
 borders with Evergreen hover fills.
 

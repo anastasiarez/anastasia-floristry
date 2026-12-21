@@ -77,12 +77,12 @@
   --text-display-hero: clamp(3.25rem, 13vw, 11.25rem);
   --text-display-lg: clamp(2.25rem, 7vw, 6.25rem);
   --text-display-sm: clamp(1.75rem, 4.5vw, 4.6875rem);
-  /* Full home hero: three lines of type, sized to stay inside the photo on a
-     laptop instead of filling the whole frame. Each line is kept on one line
-     in Hero.tsx. The lower bound drops below 2.375rem on narrow phones so the
-     longest line still fits, instead of wrapping into a fourth line. */
-  --text-hero-title: clamp(min(2.375rem, 8.5vw), 5.25vw, 5.75rem);
-  --text-hero-sub: clamp(1.25rem, 2vw, 1.75rem);
+  /* Full home hero: two lines of type, kept narrower than the old three-line
+     stack so the film still shows around the copy. Each line stays on one
+     line in Hero.tsx; the lower bound drops on narrow phones so the longer
+     first line fits without wrapping or clipping. */
+  --text-hero-title: clamp(min(1.25rem, 5.8vw), 6.1vw, 3.25rem);
+  --text-hero-sub: clamp(1.25rem, 2.8vw, 2.25rem);
   --text-hero-cta: clamp(1.125rem, 1.5vw, 1.5rem);
   /* Header navigation only: Cormorant Garamond italic, set lowercase. */
   --text-nav: clamp(0.9375rem, 4.3vw, 1.5rem);
@@ -133,7 +133,7 @@
      opening invitation. The video keeps playing below the copy so the frame
      is never cropped to a thin band. */
   --hero-copy-top: calc(100svh + clamp(0.25rem, 1svh, 0.75rem));
-  --hero-bottom: clamp(8rem, 18svh, 13rem);
+  --hero-bottom: clamp(10rem, 24svh, 16rem);
 
   /* Masthead: a centred linen lockup over the photo. On phones the five
      lowercase links sit in one row underneath the logo; from md up they
@@ -182,9 +182,10 @@
   html {
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
-    /* Clears the sticky header (64px mobile, 96px desktop) for in-page jumps
-       and keyboard focus, so targets never land underneath it. */
-    scroll-padding-top: 7rem;
+    /* Clears the fixed header (measured by --header-h, including the phone
+       link row) for in-page jumps and keyboard focus, so targets never land
+       underneath it. */
+    scroll-padding-top: calc(var(--header-h) + 1rem);
   }
 
   body {
@@ -249,13 +250,36 @@
     mask: url("/brand/mark-mauve.svg") center / contain no-repeat;
   }
 
+  /* Fixed masthead. Transparent over the top of the hero; once the visitor
+     scrolls down, a Sandstone bar slides in behind the ink logo and links so
+     it stays legible over any section. */
+  .site-header {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 30;
+    border-bottom: 1px solid transparent;
+    background-color: transparent;
+    transition:
+      background-color 0.35s ease,
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+  .site-header.is-scrolled {
+    border-bottom-color: color-mix(in srgb, var(--color-ink) 12%, transparent);
+    background-color: color-mix(in srgb, var(--color-sandstone) 94%, transparent);
+    box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--color-ink) 10%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
   /* Lift the cream linen lockup off the hero film without recolouring it. */
   .brand-logo {
     filter: drop-shadow(0 0.4rem 1.25rem color-mix(in srgb, var(--color-ink) 62%, transparent));
   }
 
-  /* Home hero subtitle: the three words in Cormorant Garamond italic, with
-     middle dots between them from content/pages.ts. */
+  /* Home hero subtitle: the three capitalised words in Cormorant Garamond
+     italic, with middle dots between them from content/pages.ts. */
   .hero-sub {
     font-family: var(--font-nav);
     font-size: var(--text-hero-sub);
@@ -264,6 +288,16 @@
     letter-spacing: 0.04em;
     line-height: 1.2;
     text-transform: none;
+  }
+
+  /* Accent words in the home hero headline ("florals", "you"): capitalised
+     Cormorant Garamond italic inside the Myroge display line. */
+  .hero-title-accent {
+    font-family: var(--font-nav);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
   }
 
   /* Home hero opening invitation: a soft ink-glass pill in Cormorant italic
@@ -382,7 +416,7 @@
     background-position: 0 100%;
     background-repeat: no-repeat;
     background-size: 0% 1px;
-    transition: background-size 0.4s ease;
+    transition: background-size 0.4s ease, color 0.35s ease;
   }
   .link-hover:hover,
   .link-hover:focus-visible,

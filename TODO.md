@@ -62,8 +62,8 @@ Done already: the real tagline ("Weddings & Events") replaced the invented one.
 
 - [x] Palette swapped to the seven brand colours, contrast audit passes.
 - [x] Brand palette carried through the layout: soft Sandstone, Wisteria and
-      Sage section and card tints, offset photo mats, Evergreen footer and
-      buttons, Mauve floral sprig ornaments and FAQ numbers.
+      Sage section and card tints, Evergreen footer and buttons, Mauve floral
+      sprig ornaments and FAQ numbers.
 - [x] Fonts: Myroge (display), Prata (script/fallback), Montserrat (body and
       eyebrows), Pinyon Script for review quotes.
 - [x] Real wordmark in the header, brand mark as favicon and app icon.

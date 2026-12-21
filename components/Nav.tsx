@@ -1,38 +1,51 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { nav, site } from "@/content/site";
 
 /**
- * Masthead over the hero media.
+ * Masthead over the hero media, fixed so it stays reachable as the page moves.
  *
- * A centred linen logo sits above the fold on every page, with the five page
- * links in Cormorant Garamond italic lowercase. Phones put the links in one
- * centred row underneath the logo; from md up the nav spans the full page
- * width, the links spread across the outer columns and sit level with the
- * wordmark inside the lockup (not the crest or tagline), with the logo still
- * dead centre.
+ * At the top of the page it is transparent over the photo. Past a short scroll
+ * it gains a Sandstone bar, swaps the cream lockup for its ink counterpart and
+ * uses ink links, so it reads clearly over whatever section is underneath.
+ *
+ * A centred logo sits above the fold on every page, with the five page links
+ * in Cormorant Garamond italic lowercase. Phones put the links in one centred
+ * row underneath the logo; from md up the nav spans the full page width, the
+ * links spread across the outer columns and sit level with the wordmark inside
+ * the lockup (not the crest or tagline), with the logo still dead centre.
  *
  * The header is out of flow over the photo. `--header-h` in globals.css
- * mirrors its height so inner-page banners can reserve room for it, and
+ * mirrors its height so inner-page banners and anchor jumps clear it, and
  * `.hero-shade` on short phone banners keeps the cream mark and links legible.
  */
 export function Nav() {
   const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
   const split = Math.floor(nav.length / 2);
   const left = nav.slice(0, split);
   const right = nav.slice(split);
 
-  const linkClass =
-    "link-hover font-nav text-nav inline-flex min-h-11 items-center whitespace-nowrap font-medium italic lowercase text-cream";
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const linkClass = `link-hover font-nav text-nav inline-flex min-h-11 items-center whitespace-nowrap font-medium italic lowercase ${
+    scrolled ? "text-ink" : "text-cream"
+  }`;
 
   return (
-    <header className="absolute inset-x-0 top-0 z-30">
+    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <nav
         aria-label="Main"
-        className="on-dark flex w-full flex-wrap items-center justify-center gap-x-(--nav-gap) gap-y-(--header-row-gap) px-(--spacing-gutter) py-(--header-pad) md:grid md:grid-cols-[1fr_auto_1fr] md:gap-y-0"
+        className={`${scrolled ? "" : "on-dark "}flex w-full flex-wrap items-center justify-center gap-x-(--nav-gap) gap-y-(--header-row-gap) px-(--spacing-gutter) py-(--header-pad) md:grid md:grid-cols-[1fr_auto_1fr] md:gap-y-0`}
       >
         <Link
           href="/"
@@ -41,18 +54,19 @@ export function Nav() {
           className="flex basis-full justify-center transition-opacity hover:opacity-80 md:col-start-2 md:row-start-1"
         >
           {/*
-            The linen alt lockup (crest, wordmark, tagline). Derived in
-            public/brand from her supplied PNG, never the original.
+            The linen alt lockup (crest, wordmark, tagline) derived in
+            public/brand from her supplied PNG, never the original. The ink
+            copy is the same artwork tinted for the Sandstone scrolled bar.
           */}
           <Image
-            src="/brand/alt-linen.png"
+            src={scrolled ? "/brand/alt-ink.png" : "/brand/alt-linen.png"}
             alt={site.name}
             width={900}
             height={361}
             preload
             quality={85}
             sizes="(min-width: 48rem) 360px, 170px"
-            className="brand-logo h-(--logo-h) w-auto"
+            className={`h-(--logo-h) w-auto ${scrolled ? "" : "brand-logo"}`}
           />
         </Link>
 
