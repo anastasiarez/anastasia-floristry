@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { HeroVideo } from "./HeroVideo";
 import { Reveal } from "./Reveal";
 
@@ -12,6 +13,8 @@ type HeroProps = {
   eyebrow?: string;
   /** One line below the title. */
   subtitle?: string;
+  /** Link rendered under the copy (the home hero's opening invitation). */
+  cta?: { label: string; href: string };
   image: string;
   imageAlt: string;
   /** Optional muted looping film for the full home hero. `image` is its poster. */
@@ -49,6 +52,7 @@ export function Hero({
   titleLines,
   eyebrow,
   subtitle,
+  cta,
   image,
   imageAlt,
   video,
@@ -56,7 +60,7 @@ export function Hero({
   scrim = true,
   srTitle,
 }: HeroProps) {
-  const hasCopy = Boolean(titleTop || titleLines || eyebrow || subtitle);
+  const hasCopy = Boolean(titleTop || titleLines || eyebrow || subtitle || cta);
 
   const copy = (
     <>
@@ -80,7 +84,18 @@ export function Hero({
         </h1>
       )}
 
-      {subtitle && <p className={`eyebrow mt-8 ${full ? "text-hero-sub" : ""}`}>{subtitle}</p>}
+      {subtitle &&
+        (full ? (
+          <p className="hero-sub mt-10">{subtitle}</p>
+        ) : (
+          <p className="eyebrow mt-8">{subtitle}</p>
+        ))}
+
+      {cta && (
+        <Link href={cta.href} className={`hero-cta ${full ? "mt-12" : "mt-10"}`}>
+          {cta.label}
+        </Link>
+      )}
     </>
   );
 
@@ -120,7 +135,7 @@ export function Hero({
       {hasCopy &&
         (full ? (
           <div className="relative mx-auto max-w-(--container-content) pb-(--hero-bottom) pt-(--hero-copy-top) text-center text-cream">
-            <Reveal>
+            <Reveal rootMargin="0px">
               <div className="on-dark">{copy}</div>
             </Reveal>
           </div>

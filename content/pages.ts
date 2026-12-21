@@ -43,7 +43,8 @@ export const home = {
       "A candlelit wedding reception table with blush and ivory floral centerpieces and glass candleholders in front of dark wood library shelves",
     video: "/video/hero.mp4",
     titleLines: ["Wedding florals", "that look and feel", "just like you"],
-    subtitle: "Artful, romantic, and luxurious",
+    subtitle: "Artful · romantic · refined",
+    cta: { label: "begin your experience", href: "/contact#inquiry" },
     scrim: true,
   },
   approach: {

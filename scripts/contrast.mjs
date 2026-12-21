@@ -90,6 +90,7 @@ const CHECKS = [
   // On-dark type uses Cream: Linen is now a tinted page surface.
   ['hero title on scrim, white photo', C.cream,    mix(C.ink, C.white, 0.66), true],
   ['hero eyebrow on scrim, white photo', C.cream,  mix(C.ink, C.white, 0.66), false],
+  ['hero button hover text on cream', C.ink,       C.cream,     false],
   ['cream on ink (dark sections)',  C.cream,       C.ink,       false],
   ['linen on ink (button hover)',   C.linen,       C.ink,       false],
   ['selection text on mauve',       C.cream,       C.mauve,     false],

@@ -119,7 +119,8 @@ thing; prefer obvious.
 ## Copy and voice
 
 - **No em-dashes.** Use commas, periods, or parentheses.
-- **No middle dots (`·`)** in user-facing copy.
+- **No middle dots (`·`)** in user-facing copy, except the home hero subtitle
+  where the client asked for them between "Artful", "romantic" and "refined".
 - Plain, concrete, unhurried. She is selling craft, not urgency.
 - No manufactured scarcity, no exclamation marks, no "book now before it is
   too late".
@@ -179,7 +180,7 @@ an in-between width, fix the clamp, do not add a breakpoint override.
 | Display / headings | **Myroge** (licensed local woff; Prata fallback) |
 | Eyebrow / button / labels | **Montserrat 600** |
 | Body | **Montserrat 400** |
-| Header navigation | **Cormorant Garamond 500 italic** (lowercase) |
+| Header navigation, hero subtitle and hero button | **Cormorant Garamond 500 italic** (nav lowercase) |
 | Script accents | Prata (display serif) |
 | Review quotes | Pinyon Script (screen-only, Google reviews) |
 
@@ -227,8 +228,13 @@ The masthead is the centred linen alt lockup (`/brand/alt-linen.png`, derived
 from her supplied PNG) with five lowercase links in Cormorant Garamond italic:
 about us, our services, portfolio, pricing, contact. They live in `content/site.ts`
 as `nav`. On phones the links sit in one centred row underneath the logo; from
-`md` up they flank it, two left and three right, with the logo dead centre.
-The header is out of flow over the photo, and the active page is underlined.
+`md` up the nav spans the full page width, the links spread evenly across the
+columns either side of the logo, and `.nav-pages` translates them down by
+`--logo-wordmark-shift` so their centres line up with the "Anastasia Floristry"
+wordmark inside the lockup, not the crest-and-tagline box. The header is out of
+flow over the photo, and the active page is underlined. Enlarging `--logo-h`
+scales the lockup (and `.brand-logo` adds a soft ink drop shadow to lift it off
+the film).
 
 `--header-h` in `globals.css` is the measured header height (the mobile calc
 includes the second link row), feeds `Hero`'s top padding and the short-banner
@@ -243,11 +249,15 @@ cream links are used here, never mauve.
 The home hero is a looping, muted, 10-second 1440x2560 film
 (`/video/hero.mp4`, poster `/video/hero-poster.jpg`), played full-bleed with
 `object-fit: cover` so it widens to the viewport without distorting the
-footage. `home.hero` in `content/pages.ts` holds the paths. The headline starts
-just below the first screen (`--hero-copy-top`) and `Reveal` fades it up after a
-short scroll; `.scrim-hero` keeps ink over the header band and the lower copy
-band so cream type holds contrast even when the film reaches its white bloom
-close-up. `HeroVideo` starts playback after mount and stops/hides under
+footage. `home.hero` in `content/pages.ts` holds the paths, the subtitle
+("Artful · romantic · refined", set in `.hero-sub`) and the opening button
+(`.hero-cta`, a cream-outlined italic pill linking to `/contact#inquiry`). The
+headline starts just below the first screen (`--hero-copy-top`) and `Reveal`
+uses a `0px` root margin so it starts fading up on the first small scroll; the
+copy area reserves `--hero-bottom` space below the button. `.scrim-hero` keeps
+ink over the header band and the lower copy band (from 57% of the hero down) so
+cream type holds contrast even when the film reaches its white bloom close-up.
+`HeroVideo` starts playback after mount and stops/hides under
 `prefers-reduced-motion`; the poster image underneath is the no-JS and
 reduced-motion hero. Keep the film silent: browsers only autoplay muted video.
 

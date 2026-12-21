@@ -10,8 +10,10 @@ import { nav, site } from "@/content/site";
  *
  * A centred linen logo sits above the fold on every page, with the five page
  * links in Cormorant Garamond italic lowercase. Phones put the links in one
- * centred row underneath the logo; from md up they flank it, two on the left
- * and three on the right, with the logo still dead centre of the page.
+ * centred row underneath the logo; from md up the nav spans the full page
+ * width, the links spread across the outer columns and sit level with the
+ * wordmark inside the lockup (not the crest or tagline), with the logo still
+ * dead centre.
  *
  * The header is out of flow over the photo. `--header-h` in globals.css
  * mirrors its height so inner-page banners can reserve room for it, and
@@ -30,7 +32,7 @@ export function Nav() {
     <header className="absolute inset-x-0 top-0 z-30">
       <nav
         aria-label="Main"
-        className="on-dark mx-auto flex max-w-(--container-wide) flex-wrap items-center justify-center gap-x-(--nav-gap) gap-y-(--header-row-gap) px-(--spacing-gutter) py-(--header-pad) md:grid md:grid-cols-[1fr_auto_1fr] md:gap-y-0"
+        className="on-dark flex w-full flex-wrap items-center justify-center gap-x-(--nav-gap) gap-y-(--header-row-gap) px-(--spacing-gutter) py-(--header-pad) md:grid md:grid-cols-[1fr_auto_1fr] md:gap-y-0"
       >
         <Link
           href="/"
@@ -49,21 +51,21 @@ export function Nav() {
             height={361}
             preload
             quality={85}
-            sizes="(min-width: 48rem) 260px, 170px"
-            className="h-(--logo-h) w-auto"
+            sizes="(min-width: 48rem) 360px, 170px"
+            className="brand-logo h-(--logo-h) w-auto"
           />
         </Link>
 
         {/* One DOM order for both layouts: all five links read in sequence. */}
         <div className="contents">
-          <ul className="contents md:col-start-1 md:row-start-1 md:flex md:items-center md:justify-end md:gap-x-(--nav-gap)">
+          <ul className="nav-pages contents md:col-start-1 md:row-start-1 md:flex md:items-center md:justify-evenly md:gap-x-(--nav-gap)">
             {left.map((item) => (
               <li key={item.href}>
                 <NavLink item={item} pathname={pathname} className={linkClass} />
               </li>
             ))}
           </ul>
-          <ul className="contents md:col-start-3 md:row-start-1 md:flex md:items-center md:justify-start md:gap-x-(--nav-gap)">
+          <ul className="nav-pages contents md:col-start-3 md:row-start-1 md:flex md:items-center md:justify-evenly md:gap-x-(--nav-gap)">
             {right.map((item) => (
               <li key={item.href}>
                 <NavLink item={item} pathname={pathname} className={linkClass} />

@@ -14,11 +14,14 @@ export function Reveal({
   children,
   className = "",
   delay = 0,
+  rootMargin = "0px 0px -8% 0px",
 }: {
   children: ReactNode;
   className?: string;
   /** Milliseconds to hold before this block animates, for staggered rows. */
   delay?: number;
+  /** Pass `0px` to reveal as soon as any part enters the viewport. */
+  rootMargin?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -39,12 +42,14 @@ export function Reveal({
         observer.disconnect();
       },
       // A little before the block is fully in view, so it has finished
-      // settling by the time it reaches the reading position.
-      { threshold: 0.01, rootMargin: "0px 0px -8% 0px" },
+      // settling by the time it reaches the reading position. The home hero
+      // passes `0px` because its copy starts just below the first screen and
+      // should begin fading in on the first small scroll.
+      { threshold: 0.01, rootMargin },
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [rootMargin]);
 
   return (
     <div

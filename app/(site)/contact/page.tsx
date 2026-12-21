@@ -24,7 +24,7 @@ export default function ContactPage() {
       <Section width="content">
         <SectionIntro body={contactPage.intro.body} />
 
-        <div className="mt-16 border border-ink/10 border-t-2 border-t-evergreen bg-cream/60 px-6 py-10 md:px-12 md:py-14">
+        <div id="inquiry" className="mt-16 border border-ink/10 border-t-2 border-t-evergreen bg-cream/60 px-6 py-10 md:px-12 md:py-14">
           <ContactForm />
         </div>
 
