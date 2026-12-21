@@ -84,8 +84,10 @@
   --text-hero-title: clamp(min(1.25rem, 5.8vw), 6.1vw, 3.25rem);
   --text-hero-sub: clamp(1.25rem, 2.8vw, 2.25rem);
   --text-hero-cta: clamp(1.125rem, 1.5vw, 1.5rem);
+  /* Large pill button used for the approach/bio invitation. */
+  --text-button: clamp(1.25rem, 2vw, 1.75rem);
   /* Header navigation only: Cormorant Garamond italic, set lowercase. */
-  --text-nav: clamp(0.9375rem, 4.3vw, 1.5rem);
+  --text-nav: clamp(0.9375rem, 4.6vw, 1.75rem);
   --text-display-xs: clamp(1.75rem, 3vw, 3.4375rem);
   /* Holding page heading only. */
   --text-holding: clamp(1.5rem, 3.3vw, 3.25rem);
@@ -250,9 +252,10 @@
     mask: url("/brand/mark-mauve.svg") center / contain no-repeat;
   }
 
-  /* Fixed masthead. Transparent over the top of the hero; once the visitor
-     scrolls down, a Sandstone bar slides in behind the ink logo and links so
-     it stays legible over any section. */
+  /* Fixed masthead. A dark ink gradient sits behind the cream lockup and
+     links over the hero photo; once the visitor scrolls down, a Sandstone
+     bar slides in behind the ink logo and links so it stays legible over any
+     section. */
   .site-header {
     position: fixed;
     inset-inline: 0;
@@ -260,17 +263,45 @@
     z-index: 30;
     border-bottom: 1px solid transparent;
     background-color: transparent;
+    background-image: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-ink) 92%, transparent) 0%,
+      color-mix(in srgb, var(--color-ink) 76%, transparent) 55%,
+      color-mix(in srgb, var(--color-ink) 60%, transparent) 100%
+    );
     transition:
       background-color 0.35s ease,
       border-color 0.35s ease,
       box-shadow 0.35s ease;
   }
+  .site-header > nav {
+    position: relative;
+    z-index: 1;
+  }
+  /* Soft fade continuing the dark header gradient a little below the bar. */
+  .site-header::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto 0;
+    height: clamp(1.5rem, 3vw, 2.5rem);
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-ink) 60%, transparent),
+      transparent
+    );
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
   .site-header.is-scrolled {
     border-bottom-color: color-mix(in srgb, var(--color-ink) 12%, transparent);
     background-color: color-mix(in srgb, var(--color-sandstone) 94%, transparent);
+    background-image: none;
     box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--color-ink) 10%, transparent);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
+  }
+  .site-header.is-scrolled::after {
+    opacity: 0;
   }
 
   /* Lift the cream linen lockup off the hero film without recolouring it. */
@@ -290,14 +321,19 @@
     text-transform: none;
   }
 
-  /* Accent words in the home hero headline ("florals", "you"): capitalised
-     Cormorant Garamond italic inside the Myroge display line. */
+  /* Home hero headline: Cormorant Garamond Light, set uppercase by the base
+     heading rule, with the key phrases in Light italic lowercase. */
+  .hero-title {
+    font-family: var(--font-nav);
+    font-weight: 300;
+    letter-spacing: 0.015em;
+  }
   .hero-title-accent {
     font-family: var(--font-nav);
     font-style: italic;
-    font-weight: 500;
+    font-weight: 300;
     letter-spacing: 0.02em;
-    text-transform: uppercase;
+    text-transform: lowercase;
   }
 
   /* Home hero opening invitation: a soft ink-glass pill in Cormorant italic
@@ -407,6 +443,37 @@
   .btn-sm {
     padding: 0.625rem 1rem;
     line-height: 1;
+  }
+
+  /* Large pill link in Cormorant Garamond italic for the approach block's
+     invitation. Outlined in Evergreen on Linen, filling on hover. */
+  .btn-italic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.75rem;
+    padding: 1rem clamp(2.5rem, 4vw, 3.5rem);
+    border: 1px solid var(--color-evergreen);
+    border-radius: 999px;
+    color: var(--color-evergreen-tx);
+    font-family: var(--font-nav);
+    font-size: var(--text-button);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0.035em;
+    line-height: 1.1;
+    transition:
+      background-color 0.4s ease,
+      border-color 0.4s ease,
+      color 0.4s ease,
+      box-shadow 0.4s ease;
+  }
+  .btn-italic:hover,
+  .btn-italic:focus-visible {
+    border-color: var(--color-evergreen);
+    background-color: var(--color-evergreen);
+    color: var(--color-linen);
+    box-shadow: 0 0.75rem 1.5rem color-mix(in srgb, var(--color-evergreen) 20%, transparent);
   }
 
   /* The reverse, for navigation: no line at rest, drawn in on hover or focus.

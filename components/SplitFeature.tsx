@@ -94,7 +94,7 @@ export function SplitFeature({
           )}
 
           {cta && (
-            <Link href={cta.href} className="eyebrow link-underline mt-12 inline-block text-evergreen">
+            <Link href={cta.href} className="btn-italic mt-12">
               {cta.label}
             </Link>
           )}

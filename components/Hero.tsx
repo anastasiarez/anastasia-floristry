@@ -5,7 +5,7 @@ import { Reveal } from "./Reveal";
 
 type HeroTitleLine = {
   before: string;
-  /** Word set in Cormorant Garamond italic caps for contrast. */
+  /** Word or phrase set in Cormorant Garamond Light italic lowercase. */
   accent?: string;
   after?: string;
 };
@@ -74,7 +74,7 @@ export function Hero({
       {eyebrow && <p className="eyebrow mb-6">{eyebrow}</p>}
 
       {(titleTop || titleLines) && (
-        <h1 className={full ? "text-hero-title font-myroge" : "text-display-lg"}>
+        <h1 className={full ? "text-hero-title hero-title" : "text-display-lg"}>
           {titleLines
             ? titleLines.map((line) => (
                 <span key={line.before} className="block whitespace-nowrap">

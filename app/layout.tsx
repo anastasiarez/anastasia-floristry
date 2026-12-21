@@ -60,11 +60,13 @@ const body = Montserrat({
   display: "swap",
 });
 
-/** Italic serif for the header navigation links only. */
+/** Cormorant Garamond: 300 Light for the home hero headline (with its italic
+ *  cut for the lowercase accents) and 500 italic for the nav, subtitle, hero
+ *  button and the large approach-block button. */
 const navFace = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: "500",
-  style: "italic",
+  weight: ["300", "500"],
+  style: ["normal", "italic"],
   variable: "--font-cormorant",
   display: "swap",
 });

@@ -180,7 +180,8 @@ an in-between width, fix the clamp, do not add a breakpoint override.
 | Display / headings | **Myroge** (licensed local woff; Prata fallback) |
 | Eyebrow / button / labels | **Montserrat 600** |
 | Body | **Montserrat 400** |
-| Header navigation, hero subtitle and hero button | **Cormorant Garamond 500 italic** (nav lowercase) |
+| Header navigation, hero subtitle, hero button and approach button | **Cormorant Garamond 500 italic** (nav lowercase) |
+| Home hero headline | **Cormorant Garamond 300 Light** (italic lowercase accents) |
 | Script accents | Prata (display serif) |
 | Review quotes | Pinyon Script (screen-only, Google reviews) |
 
@@ -227,11 +228,11 @@ delete `app/(holding)/` and `app/preview/`, remove the cookie rules from
 The masthead is the centred alt lockup with five lowercase links in Cormorant
 Garamond italic: about us, our services, portfolio, pricing, contact. They live
 in `content/site.ts` as `nav`. Over the top of the hero it uses the linen lockup
-(`/brand/alt-linen.png`, derived from her supplied PNG) and cream links; once
-the visitor scrolls down past 24px, `Nav` adds `.is-scrolled` and the header
-turns into a fixed Sandstone bar (94% opaque with a soft blur and hairline) with
-the ink lockup (`/brand/alt-ink.png`, the same artwork tinted to ink) and ink
-links. On phones the links sit in one centred row underneath the logo; from
+(`/brand/alt-linen.png`, derived from her supplied PNG) and cream links over a
+dark ink gradient that fades below the bar; once the visitor scrolls down past
+24px, `Nav` adds `.is-scrolled` and the header turns into a fixed Sandstone bar
+(94% opaque with a soft blur and hairline) with the ink lockup
+(`/brand/alt-ink.png`, the same artwork tinted to ink) and ink links. On phones the links sit in one centred row underneath the logo; from
 `md` up the nav spans the full page width, the links spread evenly across the
 columns either side of the logo, and `.nav-pages` translates them down by
 `--logo-wordmark-shift` so their centres line up with the "Anastasia Floristry"
@@ -248,7 +249,8 @@ Re-check it if the logo height, link font or `md` breakpoint changes.
 
 The cream logo and links must stay legible on the photo. Inner-page banners
 anchor the photo to the top; below `md`, `.hero-shade` adds an ink gradient
-behind the header. Mauve on the photo is about 1.7:1, so the linen lockup and
+behind the header, while the header's own dark gradient carries the contrast
+everywhere else. Mauve on the photo is about 1.7:1, so the linen lockup and
 cream links are used here, never mauve. On the scrolled Sandstone bar the logo
 and links are ink, not cream.
 
@@ -259,8 +261,9 @@ footage. `home.hero` in `content/pages.ts` holds the paths, the subtitle
 ("Artful · Romantic · Refined", capitalised words in `.hero-sub`) and the
 opening button (`.hero-cta`, a cream-outlined italic pill linking to
 `/contact#inquiry`). The headline is two lines via `titleLines` entries with
-`before` / `accent` / `after` parts; "florals" and "you" are set in Cormorant
-Garamond italic caps through `.hero-title-accent`. The headline starts just
+`before` / `accent` / `after` parts, set in Cormorant Garamond Light through
+`.hero-title`; "florals" and "like you" are lowercase Cormorant Garamond Light
+italic through `.hero-title-accent`. The headline starts just
 below the first screen (`--hero-copy-top`) and `Reveal` uses a `0px` root
 margin so it starts fading up on the first small scroll; the copy area
 reserves `--hero-bottom` space below the button (and the button sits `mt-16`
@@ -509,7 +512,9 @@ period when every section sat on Linen; Sandstone, Wisteria, Sage and a light
 Evergreen tint now come through as soft fills: `Section` takes a `surface`
 prop (`linen`, `sandstone`, `wisteria`, `sage`), and `NumberedCards` cycles
 through the tints. `SplitFeature` has no background or offset photo mat; its
-section and inner grid sit transparent on the page surface. Mauve stays an
+section and inner grid stay transparent on the page surface, and its
+call-to-action uses the large Cormorant Garamond italic `.btn-italic` pill (the
+approach block links to `/services`). Mauve stays an
 accent (large display type, script, dots, hairlines, the floral sprig used
 above section headings). The closing CTA
 stays on a photo, the footer is Evergreen, and outlined buttons use Evergreen

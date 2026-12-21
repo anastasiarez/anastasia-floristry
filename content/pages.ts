@@ -44,7 +44,7 @@ export const home = {
     video: "/video/hero.mp4",
     titleLines: [
       { before: "Wedding ", accent: "florals", after: " that look" },
-      { before: "and feel just like ", accent: "you" },
+      { before: "and feel just ", accent: "like you" },
     ],
     subtitle: "Artful · Romantic · Refined",
     cta: { label: "begin your experience", href: "/contact#inquiry" },
@@ -54,13 +54,14 @@ export const home = {
     eyebrow: "Welcome",
     title: "Flowers that belong to the day they were made for",
     body: [
-      `Every wedding has a season, a room and a light of its own, and flowers that truly belong to the day they were made for.`,
-      `We design around all of it. The venue, the time of year, the feeling you want to walk into. Working with what is genuinely at its best on your date, sourced as locally as the season allows, the result is florals that feel abundant, unforced and completely at home in the space.`,
-      `Every arrangement we create reflects your beauty, your story and the day that belongs only to you.`,
+      `Your inspiration is only the beginning. You want a florist who understands your vision, brings fresh ideas to the table and gives you the confidence that every detail will be taken care of.`,
+      `At Anastasia Floristry, we design romantic, abundant wedding florals inspired by your aesthetic, your venue and the beauty of the season. From the initial concept to the final installation, we bring creativity, care and expertise to every detail.`,
+      `Our goal is simple: for you to enjoy the experience, trust the process and walk into a room that looks even more beautiful than you imagined.`,
+      `Based in Waterloo Region, we design weddings and events across Southern Ontario`,
     ],
-    cta: { label: "More about us", href: "/about" },
+    cta: { label: "Let's get started", href: "/services" },
     image: "/images/home/approach.jpg",
-    imageAlt: "A bride in a white gown seated on stone steps holding her bouquet beside a tall pedestal arrangement of blush and white flowers, with a groom in a white suit and bow tie standing beside her outside a brick venue",
+    imageAlt: "A smiling bride in a white lace gown and veil holding a bouquet of blush pink and white blooms outside a stone building",
     decor: sageBird,
   },
   cta: {

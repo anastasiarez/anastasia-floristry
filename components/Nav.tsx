@@ -9,9 +9,10 @@ import { nav, site } from "@/content/site";
 /**
  * Masthead over the hero media, fixed so it stays reachable as the page moves.
  *
- * At the top of the page it is transparent over the photo. Past a short scroll
- * it gains a Sandstone bar, swaps the cream lockup for its ink counterpart and
- * uses ink links, so it reads clearly over whatever section is underneath.
+ * At the top of the page a dark ink gradient sits behind the cream lockup and
+ * links, keeping them legible over the photo. Past a short scroll it gains a
+ * Sandstone bar, swaps the cream lockup for its ink counterpart and uses ink
+ * links, so it reads clearly over whatever section is underneath.
  *
  * A centred logo sits above the fold on every page, with the five page links
  * in Cormorant Garamond italic lowercase. Phones put the links in one centred
