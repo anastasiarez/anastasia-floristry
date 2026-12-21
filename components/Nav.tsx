@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -9,10 +8,9 @@ import { nav, site } from "@/content/site";
 /**
  * Masthead over the hero media, fixed so it stays reachable as the page moves.
  *
- * At the top of the page a dark ink gradient sits behind the cream lockup and
- * links, keeping them legible over the photo. Past a short scroll it gains a
- * Sandstone bar, swaps the cream lockup for its ink counterpart and uses ink
- * links, so it reads clearly over whatever section is underneath.
+ * A dark ink gradient sits behind the cream lockup and links at every scroll
+ * position, so the header reads as one continuous band rather than swapping to
+ * a light bar as the page moves.
  *
  * A centred logo sits above the fold on every page, with the five page links
  * in Cormorant Garamond italic lowercase. Phones put the links in one centred
@@ -26,27 +24,18 @@ import { nav, site } from "@/content/site";
  */
 export function Nav() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const split = Math.floor(nav.length / 2);
   const left = nav.slice(0, split);
   const right = nav.slice(split);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const linkClass = `link-hover font-nav text-nav inline-flex min-h-11 items-center whitespace-nowrap font-medium italic lowercase ${
-    scrolled ? "text-ink" : "text-cream"
-  }`;
+  const linkClass =
+    "link-hover font-nav text-nav inline-flex min-h-11 items-center whitespace-nowrap font-medium italic lowercase text-cream";
 
   return (
-    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
+    <header className="site-header">
       <nav
         aria-label="Main"
-        className={`${scrolled ? "" : "on-dark "}flex w-full flex-wrap items-center justify-center gap-x-(--nav-gap) gap-y-(--header-row-gap) px-(--spacing-gutter) py-(--header-pad) md:grid md:grid-cols-[1fr_auto_1fr] md:gap-y-0`}
+        className="on-dark flex w-full flex-wrap items-center justify-center gap-x-(--nav-gap) gap-y-(--header-row-gap) px-(--spacing-gutter) py-(--header-pad) md:grid md:grid-cols-[1fr_auto_1fr] md:gap-y-0"
       >
         <Link
           href="/"
@@ -56,18 +45,17 @@ export function Nav() {
         >
           {/*
             The linen alt lockup (crest, wordmark, tagline) derived in
-            public/brand from her supplied PNG, never the original. The ink
-            copy is the same artwork tinted for the Sandstone scrolled bar.
+            public/brand from her supplied PNG, never the original.
           */}
           <Image
-            src={scrolled ? "/brand/alt-ink.png" : "/brand/alt-linen.png"}
+            src="/brand/alt-linen.png"
             alt={site.name}
             width={900}
             height={361}
             preload
             quality={85}
             sizes="(min-width: 48rem) 360px, 170px"
-            className={`h-(--logo-h) w-auto ${scrolled ? "" : "brand-logo"}`}
+            className="brand-logo h-(--logo-h) w-auto"
           />
         </Link>
 

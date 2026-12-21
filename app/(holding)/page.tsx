@@ -38,7 +38,7 @@ export default function HomePage() {
           className="h-auto w-full brightness-0"
         />
       </a>
-      <h1 className="flex flex-col font-myroge text-holding font-bold normal-case leading-[1.12] text-ink">
+      <h1 className="flex flex-col font-display text-holding normal-case leading-[1.12] text-ink">
         {holding.heading.map((line) => (
           <span key={line}>{line}</span>
         ))}

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
-/* Myroge (licensed, local) is loaded by next/font/local in app/layout.tsx,
-   which preloads it, serves it from a hashed immutable URL and generates a
+/* Cormorant Garamond is loaded by next/font/google in app/layout.tsx, which
+   preloads it, serves it from a hashed immutable URL and generates a
    size-matched fallback so the swap does not shift layout. */
 
 /* ==========================================================================
@@ -56,18 +56,16 @@
   --color-evergreen-tx: #4a4e3d;
 
   /* ---- Font families ----------------------------------------------------
-     Wired to next/font in app/layout.tsx. Both are the substitutes the brand
-     guidelines sanction: Prata for Myroge, Montserrat for Sweet Sans and for
-     Montserrat Light body copy.
+     Wired to next/font in app/layout.tsx. Display headings and the nav share
+     Cormorant Garamond; Montserrat carries body copy and labels.
 
-     `script` intentionally points at the display serif. The brand's script
-     face is logo-only and the guidelines define no web script role.
+     `script` intentionally points at Prata. The brand's script face is
+     logo-only and the guidelines define no web script role.
   */
-  --font-display: var(--font-prata), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-script: var(--font-prata), Georgia, serif;
   --font-cursive: var(--font-pinyon-script), "Brush Script MT", cursive;
   --font-body: var(--font-montserrat), system-ui, sans-serif;
-  --font-myroge: var(--font-myroge-face), var(--font-prata), Georgia, "Times New Roman", serif;
   --font-nav: var(--font-cormorant), Georgia, "Times New Roman", serif;
 
   /* ---- Type scale -------------------------------------------------------
@@ -157,11 +155,6 @@
 
   --container-content: 46rem;
   --container-wide: 82.5rem;
-  /* Half the page width so the mark reads as a quiet backdrop, not a stamp. */
-  --size-bird: clamp(13rem, 48vw, 48rem);
-  /* Three times the earlier echo, so the mark stretches across the heading
-     and the venue logos behind them. */
-  --size-bird-soft: clamp(36rem, 78vw, 90rem);
 }
 
 /* From md up the nav links flank the centred logo instead of sitting below
@@ -199,12 +192,11 @@
     line-height: 1.85;
   }
 
-  /* Display headings: uppercase, wide, and heavier than the brand book's
-     regular cut. Myroge ships one weight, so the browser synthesises 600: at
-     display sizes it reads as a firmer stroke without changing the face. */
+  /* Display headings: Cormorant Garamond Light, uppercase. The face is shared
+     with the navigation so the whole site reads in one serif voice. */
   h1, h2, h3 {
-    font-family: var(--font-myroge);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: 300;
     line-height: 1.1;
     text-transform: uppercase;
     text-wrap: balance;
@@ -252,56 +244,21 @@
     mask: url("/brand/mark-mauve.svg") center / contain no-repeat;
   }
 
-  /* Fixed masthead. A dark ink gradient sits behind the cream lockup and
-     links over the hero photo; once the visitor scrolls down, a Sandstone
-     bar slides in behind the ink logo and links so it stays legible over any
-     section. */
+  /* Fixed masthead. A lightened ink gradient sits behind the cream lockup and
+     links at every scroll position, fading out at its lower edge so it reads
+     as a soft shade rather than a bar with a line under it. */
   .site-header {
     position: fixed;
     inset-inline: 0;
     top: 0;
     z-index: 30;
-    border-bottom: 1px solid transparent;
-    background-color: transparent;
     background-image: linear-gradient(
       to bottom,
-      color-mix(in srgb, var(--color-ink) 92%, transparent) 0%,
-      color-mix(in srgb, var(--color-ink) 76%, transparent) 55%,
-      color-mix(in srgb, var(--color-ink) 60%, transparent) 100%
+      color-mix(in srgb, var(--color-ink) 86%, transparent) 0%,
+      color-mix(in srgb, var(--color-ink) 74%, transparent) 78%,
+      color-mix(in srgb, var(--color-ink) 66%, transparent) 90%,
+      transparent 100%
     );
-    transition:
-      background-color 0.35s ease,
-      border-color 0.35s ease,
-      box-shadow 0.35s ease;
-  }
-  .site-header > nav {
-    position: relative;
-    z-index: 1;
-  }
-  /* Soft fade continuing the dark header gradient a little below the bar. */
-  .site-header::after {
-    content: "";
-    position: absolute;
-    inset: 100% 0 auto 0;
-    height: clamp(1.5rem, 3vw, 2.5rem);
-    background: linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--color-ink) 60%, transparent),
-      transparent
-    );
-    pointer-events: none;
-    transition: opacity 0.35s ease;
-  }
-  .site-header.is-scrolled {
-    border-bottom-color: color-mix(in srgb, var(--color-ink) 12%, transparent);
-    background-color: color-mix(in srgb, var(--color-sandstone) 94%, transparent);
-    background-image: none;
-    box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--color-ink) 10%, transparent);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-  }
-  .site-header.is-scrolled::after {
-    opacity: 0;
   }
 
   /* Lift the cream linen lockup off the hero film without recolouring it. */

@@ -5,7 +5,6 @@ import {
   Pinyon_Script,
   Prata,
 } from "next/font/google";
-import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { navLabels, site } from "@/content/site";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -14,21 +13,17 @@ import "./globals.css";
 /* ---------------------------------------------------------------------------
    FONTS
 
-   Both are the free substitutes the brand guidelines explicitly sanction:
+   Cormorant Garamond carries the display headings and the navigation;
+   Montserrat carries body copy and labels.
 
-     Myroge      (display serif)  -> Prata
-     Sweet Sans  (eyebrow/subhead) -> Montserrat
-     Montserrat Light (body)       -> Montserrat 400
+     display / nav  Cormorant Garamond (Light 300, italic 500)
+     body           Montserrat 400
+     labels         Montserrat 600
 
-   Prata ships a single 400 weight. Display headings ask for 600, which the
-   browser synthesises from the regular cut (Myroge does the same); see the
-   h1–h3 rule in globals.css.
-
-   The reference design's script face is gone. The brand's script
-   (OPTIExcelsior) is licensed for the logo only, and the guidelines specify no
-   web script role, so decorative accents use the display serif instead.
-   Pinyon Script is the one exception: screen-only, used just for the Google
-   review quotes in the testimonial slideshow.
+   The brand's script (OPTIExcelsior) is licensed for the logo only, and the
+   guidelines specify no web script role, so decorative accents use Prata
+   instead. Pinyon Script is the one exception: screen-only, used just for the
+   Google review quotes in the testimonial slideshow.
    --------------------------------------------------------------------------- */
 
 const display = Prata({
@@ -36,18 +31,9 @@ const display = Prata({
   weight: "400",
   variable: "--font-prata",
   display: "swap",
-  // Only a fallback for Myroge and the small script accents now, so it should
-  // not compete with the hero for an early preload.
+  // Only for the small script accents now, so it should not compete with the
+  // hero for an early preload.
   preload: false,
-});
-
-/** Licensed brand headline face. Only weight 400 exists; headings use 600 synthetically. */
-const myroge = localFont({
-  src: "./fonts/MYROGE-Regular.woff",
-  weight: "400",
-  variable: "--font-myroge-face",
-  display: "swap",
-  adjustFontFallback: "Times New Roman",
 });
 
 const body = Montserrat({
@@ -60,9 +46,9 @@ const body = Montserrat({
   display: "swap",
 });
 
-/** Cormorant Garamond: 300 Light for the home hero headline (with its italic
- *  cut for the lowercase accents) and 500 italic for the nav, subtitle, hero
- *  button and the large approach-block button. */
+/** Cormorant Garamond: 300 Light for display headings (with its italic cut for
+ *  the hero accents) and 500 italic for the nav, subtitle, hero button and the
+ *  large approach-block button. */
 const navFace = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["300", "500"],
@@ -141,7 +127,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en-CA"
-      className={`${display.variable} ${body.variable} ${myroge.variable} ${navFace.variable} ${reviewScript.variable}`}
+      className={`${display.variable} ${body.variable} ${navFace.variable} ${reviewScript.variable}`}
       // Next 16 turns smooth scrolling off while changing pages when this is
       // set; without it, leaving a page from the footer scrolled slowly back up.
       data-scroll-behavior="smooth"

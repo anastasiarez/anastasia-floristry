@@ -55,6 +55,7 @@ export function SectionIntro({
   body,
   as = "h2",
   lead = false,
+  sprig = true,
 }: {
   eyebrow?: string;
   title?: string;
@@ -67,12 +68,14 @@ export function SectionIntro({
   as?: "h1" | "h2";
   /** Set the body copy at the larger lead size. */
   lead?: boolean;
+  /** Show the floral sprig above the heading. */
+  sprig?: boolean;
 }) {
   const Heading = as;
 
   return (
     <Reveal className="mx-auto max-w-(--container-content) text-center">
-      <span aria-hidden="true" className="brand-sprig mx-auto mb-6 w-28 text-mauve" />
+      {sprig && <span aria-hidden="true" className="brand-sprig mx-auto mb-6 w-28 text-mauve" />}
       {eyebrow && <p className="eyebrow text-evergreen">{eyebrow}</p>}
       {title && (
         <Heading className={`mt-7 ${as === "h1" ? "text-display-sm" : "text-display-xs"}`}>{title}</Heading>

@@ -143,15 +143,6 @@ export const headerPhoto = {
 } as const;
 
 /**
- * The sage dove from the brand assets, used as a quiet watermark. Shared so
- * every section that borrows it describes the same drawing.
- */
-export const sageBird = {
-  src: "/brand/sage-bird.png",
-  alt: "Sage line drawing of a dove carrying an olive branch",
-} as const;
-
-/**
  * Header navigation. Order here is the order rendered: the first two sit to
  * the left of the centred logo at desktop widths and the remaining three to
  * its right; on phones all five sit in one centred row under the logo.

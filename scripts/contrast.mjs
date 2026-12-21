@@ -62,10 +62,9 @@ const CHECKS = [
   ['display heading on linen',      C.ink,         C.linen,     true],
   ['script accent on linen',        C.mauve,       C.linen,     true],
   ['button label on linen',         C.evergreenTx, C.linen,     false],
-  ['nav link on sandstone bar',     C.ink,         mix(C.sandstone, C.ink, 0.94), false],
-  // Worst case for the dark top header: the bottom of its gradient plus the
-  // inner-page radial scrim's minimum, over a pure white photo.
-  ['nav link on dark header over white photo', C.cream, mix(C.ink, C.white, 0.70), false],
+  // Worst case for the dark header: roughly 67% ink where the phone links
+  // sit, composited over a pure white photo.
+  ['nav link on dark header over white photo', C.cream, mix(C.ink, C.white, 0.66), false],
   ['body copy on sandstone section', C.ink,       mix(C.sandstone, C.linen, 0.35), false],
   ['eyebrow on sandstone section',  C.evergreen,   mix(C.sandstone, C.linen, 0.35), false],
   ['quote script on sandstone section', C.mauve,   mix(C.sandstone, C.linen, 0.35), true],

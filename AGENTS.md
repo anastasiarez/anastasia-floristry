@@ -177,7 +177,7 @@ an in-between width, fix the clamp, do not add a breakpoint override.
 
 | Role | Current face |
 |---|---|
-| Display / headings | **Myroge** (licensed local woff; Prata fallback) |
+| Display / headings | **Cormorant Garamond 300 Light** |
 | Eyebrow / button / labels | **Montserrat 600** |
 | Body | **Montserrat 400** |
 | Header navigation, hero subtitle, hero button and approach button | **Cormorant Garamond 500 italic** (nav lowercase) |
@@ -185,9 +185,10 @@ an in-between width, fix the clamp, do not add a breakpoint override.
 | Script accents | Prata (display serif) |
 | Review quotes | Pinyon Script (screen-only, Google reviews) |
 
-Myroge ships only a 400 cut, so headings request 600 and the browser
-synthesises the heavier weight. Montserrat is 400 rather than the guidelines'
-Light cut because Light read faint at 16px on Linen; 600 carries eyebrows, form
+Cormorant Garamond is loaded in 300 and 500, normal and italic, so the
+headings, the hero accents and the italic navigation all come from one family.
+Myroge is no longer loaded. Montserrat is 400 rather than the guidelines' Light
+cut because Light read faint at 16px on Linen; 600 carries eyebrows, form
 labels and emphasis. The brand's script face (OPTIExcelsior) is licensed for
 the logo only, so it is not loaded as a web font.
 
@@ -227,12 +228,10 @@ delete `app/(holding)/` and `app/preview/`, remove the cookie rules from
 
 The masthead is the centred alt lockup with five lowercase links in Cormorant
 Garamond italic: about us, our services, portfolio, pricing, contact. They live
-in `content/site.ts` as `nav`. Over the top of the hero it uses the linen lockup
+in `content/site.ts` as `nav`. It uses the linen lockup
 (`/brand/alt-linen.png`, derived from her supplied PNG) and cream links over a
-dark ink gradient that fades below the bar; once the visitor scrolls down past
-24px, `Nav` adds `.is-scrolled` and the header turns into a fixed Sandstone bar
-(94% opaque with a soft blur and hairline) with the ink lockup
-(`/brand/alt-ink.png`, the same artwork tinted to ink) and ink links. On phones the links sit in one centred row underneath the logo; from
+lightened dark ink gradient (86% to 74% to 66%, fading to transparent at its
+lower edge) that stays in place at every scroll position. On phones the links sit in one centred row underneath the logo; from
 `md` up the nav spans the full page width, the links spread evenly across the
 columns either side of the logo, and `.nav-pages` translates them down by
 `--logo-wordmark-shift` so their centres line up with the "Anastasia Floristry"
@@ -251,8 +250,8 @@ The cream logo and links must stay legible on the photo. Inner-page banners
 anchor the photo to the top; below `md`, `.hero-shade` adds an ink gradient
 behind the header, while the header's own dark gradient carries the contrast
 everywhere else. Mauve on the photo is about 1.7:1, so the linen lockup and
-cream links are used here, never mauve. On the scrolled Sandstone bar the logo
-and links are ink, not cream.
+cream links are used here, never mauve. The header keeps the same cream lockup
+and links over its gradient at every scroll position.
 
 The home hero is a looping, muted, 10-second 1440x2560 film
 (`/video/hero.mp4`, poster `/video/hero-poster.jpg`), played full-bleed with
@@ -536,17 +535,12 @@ whenever a new tinted background carries text.
 | Body / paragraph | **Montserrat Light** (regular case, small) | Montserrat is already free |
 | Script | **OPTIExcelsior Script** (logo only) | — |
 
-The display headings are set at 600. Myroge ships only a regular cut, so the
-browser synthesises the heavier weight; this is a deliberate screen-presence
-choice, not an extra font file.
-
-The guidelines explicitly name those Google alternatives, so using them is
-sanctioned rather than a compromise.
-
-The site now uses **Myroge** for headings, matching the serif wordmark, with
-Prata as fallback and for small script accents. Body copy is Montserrat 400
-rather than Light for legibility at 16px on Linen; 600 carries eyebrows, labels
-and emphasis.
+The brand guidelines' display heading was Myroge; the site now sets every
+`h1`, `h2` and `h3` in **Cormorant Garamond 300 Light** (uppercase), the same
+family as the navigation and hero headline. Prata remains for the small script
+accents and as the Cormorant stack's fallback (the brand's script face is
+logo-only). Body copy is Montserrat 400 rather than Light for legibility at
+16px on Linen; 600 carries eyebrows, labels and emphasis.
 
 ### Logo assets
 

@@ -29,6 +29,8 @@ export const slots = [
     note: "Shared photo header on every inner page (the home page plays its own film). Keep the top area calm and mid-to-dark: the cream logo sits centred at the top. Inner banners anchor the photo to the top; short phone banners add a header shade." },
   { path: "/images/home/approach.jpg", w: 1200, h: 1500, role: "Home — approach block", quiet: false, rank: 6,
     note: "Beside the seasonal-design text. A working or detail shot beats a wide venue shot." },
+  { path: "/images/home/divider.jpg", w: 1440, h: 960, role: "Home — full-width divider", quiet: false, rank: 11,
+    note: "Full-bleed band between the approach and services sections. No text; keep the room's focal point centred." },
   { path: "/images/home/cta.jpg", w: 2400, h: 1400, role: "Closing call-to-action", quiet: true, rank: 2,
     note: "Appears at the bottom of EVERY page behind white text and a button. Choose deliberately." },
 

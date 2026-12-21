@@ -4,6 +4,12 @@ import { ImageCarousel } from "./ImageCarousel";
 import { Reveal } from "./Reveal";
 
 /**
+ * One paragraph of body copy. A plain string renders as-is; the object form
+ * sets its `lead` in italic and follows with `rest`.
+ */
+export type BodyParagraph = string | { lead: string; rest: string };
+
+/**
  * Image on one side, text on the other. Used for the approach block, the
  * bio, and each service detail on /services.
  *
@@ -20,14 +26,14 @@ export function SplitFeature({
   imageAlt,
   images,
   carouselLabel,
-  decor,
   side = "left",
   id,
   spacious = false,
+  imageSize = "half",
 }: {
   eyebrow?: string;
   title: string;
-  body: string | readonly string[];
+  body: string | readonly BodyParagraph[];
   bullets?: readonly string[];
   cta?: { label: string; href: string };
   image: string;
@@ -36,20 +42,26 @@ export function SplitFeature({
   images?: readonly { src: string; alt: string }[];
   /** Accessible name for the carousel, when `images` has more than one photo. */
   carouselLabel?: string;
-  /** Delicate background mark that straddles this section's lower edge. */
-  decor?: { src: string; alt: string };
   /** Which side the image sits on at md and up. */
   side?: "left" | "right";
   id?: string;
   /** Extra vertical breathing room around the section. */
   spacious?: boolean;
+  /** Image column width at md and up: half the grid, or one third. */
+  imageSize?: "half" | "third";
 }) {
   return (
     <section
       id={id}
       className={`relative ${spacious ? "py-(--spacing-section-lg)" : "py-(--spacing-section)"}`}
     >
-      <div className="relative z-20 mx-auto grid max-w-(--container-wide) bg-transparent items-center gap-14 px-(--spacing-gutter) md:grid-cols-2 md:gap-24">
+      <div
+        className={`relative z-20 mx-auto grid max-w-(--container-wide) items-center gap-14 bg-transparent px-(--spacing-gutter) ${
+          imageSize === "third"
+            ? "md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-20"
+            : "md:grid-cols-2 md:gap-24"
+        }`}
+      >
         <Reveal className={side === "right" ? "md:order-2" : "md:order-1"}>
           <div className="relative">
             {images && images.length > 1 ? (
@@ -61,7 +73,11 @@ export function SplitFeature({
                   alt={imageAlt}
                   fill
                   quality={87}
-                  sizes="(min-width: 82.5rem) 41rem, (min-width: 768px) 50vw, 100vw"
+                  sizes={
+                    imageSize === "third"
+                      ? "(min-width: 82.5rem) 26rem, (min-width: 768px) 30vw, 100vw"
+                      : "(min-width: 82.5rem) 41rem, (min-width: 768px) 50vw, 100vw"
+                  }
                   className="object-cover"
                 />
               </div>
@@ -72,14 +88,21 @@ export function SplitFeature({
         <Reveal className={side === "right" ? "md:order-1" : "md:order-2"}>
           {eyebrow && <p className="eyebrow text-evergreen">{eyebrow}</p>}
           <h2 className="mt-7 text-display-xs">{title}</h2>
-          {Array.isArray(body) ? (
-            <div className="mt-10 space-y-5">
-              {body.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          ) : (
+          {typeof body === "string" ? (
             <p className="mt-10">{body}</p>
+          ) : (
+            <div className="mt-10 space-y-5">
+              {body.map((paragraph) =>
+                typeof paragraph === "string" ? (
+                  <p key={paragraph}>{paragraph}</p>
+                ) : (
+                  <p key={`${paragraph.lead}${paragraph.rest}`}>
+                    <em>{paragraph.lead}</em>
+                    {paragraph.rest}
+                  </p>
+                ),
+              )}
+            </div>
           )}
 
           {bullets && bullets.length > 0 && (
@@ -100,17 +123,6 @@ export function SplitFeature({
           )}
         </Reveal>
       </div>
-
-      {decor && (
-        <Image
-          src={decor.src}
-          alt={decor.alt}
-          width={1200}
-          height={1241}
-          sizes="(min-width: 48rem) 48vw, 13rem"
-          className="pointer-events-none absolute top-full right-0 z-10 h-auto w-(--size-bird) -translate-y-1/2 select-none opacity-30"
-        />
-      )}
     </section>
   );
 }

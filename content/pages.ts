@@ -1,5 +1,5 @@
 import { pricing, services } from "./services";
-import { headerPhoto, sageBird } from "./site";
+import { headerPhoto } from "./site";
 
 /**
  * PAGE COPY
@@ -54,15 +54,19 @@ export const home = {
     eyebrow: "Welcome",
     title: "Flowers that belong to the day they were made for",
     body: [
-      `Your inspiration is only the beginning. You want a florist who understands your vision, brings fresh ideas to the table and gives you the confidence that every detail will be taken care of.`,
-      `At Anastasia Floristry, we design romantic, abundant wedding florals inspired by your aesthetic, your venue and the beauty of the season. From the initial concept to the final installation, we bring creativity, care and expertise to every detail.`,
-      `Our goal is simple: for you to enjoy the experience, trust the process and walk into a room that looks even more beautiful than you imagined.`,
+      `Your inspiration is only the beginning. You want a florist who understands your vision, brings fresh ideas to the table and gives you the confidence that every detail will be taken care of. We are here for you.`,
+      `At Anastasia Floristry, we design romantic, abundant wedding florals inspired by your aesthetic, your venue and the beauty of the season. From the initial concept to the final installation, we create with love, perfect the details and genuinely care about you.`,
+      { lead: `Our goal is simple`, rest: `: for you to enjoy the experience, trust the process and walk into a room that takes your breath away.` },
       `Based in Waterloo Region, we design weddings and events across Southern Ontario`,
     ],
     cta: { label: "Let's get started", href: "/services" },
     image: "/images/home/approach.jpg",
     imageAlt: "A smiling bride in a white lace gown and veil holding a bouquet of blush pink and white blooms outside a stone building",
-    decor: sageBird,
+  },
+  divider: {
+    image: "/images/home/divider.jpg",
+    imageAlt:
+      "A long banquet hall with the head table centred beneath a brick arcade, bordered by low floral arrangements and guest tables either side",
   },
   cta: {
     title: "Tell us what you are planning",
