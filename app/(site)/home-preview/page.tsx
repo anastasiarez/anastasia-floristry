@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Hero } from "@/components/Hero";
 import { ImageBand } from "@/components/ImageBand";
 import { Section, SectionIntro } from "@/components/Section";
@@ -10,9 +9,6 @@ import { SectionLink } from "@/components/SectionLink";
 import { VendorBand } from "@/components/VendorBand";
 import { CTABand } from "@/components/CTABand";
 import { home } from "@/content/pages";
-import { services } from "@/content/services";
-import { Reveal } from "@/components/Reveal";
-import { FromPrice } from "@/components/FromPrice";
 import { testimonials } from "@/content/testimonials";
 import { recentWork } from "@/content/portfolio";
 import { seo } from "@/content/seo";
@@ -31,45 +27,17 @@ export default function HomePage() {
 
       <ImageBand {...home.divider} />
 
-      <Section surface="wisteria">
-        <SectionIntro eyebrow={home.services.eyebrow} title={home.services.title} sprig={false} />
-        <div className="mt-20">
-          {/* One card per package, each with its photo, linking to its
-              section on /services. Mirrors the packages, so any count works. */}
-          <ul className="grid gap-12 md:grid-cols-2 md:gap-10">
-            {services.map((s, i) => (
-              <li key={s.slug}>
-                <Reveal delay={i * 90}>
-                  <a href={`/services#${s.slug}`} className="group block">
-                    <div className="relative aspect-4/5 overflow-hidden">
-                      <Image
-                        src={s.image}
-                        alt={s.imageAlt}
-                        fill
-                        sizes="(min-width: 82.5rem) 36rem, (min-width: 768px) 45vw, 100vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                    </div>
-                    <h3 className="mt-8 text-display-2xs tracking-heading">{s.name}</h3>
-                    <p className="mt-5 text-body-sm">{s.summary}</p>
-                  </a>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <FromPrice href="/services" linkLabel={home.services.link} />
-      </Section>
+      <SplitFeature {...home.bio} side="right" />
+
+      <Testimonials items={testimonials} />
 
       <Section>
-        <SectionIntro eyebrow={home.featured.eyebrow} title={home.featured.title} />
+        <SectionIntro title={home.featured.title} sprig={false} />
         <div className="mt-16">
           <Gallery images={recentWork} preview />
         </div>
         <SectionLink href="/portfolio">{home.featured.link}</SectionLink>
       </Section>
-
-      <Testimonials items={testimonials} />
 
       <VendorBand />
 

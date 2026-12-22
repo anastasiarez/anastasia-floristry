@@ -3,14 +3,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { nav, site } from "@/content/site";
 
 /**
  * Masthead over the hero media, fixed so it stays reachable as the page moves.
  *
- * A dark ink gradient sits behind the cream lockup and links at every scroll
- * position, so the header reads as one continuous band rather than swapping to
- * a light bar as the page moves.
+ * While the header sits over a hero or banner it uses the linen lockup and
+ * cream links on a lightened ink gradient. Once the page moves past that media
+ * (any `[data-nav-overlay]` element), the shade crossfades to Wisteria and the
+ * lockup and links switch to ink.
  *
  * A centred logo sits above the fold on every page, with the five page links
  * in Cormorant Garamond italic lowercase. Phones put the links in one centred
@@ -20,22 +22,48 @@ import { nav, site } from "@/content/site";
  *
  * The header is out of flow over the photo. `--header-h` in globals.css
  * mirrors its height so inner-page banners and anchor jumps clear it, and
- * `.hero-shade` on short phone banners keeps the cream mark and links legible.
+ * `.hero-shade` on short banners keeps the cream mark and links legible.
  */
 export function Nav() {
   const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
   const split = Math.floor(nav.length / 2);
   const left = nav.slice(0, split);
   const right = nav.slice(split);
 
+  useEffect(() => {
+    const overlay = document.querySelector("[data-nav-overlay]");
+    if (!overlay) return;
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const header = document.querySelector<HTMLElement>(".site-header");
+      const limit = header?.getBoundingClientRect().height ?? 0;
+      setScrolled(overlay.getBoundingClientRect().bottom <= limit);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [pathname]);
+
   const linkClass =
-    "link-hover font-nav text-nav inline-flex min-h-11 items-center whitespace-nowrap font-medium italic lowercase text-cream";
+    "link-hover nav-link font-nav text-nav inline-flex min-h-11 items-center whitespace-nowrap font-medium italic lowercase";
 
   return (
-    <header className="site-header">
+    <header className="site-header" data-scrolled={scrolled ? "true" : undefined}>
       <nav
         aria-label="Main"
-        className="on-dark flex w-full flex-wrap items-center justify-center gap-x-(--nav-gap) gap-y-(--header-row-gap) px-(--spacing-gutter) py-(--header-pad) md:grid md:grid-cols-[1fr_auto_1fr] md:gap-y-0"
+        className="flex w-full flex-wrap items-center justify-center gap-x-(--nav-gap) gap-y-(--header-row-gap) px-(--spacing-gutter) py-(--header-pad) md:grid md:grid-cols-[1fr_auto_1fr] md:gap-y-0"
       >
         <Link
           href="/"
@@ -44,19 +72,32 @@ export function Nav() {
           className="flex basis-full justify-center transition-opacity hover:opacity-80 md:col-start-2 md:row-start-1"
         >
           {/*
-            The linen alt lockup (crest, wordmark, tagline) derived in
-            public/brand from her supplied PNG, never the original.
+            Both alt lockups (crest, wordmark, tagline) derived in public/brand
+            from her supplied PNG, never the original. They share one grid cell
+            and crossfade so the switch does not reload the logo.
           */}
-          <Image
-            src="/brand/alt-linen.png"
-            alt={site.name}
-            width={900}
-            height={361}
-            preload
-            quality={85}
-            sizes="(min-width: 48rem) 360px, 170px"
-            className="brand-logo h-(--logo-h) w-auto"
-          />
+          <span className="grid">
+            <Image
+              src="/brand/alt-linen.png"
+              alt={site.name}
+              width={900}
+              height={361}
+              preload
+              quality={85}
+              sizes="(min-width: 48rem) 360px, 170px"
+              className="brand-logo brand-logo--light col-start-1 row-start-1 h-(--logo-h) w-auto"
+            />
+            <Image
+              src="/brand/alt-ink.png"
+              alt={site.name}
+              width={900}
+              height={361}
+              loading="eager"
+              quality={85}
+              sizes="(min-width: 48rem) 360px, 170px"
+              className="brand-logo brand-logo--dark col-start-1 row-start-1 h-(--logo-h) w-auto"
+            />
+          </span>
         </Link>
 
         {/* One DOM order for both layouts: all five links read in sequence. */}

@@ -1,10 +1,10 @@
 /**
  * VENUES
  *
- * The "Proudly serving" logo strip, carried over from the previous Flower Your
- * Soul site. Each logo is the venue's own artwork, trimmed and normalised by
- * `scripts/` helpers, and links out to the venue so the strip is useful rather
- * than decorative.
+ * The venue logo marquee, carried over from the previous Flower Your Soul site
+ * and extended with Casa Loma and Spencer's at the Waterfront. Each logo is the
+ * venue's own artwork, trimmed and normalised to ink, and links out to the
+ * venue so the strip is useful rather than decorative.
  *
  * Logos are third-party marks: only list venues she has actually worked with,
  * and remove any entry (with its file) if that relationship ends.
@@ -63,12 +63,30 @@ export const vendors: readonly Vendor[] = [
     width: 191,
     height: 57,
   },
+  {
+    name: "Casa Loma",
+    href: "https://casaloma.ca/",
+    logo: "/brand/vendors/casa-loma.png",
+    width: 1000,
+    height: 193,
+  },
+  {
+    name: "Spencer's at the Waterfront",
+    href: "https://spencers.ca/",
+    logo: "/brand/vendors/spencers.png",
+    width: 800,
+    height: 231,
+  },
 ];
 
 /** Labels around the strip. */
 export const vendorsCopy = {
-  accent: "Proudly serving",
+  /** Accessible name for the venue section. */
+  label: "Venues we have worked with",
   body: "A few of the venues we have had the pleasure of dressing.",
   /** Read after each venue name by screen readers. */
   newTab: "(opens in a new tab)",
+  /** Marquee toggle: a visible pause is required for moving content. */
+  pause: "Pause venue logos",
+  play: "Play venue logos",
 };

@@ -180,7 +180,7 @@ an in-between width, fix the clamp, do not add a breakpoint override.
 | Display / headings | **Cormorant Garamond 300 Light** |
 | Eyebrow / button / labels | **Montserrat 600** |
 | Body | **Montserrat 400** |
-| Header navigation, hero subtitle, hero button and approach button | **Cormorant Garamond 500 italic** (nav lowercase) |
+| Header navigation, hero subtitle, hero button and approach/bio button | **Cormorant Garamond 500 italic** (nav lowercase) |
 | Home hero headline | **Cormorant Garamond 300 Light** (italic lowercase accents) |
 | Script accents | Prata (display serif) |
 | Review quotes | Pinyon Script (screen-only, Google reviews) |
@@ -228,30 +228,35 @@ delete `app/(holding)/` and `app/preview/`, remove the cookie rules from
 
 The masthead is the centred alt lockup with five lowercase links in Cormorant
 Garamond italic: about us, our services, portfolio, pricing, contact. They live
-in `content/site.ts` as `nav`. It uses the linen lockup
-(`/brand/alt-linen.png`, derived from her supplied PNG) and cream links over a
-lightened dark ink gradient (86% to 74% to 66%, fading to transparent at its
-lower edge) that stays in place at every scroll position. On phones the links sit in one centred row underneath the logo; from
+in `content/site.ts` as `nav`. Over a hero or banner it uses the linen lockup
+(`/brand/alt-linen.png`, derived from her supplied PNG) and cream links on a
+lightened ink gradient (43% to 37% to 33%, fading to transparent at its lower
+edge), half as strong as the original shade. Once the page has moved past the
+hero or banner (the `[data-nav-overlay]` element), `Nav` sets `data-scrolled`,
+the shade crossfades to a Wisteria gradient fading out at its lower edge, and
+the lockup (`/brand/alt-ink.png`) and links switch to ink. Both lockups share
+one grid cell so the switch does not reload the image. On phones the links sit in one centred row underneath the logo; from
 `md` up the nav spans the full page width, the links spread evenly across the
 columns either side of the logo, and `.nav-pages` translates them down by
 `--logo-wordmark-shift` so their centres line up with the "Anastasia Floristry"
 wordmark inside the lockup, not the crest-and-tagline box. The header is fixed
 and out of flow over the page, and the active page is underlined. Enlarging
-`--logo-h` scales the lockup (and `.brand-logo` adds a soft ink drop shadow to
-lift the linen lockup off the film).
+`--logo-h` scales the lockup (and `.brand-logo--light` adds a soft ink drop
+shadow to lift the linen lockup off the film).
 
 `--header-h` in `globals.css` is the measured header height (the mobile calc
-includes the second link row), feeds `Hero`'s top padding, the short-banner
+includes the second link row), feeds `Hero`'s top padding, the banner
 `.hero-shade` and `scroll-padding-top` (header height plus 1rem, so anchor
 targets clear the fixed bar), so a page title cannot slide under the logo.
 Re-check it if the logo height, link font or `md` breakpoint changes.
 
 The cream logo and links must stay legible on the photo. Inner-page banners
-anchor the photo to the top; below `md`, `.hero-shade` adds an ink gradient
-behind the header, while the header's own dark gradient carries the contrast
-everywhere else. Mauve on the photo is about 1.7:1, so the linen lockup and
-cream links are used here, never mauve. The header keeps the same cream lockup
-and links over its gradient at every scroll position.
+anchor the photo to the top and add `.hero-shade`, an ink gradient behind the
+header (stronger below `md`, where the banner is shorter); the home hero has
+its own `.scrim-hero`. `scripts/contrast.mjs` checks the combined gradient in
+both cases over a pure white photo. Mauve on the photo is about 1.7:1, so the
+linen lockup and cream links are used over media, never mauve. The Wisteria
+header carries ink text and the ink lockup.
 
 The home hero is a looping, muted, 10-second 1440x2560 film
 (`/video/hero.mp4`, poster `/video/hero-poster.jpg`), played full-bleed with
@@ -500,9 +505,9 @@ her. But flag the mismatch whenever touching FAQ, services or form copy.
 | Ink | `#1B2430` | darkest, text and dark sections |
 | Linen | `#F7F3EB` | dominant page and section background |
 | Cream | `#F8F4EC` | type and halos on photos and dark sections |
-| Sandstone | `#E0C9BF` | warm blush surfaces and the scrolled header bar |
+| Sandstone | `#E0C9BF` | warm blush surfaces |
 | Mauve | `#8C6267` | accent, large display, script and the floral sprig |
-| Wisteria | `#CEC5CB` | soft lavender section washes and cards |
+| Wisteria | `#CEC5CB` | soft lavender washes, cards and the scrolled header |
 | Evergreen | `#565B48` | deep green buttons, structure and the footer |
 | Sage | `#ACB29A` | soft green cards and decoration |
 
@@ -513,7 +518,10 @@ prop (`linen`, `sandstone`, `wisteria`, `sage`), and `NumberedCards` cycles
 through the tints. `SplitFeature` has no background or offset photo mat; its
 section and inner grid stay transparent on the page surface, and its
 call-to-action uses the large Cormorant Garamond italic `.btn-italic` pill (the
-approach block links to `/services`). Mauve stays an
+approach block links to `/services`, the home bio to `/about`). The home page
+goes hero, approach, divider, bio, testimonials, recent work, venue logo
+marquee (pauses on hover, focus, or its toggle; static grid under reduced
+motion), closing CTA. Mauve stays an
 accent (large display type, script, dots, hairlines, the floral sprig used
 above section headings). The closing CTA
 stays on a photo, the footer is Evergreen, and outlined buttons use Evergreen

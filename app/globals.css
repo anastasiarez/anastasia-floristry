@@ -83,7 +83,7 @@
   --text-hero-sub: clamp(1.25rem, 2.8vw, 2.25rem);
   --text-hero-cta: clamp(1.125rem, 1.5vw, 1.5rem);
   /* Large pill button used for the approach/bio invitation. */
-  --text-button: clamp(1.25rem, 2vw, 1.75rem);
+  --text-button: clamp(1.5rem, 2.4vw, 2.25rem);
   /* Header navigation only: Cormorant Garamond italic, set lowercase. */
   --text-nav: clamp(0.9375rem, 4.6vw, 1.75rem);
   --text-display-xs: clamp(1.75rem, 3vw, 3.4375rem);
@@ -244,26 +244,87 @@
     mask: url("/brand/mark-mauve.svg") center / contain no-repeat;
   }
 
-  /* Fixed masthead. A lightened ink gradient sits behind the cream lockup and
-     links at every scroll position, fading out at its lower edge so it reads
-     as a soft shade rather than a bar with a line under it. */
+  /* Fixed masthead. Over a hero or banner the shade is a lightened ink gradient
+     behind the cream lockup and links. Once the page has moved past the hero
+     media, the shade crossfades to a Wisteria gradient and the lockup and links
+     switch to ink. Both gradients fade out at their lower edge rather than
+     ending in a hard bar. */
   .site-header {
+    --nav-fg: var(--color-ink);
     position: fixed;
     inset-inline: 0;
     top: 0;
     z-index: 30;
+  }
+  .site-header::before,
+  .site-header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    transition: opacity 0.45s ease;
+  }
+  .site-header::before {
     background-image: linear-gradient(
       to bottom,
-      color-mix(in srgb, var(--color-ink) 86%, transparent) 0%,
-      color-mix(in srgb, var(--color-ink) 74%, transparent) 78%,
-      color-mix(in srgb, var(--color-ink) 66%, transparent) 90%,
+      color-mix(in srgb, var(--color-ink) 43%, transparent) 0%,
+      color-mix(in srgb, var(--color-ink) 37%, transparent) 78%,
+      color-mix(in srgb, var(--color-ink) 33%, transparent) 90%,
       transparent 100%
     );
+    opacity: 0;
+  }
+  .site-header::after {
+    background-image: linear-gradient(
+      to bottom,
+      var(--color-wisteria) 0%,
+      var(--color-wisteria) 78%,
+      color-mix(in srgb, var(--color-wisteria) 82%, transparent) 86%,
+      color-mix(in srgb, var(--color-wisteria) 42%, transparent) 94%,
+      transparent 100%
+    );
+    opacity: 1;
+  }
+  body:has([data-nav-overlay]) .site-header:not([data-scrolled="true"]) {
+    --nav-fg: var(--color-cream);
+  }
+  body:has([data-nav-overlay]) .site-header:not([data-scrolled="true"])::before {
+    opacity: 1;
+  }
+  body:has([data-nav-overlay]) .site-header:not([data-scrolled="true"])::after {
+    opacity: 0;
+  }
+  .site-header[data-scrolled="true"]::before {
+    opacity: 0;
+  }
+  .site-header[data-scrolled="true"]::after {
+    opacity: 1;
+  }
+  .nav-link {
+    color: var(--nav-fg);
   }
 
-  /* Lift the cream linen lockup off the hero film without recolouring it. */
+  /* Lift the cream lockup off the hero media without recolouring it. The ink
+     lockup used on Wisteria needs no shadow. */
   .brand-logo {
+    transition: opacity 0.45s ease;
+  }
+  .brand-logo--light {
+    opacity: 0;
     filter: drop-shadow(0 0.4rem 1.25rem color-mix(in srgb, var(--color-ink) 62%, transparent));
+  }
+  .brand-logo--dark {
+    opacity: 1;
+  }
+  body:has([data-nav-overlay]) .site-header:not([data-scrolled="true"]) .brand-logo--light {
+    opacity: 1;
+  }
+  body:has([data-nav-overlay]) .site-header:not([data-scrolled="true"]) .brand-logo--dark {
+    opacity: 0;
+  }
+  body:has([data-nav-overlay]) .site-header:not([data-scrolled="true"]) :focus-visible {
+    outline-color: var(--color-linen);
   }
 
   /* Home hero subtitle: the three capitalised words in Cormorant Garamond
@@ -402,14 +463,14 @@
     line-height: 1;
   }
 
-  /* Large pill link in Cormorant Garamond italic for the approach block's
-     invitation. Outlined in Evergreen on Linen, filling on hover. */
+  /* Large pill link in Cormorant Garamond italic for the approach and bio
+     invitations. Outlined in Evergreen on Linen, filling on hover. */
   .btn-italic {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 3.75rem;
-    padding: 1rem clamp(2.5rem, 4vw, 3.5rem);
+    min-height: 4.5rem;
+    padding: 1.25rem clamp(3rem, 5vw, 4.5rem);
     border: 1px solid var(--color-evergreen);
     border-radius: 999px;
     color: var(--color-evergreen-tx);
@@ -459,6 +520,55 @@
   }
 }
 
+/* Venue logo marquee. The track holds two identical sets so translating by
+   half its width loops without a seam. It pauses on hover, when a logo has
+   keyboard focus, or from the visible toggle (data-paused). Under reduced
+   motion the toggle disappears, the second set is hidden, and the first
+   wraps into a centred grid instead of moving. */
+.logo-marquee-wrap {
+  overflow: hidden;
+}
+.logo-marquee {
+  display: flex;
+  width: max-content;
+  animation: logo-marquee 55s linear infinite;
+  will-change: transform;
+}
+.logo-marquee-wrap:hover .logo-marquee,
+.logo-marquee-wrap:focus-within .logo-marquee,
+.logo-marquee-wrap[data-paused="true"] .logo-marquee {
+  animation-play-state: paused;
+}
+@keyframes logo-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 47.999rem) {
+  .logo-marquee {
+    animation-duration: 38s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee {
+    animation: none;
+    width: 100%;
+  }
+  .logo-marquee-toggle {
+    display: none;
+  }
+  .logo-marquee > ul {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 2rem;
+    padding-right: 0;
+  }
+  .logo-marquee > ul[aria-hidden="true"] {
+    display: none;
+  }
+}
+
 /* Windows High Contrast / forced colours: lines drawn with a background
    colour (hamburger, close icon, testimonial dots) would vanish. */
 @media (forced-colors: active) {
@@ -472,19 +582,24 @@
   outline-color: var(--color-linen);
 }
 
-/* Phone-width page banners are short and show only the top of the hero photo,
-   which can expose pale blooms under the cream masthead. Hold a short ink shade
-   across the header band on those banners only; the full-height home hero
-   centres the photo below a darker upper background. */
+/* Inner-page banners anchor the photo to the top, which can expose pale blooms
+   under the cream masthead. Hold a short ink shade across the header band on
+   those banners; the full-height home hero has its own .scrim-hero. Phones use
+   a stronger shade because the banner is shorter. */
 .hero-shade {
-  display: none;
+  display: block;
+  height: calc(var(--header-h) + 3rem);
+  inset: 0 0 auto 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-ink) 62%, transparent) 0,
+    color-mix(in srgb, var(--color-ink) 52%, transparent) var(--header-h),
+    transparent 100%
+  );
 }
 @media (max-width: 47.999rem) {
   .hero-shade {
-    display: block;
-    height: calc(var(--header-h) + 3rem);
-    inset: 0 0 auto 0;
-    pointer-events: none;
     background: linear-gradient(
       to bottom,
       color-mix(in srgb, var(--color-ink) 88%, transparent) 0,

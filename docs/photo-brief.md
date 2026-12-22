@@ -3,7 +3,7 @@
 What to supply, and at what size. Hand-maintained to match
 `scripts/slots.mjs`, which is the source of truth.
 
-**22 fixed images, plus 89 photos across the five portfolio galleries.**
+**23 fixed images, plus 89 photos across the five portfolio galleries.**
 
 ## The easy way
 
@@ -37,7 +37,8 @@ Listed most visible first, so if time is short, start at the top.
 | Service: Signature Weddings | `/images/services/signature-weddings.jpg` | 1200 × 1500 | 4:5 | portrait | no | A full wedding look. Ceremony installation or a hero bouquet. |
 | Service: Intimate Celebrations | `/images/services/intimate-celebrations.jpg` | 1200 × 1500 | 4:5 | portrait | no | Smaller scale: refined table arrangements, or a single statement ceremony piece. |
 | Home — approach block | `/images/home/approach.jpg` | 1200 × 1500 | 4:5 | portrait | no | Beside the approach text. A working or detail shot beats a wide venue shot. |
-| Home — full-width divider | `/images/home/divider.jpg` | 1440 × 960 | 3:2 | landscape | no | Full-bleed band between the approach and services sections. No text; keep the room's focal point centred. |
+| Home — meet Anastasia | `/images/home/anastasia.jpg` | 1200 × 1500 | 4:5 | portrait | no | Beside the home bio. A portrait of Anastasia working with flowers rather than a posed headshot. |
+| Home — full-width divider | `/images/home/divider.jpg` | 1440 × 960 | 3:2 | landscape | no | Full-bleed band between the approach and bio sections. No text; keep the room's focal point centred. |
 | Portfolio hero | `/images/portfolio/hero.jpg` | 2400 × 1400 | 12:7 | landscape | **yes** | Banner. Text overlaid centred. |
 | About hero | `/images/about/hero.jpg` | 2400 × 1400 | 12:7 | landscape | **yes** | Banner. Text overlaid centred. |
 | Services hero | `/images/services/hero.jpg` | 2400 × 1400 | 12:7 | landscape | **yes** | Banner. Text overlaid centred. |

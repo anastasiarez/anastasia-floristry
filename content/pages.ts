@@ -25,14 +25,8 @@ export const holding = {
 
 export const home = {
   featured: {
-    eyebrow: "Portfolio",
     title: "Our recent work",
     link: "See the portfolio",
-  },
-  services: {
-    eyebrow: "Services",
-    title: "How we can help",
-    link: "See the services",
   },
   hero: {
     // The looping video's poster is also the still fallback (and what reduced
@@ -67,6 +61,19 @@ export const home = {
     image: "/images/home/divider.jpg",
     imageAlt:
       "A long banquet hall with the head table centred beneath a brick arcade, bordered by low floral arrangements and guest tables either side",
+  },
+  bio: {
+    title: "Hi, I am Anastasia",
+    body: [
+      `I grew up in rural Ukraine, where gardens were part of everyday life and flowers were simply there. That love stayed with me through years of corporate work, until I finally gave in to it and came back to flowers.`,
+      `As a floral designer, I get to spend my days creating beauty and building real connections with the people I design for. Those connections are what let me shape flowers that feel personal, like they belong to your story rather than a template.`,
+      { lead: `My style is romantic, generous and a little wild`, rest: `, inspired by the garden and by what is at its best in the season. Whether a day calls for loose, abundant arrangements or something quieter and more modern, I am drawn to softness, movement and arrangements that look gathered rather than forced.` },
+      `Think of me as your floral partner, here to make the process feel easy and your day feel unmistakably yours.`,
+    ],
+    cta: { label: "more about me ➛", href: "/about" },
+    image: "/images/home/anastasia.jpg",
+    imageAlt:
+      "Anastasia arranging pale pink roses and greenery among white table settings in a brick hall with arched columns",
   },
   cta: {
     title: "Tell us what you are planning",

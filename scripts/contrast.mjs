@@ -62,9 +62,14 @@ const CHECKS = [
   ['display heading on linen',      C.ink,         C.linen,     true],
   ['script accent on linen',        C.mauve,       C.linen,     true],
   ['button label on linen',         C.evergreenTx, C.linen,     false],
-  // Worst case for the dark header: roughly 67% ink where the phone links
-  // sit, composited over a pure white photo.
-  ['nav link on dark header over white photo', C.cream, mix(C.ink, C.white, 0.66), false],
+  // Worst case for the masthead: its own gradient is now half as strong, and
+  // the hero film (.scrim-hero) or inner banner (.hero-shade) supplies the rest.
+  // Home hero: 43% header over 68% scrim. Inner banner: 33% lower header stop
+  // over the 52% shade at the bottom of the header. Both over a pure white photo.
+  ['nav link on home hero over white photo', C.cream, mix(C.ink, C.white, 1 - (1 - 0.43) * (1 - 0.68)), false],
+  ['nav link on inner banner over white photo', C.cream, mix(C.ink, C.white, 1 - (1 - 0.33) * (1 - 0.52)), false],
+  ['scrolled nav link on wisteria over dark photo', C.ink, mix(C.wisteria, C.ink, 0.72), false],
+  ['scrolled nav link on wisteria over white photo', C.ink, mix(C.wisteria, C.white, 0.72), false],
   ['body copy on sandstone section', C.ink,       mix(C.sandstone, C.linen, 0.35), false],
   ['eyebrow on sandstone section',  C.evergreen,   mix(C.sandstone, C.linen, 0.35), false],
   ['quote script on sandstone section', C.mauve,   mix(C.sandstone, C.linen, 0.35), true],

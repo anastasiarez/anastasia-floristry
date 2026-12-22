@@ -112,6 +112,7 @@ export function Hero({
 
   return (
     <section
+      data-nav-overlay
       className={
         full
           ? "relative min-h-svh overflow-hidden px-(--spacing-gutter)"
