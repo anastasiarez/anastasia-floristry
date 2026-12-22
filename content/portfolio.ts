@@ -6,8 +6,9 @@
  * add an entry here.
  *
  * `portrait: true` marks a 5:7 portrait cell; all other images are 4:3
- * landscape cells. The first three images are shown in the gallery grid and
- * the rest appear when a visitor clicks "See more".
+ * landscape cells, except the first four shown on phones which are always
+ * portrait for a balanced 2x2 grid. Four images are shown at rest on phones
+ * (three at md and up) and the rest appear when a visitor clicks "See more".
  *
  * `recentWork` at the bottom picks the four photos for the home page's recent
  * work collage, in the order they are shown.

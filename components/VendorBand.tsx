@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
 import { Reveal } from "./Reveal";
 import { vendors, vendorsCopy } from "@/content/vendors";
@@ -10,8 +7,6 @@ import { vendors, vendorsCopy } from "@/content/vendors";
  *
  * A continuous row of logos that loops left, pauses on hover or keyboard
  * focus, and wraps into a static grid when the visitor prefers reduced motion.
- * A visible toggle pauses the motion for anyone who cannot hover (WCAG 2.2.2);
- * it is hidden under reduced motion, where the strip is already still.
  * The second copy of the list exists only to make the loop seamless: it is
  * hidden from assistive technology and kept out of the tab order.
  *
@@ -21,8 +16,6 @@ import { vendors, vendorsCopy } from "@/content/vendors";
  * Each logo is the link.
  */
 export function VendorBand() {
-  const [paused, setPaused] = useState(false);
-
   if (vendors.length === 0) return null;
 
   return (
@@ -30,18 +23,11 @@ export function VendorBand() {
       <div className="mx-auto max-w-(--container-wide) px-(--spacing-gutter)">
         <Reveal className="text-center">
           <p className="mx-auto max-w-xl text-body-sm text-ink/75">{vendorsCopy.body}</p>
-          <button
-            type="button"
-            onClick={() => setPaused((value) => !value)}
-            className="logo-marquee-toggle eyebrow mt-5 cursor-pointer text-evergreen-tx underline underline-offset-4"
-          >
-            {paused ? vendorsCopy.play : vendorsCopy.pause}
-          </button>
         </Reveal>
       </div>
 
-      <Reveal className="mt-8 md:mt-10">
-        <div className="logo-marquee-wrap" data-paused={paused || undefined}>
+      <Reveal className="mt-10 md:mt-14">
+        <div className="logo-marquee-wrap">
           <div className="logo-marquee">
             {[0, 1].map((copy) => (
               <ul

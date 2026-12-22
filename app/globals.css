@@ -521,9 +521,8 @@
 }
 
 /* Venue logo marquee. The track holds two identical sets so translating by
-   half its width loops without a seam. It pauses on hover, when a logo has
-   keyboard focus, or from the visible toggle (data-paused). Under reduced
-   motion the toggle disappears, the second set is hidden, and the first
+   half its width loops without a seam. It pauses on hover or when a logo has
+   keyboard focus. Under reduced motion the second set is hidden and the first
    wraps into a centred grid instead of moving. */
 .logo-marquee-wrap {
   overflow: hidden;
@@ -535,8 +534,7 @@
   will-change: transform;
 }
 .logo-marquee-wrap:hover .logo-marquee,
-.logo-marquee-wrap:focus-within .logo-marquee,
-.logo-marquee-wrap[data-paused="true"] .logo-marquee {
+.logo-marquee-wrap:focus-within .logo-marquee {
   animation-play-state: paused;
 }
 @keyframes logo-marquee {
@@ -553,9 +551,6 @@
   .logo-marquee {
     animation: none;
     width: 100%;
-  }
-  .logo-marquee-toggle {
-    display: none;
   }
   .logo-marquee > ul {
     flex: 1 1 100%;

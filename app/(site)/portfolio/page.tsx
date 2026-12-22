@@ -26,7 +26,7 @@ export default function PortfolioPage() {
       />
 
       {galleries.map((gallery) => (
-        <Section key={gallery.slug} id={gallery.slug}>
+        <Section key={gallery.slug} id={gallery.slug} compact>
           <div className="mb-16 text-center">
             <span aria-hidden="true" className="brand-sprig mx-auto mb-6 w-28 text-mauve" />
             <h2 className="text-display-xs">{gallery.title}</h2>

@@ -14,13 +14,14 @@ const LANDSCAPE = { width: 1200, height: 900 };
  * Portfolio gallery.
  *
  * Masonry columns keep each photo at its own orientation (portrait 5:7 or
- * landscape 4:3). Four are shown at rest on phones so the two columns stay
- * balanced (the fourth is hidden at md, which keeps the three-column grid on
- * one row); "See more" reveals the rest of the folder. Any photo opens in a
- * native modal dialog for a closer look; Escape, the Close button or a click
- * on the backdrop dismisses it, and the arrow keys, buttons or a horizontal
- * swipe step through the whole gallery, including photos the grid has not
- * revealed yet.
+ * landscape 4:3), except that on phones the first four shown photos are all
+ * set portrait for a balanced 2x2 grid. Four are shown at rest on phones so
+ * the two columns stay balanced (the fourth is hidden at md, which keeps the
+ * three-column grid on one row); "See more" reveals the rest of the folder.
+ * Any photo opens in a native modal dialog for a closer look; Escape, the
+ * Close button or a click on the backdrop dismisses it, and the arrow keys,
+ * buttons or a horizontal swipe step through the whole gallery, including
+ * photos the grid has not revealed yet.
  *
  * `preview` is the home page collage: four hand-picked photos in the old
  * mixed-size grid, with no "See more". The photos open in the same viewer.
@@ -110,10 +111,17 @@ export function Gallery({
       ) : (
         <ul className="columns-2 gap-3 md:columns-3 md:gap-5">
           {shown.map((img, index) => {
-            const size = img.portrait ? PORTRAIT : LANDSCAPE;
-            // On phones the fourth photo balances the two-column masonry; on
-            // wider screens three fill the row, so hide the extra until expanded.
+            // On phones the first four shown photos are portrait so every
+            // gallery opens on a balanced 2x2 grid; from md up each keeps its
+            // own orientation. On phones the fourth photo balances the
+            // masonry; wider screens show three, so hide the fourth until
+            // expanded.
             const balanced = !expanded && index === PREVIEW_COUNT - 1;
+            const frame = img.portrait
+              ? "aspect-5/7"
+              : index < PREVIEW_COUNT
+                ? "aspect-5/7 md:aspect-4/3"
+                : "aspect-4/3";
             return (
               <li
                 key={img.src}
@@ -123,15 +131,14 @@ export function Gallery({
                   type="button"
                   onClick={() => setOpenIndex(index)}
                   aria-haspopup="dialog"
-                  className="group block w-full cursor-zoom-in overflow-hidden bg-wisteria/20"
+                  className={`group relative block w-full cursor-zoom-in overflow-hidden bg-wisteria/20 ${frame}`}
                 >
                   <Image
                     src={img.src}
                     alt={img.alt}
-                    width={size.width}
-                    height={size.height}
+                    fill
                     sizes="(min-width: 82.5rem) 27rem, (min-width: 768px) 33vw, 50vw"
-                    className="h-auto w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </button>
               </li>

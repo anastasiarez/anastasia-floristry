@@ -518,10 +518,13 @@ prop (`linen`, `sandstone`, `wisteria`, `sage`), and `NumberedCards` cycles
 through the tints. `SplitFeature` has no background or offset photo mat; its
 section and inner grid stay transparent on the page surface, and its
 call-to-action uses the large Cormorant Garamond italic `.btn-italic` pill (the
-approach block links to `/services`, the home bio to `/about`). The home page
-goes hero, approach, divider, bio, testimonials, recent work, venue logo
-marquee (pauses on hover, focus, or its toggle; static grid under reduced
-motion), closing CTA. Mauve stays an
+approach block links to `/services`, the home bio to `/about`). The approach
+photo uses `stretchImage` and fills from the heading to the button from `lg`
+up, with a tall portrait source. The home page goes hero, approach, divider,
+bio, testimonials, recent work, venue logo marquee (pauses on hover or focus;
+static grid under reduced motion), closing CTA. `/portfolio` gallery sections
+use `compact` for shorter gaps, and `Gallery` makes the first four shown
+photos portrait on phones for a balanced 2x2 grid. Mauve stays an
 accent (large display type, script, dots, hairlines, the floral sprig used
 above section headings). The closing CTA
 stays on a photo, the footer is Evergreen, and outlined buttons use Evergreen

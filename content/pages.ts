@@ -60,7 +60,7 @@ export const home = {
   divider: {
     image: "/images/home/divider.jpg",
     imageAlt:
-      "A long banquet hall with the head table centred beneath a brick arcade, bordered by low floral arrangements and guest tables either side",
+      "A brick hall with stone arches set for a wedding reception, long tables of white linen and green bottles on either side of a central table dressed with blush and white flowers and greenery",
   },
   bio: {
     title: "Hi, I am Anastasia",

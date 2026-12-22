@@ -27,8 +27,8 @@
 export const slots = [
   { path: "/images/home/hero.jpg", w: 2400, h: 1600, role: "Inner-page banner", quiet: true, rank: 1,
     note: "Shared photo header on every inner page (the home page plays its own film). Keep the top area calm and mid-to-dark: the cream logo sits centred at the top. Inner banners anchor the photo to the top and add a header shade." },
-  { path: "/images/home/approach.jpg", w: 1200, h: 1500, role: "Home — approach block", quiet: false, rank: 6,
-    note: "Beside the approach text. A working or detail shot beats a wide venue shot." },
+  { path: "/images/home/approach.jpg", w: 1200, h: 2300, role: "Home — approach block", quiet: false, rank: 6,
+    note: "Tall portrait beside the approach text, stretched from the heading to the button on desktop. Keep the face and the full bouquet in frame." },
   { path: "/images/home/anastasia.jpg", w: 1200, h: 1500, role: "Home — meet Anastasia", quiet: false, rank: 4,
     note: "Portrait of Anastasia beside the home bio. Ideally working with flowers rather than a posed headshot." },
   { path: "/images/home/divider.jpg", w: 1440, h: 960, role: "Home — full-width divider", quiet: false, rank: 11,

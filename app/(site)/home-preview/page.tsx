@@ -23,7 +23,7 @@ export default function HomePage() {
     <>
       <Hero {...home.hero} full />
 
-      <SplitFeature {...home.approach} side="left" spacious imageSize="third" />
+      <SplitFeature {...home.approach} side="left" spacious stretchImage />
 
       <ImageBand {...home.divider} />
 

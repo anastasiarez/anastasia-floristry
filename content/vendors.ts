@@ -86,7 +86,4 @@ export const vendorsCopy = {
   body: "A few of the venues we have had the pleasure of dressing.",
   /** Read after each venue name by screen readers. */
   newTab: "(opens in a new tab)",
-  /** Marquee toggle: a visible pause is required for moving content. */
-  pause: "Pause venue logos",
-  play: "Play venue logos",
 };

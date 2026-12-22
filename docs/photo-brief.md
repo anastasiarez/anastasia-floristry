@@ -36,7 +36,7 @@ Listed most visible first, so if time is short, start at the top.
 | Portrait of Anastasia — 3 | `/images/about/portrait-3.jpg` | 1200 × 1500 | 4:5 | portrait | no | Third frame of the about-page carousel. |
 | Service: Signature Weddings | `/images/services/signature-weddings.jpg` | 1200 × 1500 | 4:5 | portrait | no | A full wedding look. Ceremony installation or a hero bouquet. |
 | Service: Intimate Celebrations | `/images/services/intimate-celebrations.jpg` | 1200 × 1500 | 4:5 | portrait | no | Smaller scale: refined table arrangements, or a single statement ceremony piece. |
-| Home — approach block | `/images/home/approach.jpg` | 1200 × 1500 | 4:5 | portrait | no | Beside the approach text. A working or detail shot beats a wide venue shot. |
+| Home — approach block | `/images/home/approach.jpg` | 1200 × 2300 | 12:23 | portrait | no | Beside the approach text, stretched from the heading to the button on desktop. Keep the face and full bouquet in frame. |
 | Home — meet Anastasia | `/images/home/anastasia.jpg` | 1200 × 1500 | 4:5 | portrait | no | Beside the home bio. A portrait of Anastasia working with flowers rather than a posed headshot. |
 | Home — full-width divider | `/images/home/divider.jpg` | 1440 × 960 | 3:2 | landscape | no | Full-bleed band between the approach and bio sections. No text; keep the room's focal point centred. |
 | Portfolio hero | `/images/portfolio/hero.jpg` | 2400 × 1400 | 12:7 | landscape | **yes** | Banner. Text overlaid centred. |
@@ -51,10 +51,11 @@ Listed most visible first, so if time is short, start at the top.
 ## Per portfolio gallery
 
 Each gallery holds every photo in its folder, listed slot by slot in
-`scripts/slots.mjs`. At rest the first three photos are shown; "See more"
-reveals the rest. The ingest scripts cover the fixed slots above, so gallery
-photos are added to `scripts/slots.mjs` directly before adding them to
-`content/portfolio.ts`.
+`scripts/slots.mjs`. At rest the first three photos are shown on wider screens
+(four portrait cells in a 2x2 grid on phones, where all four are cropped
+portrait); "See more" reveals the rest. The ingest scripts cover the fixed
+slots above, so gallery photos are added to `scripts/slots.mjs` directly
+before adding them to `content/portfolio.ts`.
 
 | Where it goes | Path | Min size (px) | Ratio | Orientation | Text over it? | Notes |
 |---|---|---|---|---|---|---|

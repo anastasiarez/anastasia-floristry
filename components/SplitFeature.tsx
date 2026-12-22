@@ -30,6 +30,7 @@ export function SplitFeature({
   id,
   spacious = false,
   imageSize = "half",
+  stretchImage = false,
 }: {
   eyebrow?: string;
   title: string;
@@ -49,6 +50,12 @@ export function SplitFeature({
   spacious?: boolean;
   /** Image column width at md and up: half the grid, or one third. */
   imageSize?: "half" | "third";
+  /**
+   * From lg up, stretch the photo to the exact height of the text column,
+   * top of the eyebrow to bottom of the button. For a tall photo crop that
+   * should run the full length of the block.
+   */
+  stretchImage?: boolean;
 }) {
   return (
     <section
@@ -60,14 +67,22 @@ export function SplitFeature({
           imageSize === "third"
             ? "md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-20"
             : "md:grid-cols-2 md:gap-24"
-        }`}
+        } ${stretchImage ? "lg:items-stretch" : ""}`}
       >
-        <Reveal className={side === "right" ? "md:order-2" : "md:order-1"}>
-          <div className="relative">
+        <Reveal
+          className={`${side === "right" ? "md:order-2" : "md:order-1"} ${
+            stretchImage ? "lg:h-full" : ""
+          }`}
+        >
+          <div className={`relative ${stretchImage ? "lg:h-full" : ""}`}>
             {images && images.length > 1 ? (
               <ImageCarousel images={images} label={carouselLabel ?? imageAlt} />
             ) : (
-              <div className="relative aspect-4/5 w-full bg-wisteria/20">
+              <div
+                className={`relative aspect-4/5 w-full bg-wisteria/20 ${
+                  stretchImage ? "lg:aspect-auto lg:h-full" : ""
+                }`}
+              >
                 <Image
                   src={image}
                   alt={imageAlt}
@@ -78,7 +93,7 @@ export function SplitFeature({
                       ? "(min-width: 82.5rem) 26rem, (min-width: 768px) 30vw, 100vw"
                       : "(min-width: 82.5rem) 41rem, (min-width: 768px) 50vw, 100vw"
                   }
-                  className="object-cover"
+                  className={`object-cover ${stretchImage ? "object-[50%_20%]" : ""}`}
                 />
               </div>
             )}
