@@ -62,12 +62,12 @@ const CHECKS = [
   ['display heading on linen',      C.ink,         C.linen,     true],
   ['script accent on linen',        C.mauve,       C.linen,     true],
   ['button label on linen',         C.evergreenTx, C.linen,     false],
-  // Worst case for the masthead: its own gradient is now half as strong, and
-  // the hero film (.scrim-hero) or inner banner (.hero-shade) supplies the rest.
-  // Home hero: 43% header over 68% scrim. Inner banner: 33% lower header stop
+  // Worst case for the masthead: its own gradient is lightened, and the hero
+  // film (.scrim-hero) or inner banner (.hero-shade) supplies the rest.
+  // Home hero: 34% header over 54% scrim. Inner banner: 30% lower header stop
   // over the 52% shade at the bottom of the header. Both over a pure white photo.
-  ['nav link on home hero over white photo', C.cream, mix(C.ink, C.white, 1 - (1 - 0.43) * (1 - 0.68)), false],
-  ['nav link on inner banner over white photo', C.cream, mix(C.ink, C.white, 1 - (1 - 0.33) * (1 - 0.52)), false],
+  ['nav link on home hero over white photo', C.cream, mix(C.ink, C.white, 1 - (1 - 0.34) * (1 - 0.54)), false],
+  ['nav link on inner banner over white photo', C.cream, mix(C.ink, C.white, 1 - (1 - 0.30) * (1 - 0.52)), false],
   ['scrolled nav link on wisteria over dark photo', C.ink, mix(C.wisteria, C.ink, 0.72), false],
   ['scrolled nav link on wisteria over white photo', C.ink, mix(C.wisteria, C.white, 0.72), false],
   ['body copy on sandstone section', C.ink,       mix(C.sandstone, C.linen, 0.35), false],
@@ -98,6 +98,8 @@ const CHECKS = [
   // On-dark type uses Cream: Linen is now a tinted page surface.
   ['hero title on scrim, white photo', C.cream,    mix(C.ink, C.white, 0.66), true],
   ['hero eyebrow on scrim, white photo', C.cream,  mix(C.ink, C.white, 0.66), false],
+  ['home hero title on lower scrim, white photo', C.cream, mix(C.ink, C.white, 0.67), true],
+  ['home hero eyebrow on lower scrim, white photo', C.cream, mix(C.ink, C.white, 0.67), false],
   ['hero button hover text on cream', C.ink,       C.cream,     false],
   ['cream on ink (dark sections)',  C.cream,       C.ink,       false],
   ['linen on ink (button hover)',   C.linen,       C.ink,       false],

@@ -119,8 +119,7 @@ thing; prefer obvious.
 ## Copy and voice
 
 - **No em-dashes.** Use commas, periods, or parentheses.
-- **No middle dots (`·`)** in user-facing copy, except the home hero subtitle
-  where the client asked for them between "Artful", "romantic" and "refined".
+- **No middle dots (`·`)** in user-facing copy. Use periods or commas instead.
 - Plain, concrete, unhurried. She is selling craft, not urgency.
 - No manufactured scarcity, no exclamation marks, no "book now before it is
   too late".
@@ -230,8 +229,8 @@ The masthead is the centred alt lockup with five lowercase links in Cormorant
 Garamond italic: about us, our services, portfolio, pricing, contact. They live
 in `content/site.ts` as `nav`. Over a hero or banner it uses the linen lockup
 (`/brand/alt-linen.png`, derived from her supplied PNG) and cream links on a
-lightened ink gradient (43% to 37% to 33%, fading to transparent at its lower
-edge), half as strong as the original shade. Once the page has moved past the
+lightened ink gradient (34% to 31% to 30%, fading to transparent at its lower
+edge), well under half the original shade. Once the page has moved past the
 hero or banner (the `[data-nav-overlay]` element), `Nav` sets `data-scrolled`,
 the shade crossfades to a Wisteria gradient fading out at its lower edge, and
 the lockup (`/brand/alt-ink.png`) and links switch to ink. Both lockups share
@@ -262,7 +261,7 @@ The home hero is a looping, muted, 10-second 1440x2560 film
 (`/video/hero.mp4`, poster `/video/hero-poster.jpg`), played full-bleed with
 `object-fit: cover` so it widens to the viewport without distorting the
 footage. `home.hero` in `content/pages.ts` holds the paths, the subtitle
-("Artful · Romantic · Refined", capitalised words in `.hero-sub`) and the
+("Romantic. Artful. Refined.", capitalised words in `.hero-sub`) and the
 opening button (`.hero-cta`, a cream-outlined italic pill linking to
 `/contact#inquiry`). The headline is two lines via `titleLines` entries with
 `before` / `accent` / `after` parts, set in Cormorant Garamond Light through
@@ -272,7 +271,7 @@ below the first screen (`--hero-copy-top`) and `Reveal` uses a `0px` root
 margin so it starts fading up on the first small scroll; the copy area
 reserves `--hero-bottom` space below the button (and the button sits `mt-16`
 below the subtitle). `.scrim-hero` keeps ink over the header band and the lower
-copy band (from 57% of the hero down) so cream type holds contrast even when the
+copy band (from 57% of the hero down, at 67% to 68% ink) so cream type holds contrast even when the
 film reaches its white bloom close-up. `HeroVideo` starts playback after mount
 and stops/hides under `prefers-reduced-motion`; the poster image underneath is
 the no-JS and reduced-motion hero. Keep the film silent: browsers only autoplay

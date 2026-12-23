@@ -268,9 +268,9 @@
   .site-header::before {
     background-image: linear-gradient(
       to bottom,
-      color-mix(in srgb, var(--color-ink) 43%, transparent) 0%,
-      color-mix(in srgb, var(--color-ink) 37%, transparent) 78%,
-      color-mix(in srgb, var(--color-ink) 33%, transparent) 90%,
+      color-mix(in srgb, var(--color-ink) 34%, transparent) 0%,
+      color-mix(in srgb, var(--color-ink) 31%, transparent) 78%,
+      color-mix(in srgb, var(--color-ink) 30%, transparent) 90%,
       transparent 100%
     );
     opacity: 0;
@@ -328,7 +328,7 @@
   }
 
   /* Home hero subtitle: the three capitalised words in Cormorant Garamond
-     italic, with middle dots between them from content/pages.ts. */
+     italic, with the periods between them from content/pages.ts. */
   .hero-sub {
     font-family: var(--font-nav);
     font-size: var(--text-hero-sub);
@@ -619,19 +619,19 @@
 /* Home hero film: the frame moves from dark shelves to a close-up of white
    blooms, so a radial centre would stop protecting type (and the cream
    masthead) by the end of the loop. Hold ink over the top nav band and the
-   lower copy band, leaving the middle of the film clearer. Both bands are at
-   least 68% ink where the logo and copy sit, above the 66% worst-case checked
-   in scripts/contrast.mjs; the lower ramp finishes at 57% of the hero, before
-   the headline begins on any viewport. */
+   lower copy band, leaving the middle of the film clearer. The copy band is at
+   least 67% ink where the type sits, above the 66% worst-case checked in
+   scripts/contrast.mjs; the lower ramp finishes at 57% of the hero, before the
+   headline begins on any viewport. */
 .scrim-hero {
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--color-ink) 68%, transparent) 0,
-    color-mix(in srgb, var(--color-ink) 68%, transparent) 14%,
-    color-mix(in srgb, var(--color-ink) 38%, transparent) 28%,
-    color-mix(in srgb, var(--color-ink) 38%, transparent) 46%,
-    color-mix(in srgb, var(--color-ink) 68%, transparent) 57%,
-    color-mix(in srgb, var(--color-ink) 72%, transparent) 100%
+    color-mix(in srgb, var(--color-ink) 54%, transparent) 0,
+    color-mix(in srgb, var(--color-ink) 54%, transparent) 14%,
+    color-mix(in srgb, var(--color-ink) 28%, transparent) 28%,
+    color-mix(in srgb, var(--color-ink) 28%, transparent) 46%,
+    color-mix(in srgb, var(--color-ink) 67%, transparent) 57%,
+    color-mix(in srgb, var(--color-ink) 68%, transparent) 100%
   );
 }
 

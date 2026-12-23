@@ -27,7 +27,7 @@ export function ImageBand({
   return (
     <div
       className={`parallax-band relative w-full overflow-hidden ${
-        height === "sm" ? "h-[35svh]" : "h-[60svh]"
+        height === "sm" ? "h-[35svh]" : "h-[75svh]"
       }`}
     >
       <Image src={image} alt={imageAlt} fill sizes="100vw" className="object-cover" />
