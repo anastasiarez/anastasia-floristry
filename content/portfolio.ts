@@ -515,6 +515,23 @@ export const recentWork = [
   return image;
 });
 
+/**
+ * The portrait covers in the home page's linked portfolio strip, one from
+ * each gallery in display order. Each tile links to its gallery on /portfolio.
+ */
+export const portfolioCovers = [
+  "/images/portfolio/emily-and-brock/01.jpg",
+  "/images/portfolio/guliana-and-regan/01.jpg",
+  "/images/portfolio/rachel-and-santi/01.jpg",
+  "/images/portfolio/sarina-and-david/01.jpg",
+  "/images/portfolio/hayley-and-trent/02.jpg",
+].map((src) => {
+  const gallery = galleries.find((g) => g.images.some((img) => img.src === src));
+  const image = gallery?.images.find((img) => img.src === src);
+  if (!gallery || !image) throw new Error(`portfolioCovers: unknown gallery image ${src}`);
+  return { slug: gallery.slug, image };
+});
+
 /** Labels and controls around the gallery grid and photo viewer. */
 export const galleryCopy = {
   seeMore: "See more",

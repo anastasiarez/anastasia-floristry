@@ -55,11 +55,6 @@ export const home = {
     image: "/images/home/approach.jpg",
     imageAlt: "A smiling bride in a white lace gown and veil holding a bouquet of blush pink and white blooms outside a stone building",
   },
-  divider: {
-    image: "/images/home/divider.jpg",
-    imageAlt:
-      "A brick hall with stone arches set for a wedding reception, long tables of white linen and green bottles on either side of a central table dressed with blush and white flowers and greenery",
-  },
   bio: {
     title: "Hi, I am Anastasia",
     body: [
@@ -72,6 +67,14 @@ export const home = {
     image: "/images/home/anastasia.jpg",
     imageAlt:
       "Anastasia arranging pale pink roses and greenery among white table settings in a brick hall with arched columns",
+  },
+  creativeApproach: {
+    eyebrow: "Our creative approach",
+    title: "The best details aren't always on your mood board.",
+    body: [
+      `It might be a delicate stem from a flower farm just down the road, a colour pairing you hadn't thought of, or one gorgeous bloom that changes everything.`,
+      `I love to hear what you have in mind and get to know the place you're celebrating. From there, I'll bring in the best of the season and leave a little room for happy surprises, so your wedding flowers feel completely you.`,
+    ],
   },
   cta: {
     title: "Tell us what you are planning",

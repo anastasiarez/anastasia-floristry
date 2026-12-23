@@ -31,8 +31,6 @@ export const slots = [
     note: "Tall portrait beside the approach text, stretched from the heading to the button on desktop. Keep the face and the full bouquet in frame." },
   { path: "/images/home/anastasia.jpg", w: 1200, h: 1500, role: "Home — meet Anastasia", quiet: false, rank: 4,
     note: "Portrait of Anastasia beside the home bio. Ideally working with flowers rather than a posed headshot." },
-  { path: "/images/home/divider.jpg", w: 1440, h: 960, role: "Home — full-width divider", quiet: false, rank: 11,
-    note: "Full-bleed band between the approach and bio sections. No text; keep the room's focal point centred." },
   { path: "/images/home/cta.jpg", w: 2400, h: 1400, role: "Closing call-to-action", quiet: true, rank: 2,
     note: "Appears at the bottom of EVERY page behind white text and a button. Choose deliberately." },
 

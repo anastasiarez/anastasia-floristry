@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { Hero } from "@/components/Hero";
-import { ImageBand } from "@/components/ImageBand";
 import { Section, SectionIntro } from "@/components/Section";
 import { SplitFeature } from "@/components/SplitFeature";
 import { Testimonials } from "@/components/Testimonials";
@@ -10,7 +11,7 @@ import { VendorBand } from "@/components/VendorBand";
 import { CTABand } from "@/components/CTABand";
 import { home } from "@/content/pages";
 import { testimonials } from "@/content/testimonials";
-import { recentWork } from "@/content/portfolio";
+import { portfolioCovers, recentWork } from "@/content/portfolio";
 import { seo } from "@/content/seo";
 
 export const metadata: Metadata = {
@@ -25,9 +26,41 @@ export default function HomePage() {
 
       <SplitFeature {...home.approach} side="left" spacious stretchImage />
 
-      <ImageBand {...home.divider} />
+      <Section compact>
+        <ul className="grid grid-cols-2 gap-3 md:grid-cols-5 md:gap-5">
+          {portfolioCovers.map((item, index) => {
+            const last = index === portfolioCovers.length - 1;
+            return (
+              <li key={item.slug} className={last ? "col-span-2 md:col-span-1" : ""}>
+                <Link
+                  href={`/portfolio#${item.slug}`}
+                  className={`group relative block overflow-hidden bg-wisteria/20 ${
+                    last ? "aspect-4/3 md:aspect-5/7" : "aspect-5/7"
+                  }`}
+                >
+                  <Image
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    fill
+                    sizes={
+                      last
+                        ? "(min-width: 768px) 20vw, 100vw"
+                        : "(min-width: 768px) 20vw, 50vw"
+                    }
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </Section>
 
       <SplitFeature {...home.bio} side="right" />
+
+      <Section compact surface="wisteria">
+        <SectionIntro {...home.creativeApproach} />
+      </Section>
 
       <Testimonials items={testimonials} />
 

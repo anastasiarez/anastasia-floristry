@@ -59,7 +59,7 @@ export function SectionIntro({
 }: {
   eyebrow?: string;
   title?: string;
-  body?: string;
+  body?: string | readonly string[];
   /**
    * Heading level for `title`. Defaults to h2 because most pages already have
    * an h1 in their Hero. Pages without a Hero must pass "h1" so the page is
@@ -80,7 +80,17 @@ export function SectionIntro({
       {title && (
         <Heading className={`mt-7 ${as === "h1" ? "text-display-sm" : "text-display-xs"}`}>{title}</Heading>
       )}
-      {body && <p className={`mt-9 ${lead ? "text-lead" : ""}`}>{body}</p>}
+      {typeof body === "string" ? (
+        body && <p className={`mt-9 ${lead ? "text-lead" : ""}`}>{body}</p>
+      ) : (
+        body && (
+          <div className={`mt-9 space-y-5 ${lead ? "text-lead" : ""}`}>
+            {body.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        )
+      )}
     </Reveal>
   );
 }
